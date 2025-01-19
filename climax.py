@@ -1,11 +1,15 @@
+from rich_pixels import Pixels
+from rich.console import Console
+
 from textual.app import App, ComposeResult
 from textual.widgets import Footer, Header
 
 
-class StopwatchApp(App):
-    """A Textual app to manage stopwatches."""
 
-    BINDINGS = [("d", "toggle_dark", "Toggle dark mode")]
+class climax(App):
+    """a Command Line IMAge eXplorer."""
+
+    BINDINGS = [("k", "toggle_dark", "Toggle dark mode")]
 
     def compose(self) -> ComposeResult:
         """Create child widgets for the app."""
@@ -20,5 +24,5 @@ class StopwatchApp(App):
 
 
 if __name__ == "__main__":
-    app = StopwatchApp()
+    app = climax()
     app.run()
