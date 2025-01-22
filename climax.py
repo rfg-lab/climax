@@ -23,7 +23,9 @@ class climax(App):
 
     def compose(self) -> ComposeResult:
         """Create child widgets for the app."""
+        yield Header()
         yield ImagePanel('cells_movie.tif')
+        yield Footer()
 
     def action_toggle_dark(self) -> None:
         """An action to toggle dark mode."""
