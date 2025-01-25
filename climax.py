@@ -1,30 +1,106 @@
+import os
+import sys
+from typing import List, Optional, Tuple
+
+import matplotlib.pyplot as plt
+import numpy as np
+import skimage
+import PIL
+
 from rich_pixels import Pixels
 
 from textual.app import App, ComposeResult, RenderResult
 from textual.containers import HorizontalGroup, VerticalScroll
+from textual.scrollbar import ScrollBar
 from textual.widget import Widget
 from textual.widgets import Footer, Header
 
-class ImagePanel(Widget):
-    def __init__(self, theimage):
-        super().__init__()
-        self.pixels = None
+from textual_slider import Slider
 
-        if isinstance(theimage, str):
-            self.pixels = Pixels.from_image_path(theimage)
+__version__: str = '2025.1.0'  # this must be here for pyproject.toml to find it.
+
+
+class ImagePanel(Widget):    
+
+    def __init__(self, theimage:np.ndarray):
+        super().__init__()
+
+        self.pixels = Pixels.from_image(PIL.Image.fromarray(theimage))
+
 
     def render(self) -> RenderResult:
         return self.pixels
 
+
 class climax(App):
     """a Command Line IMAge eXplorer."""
 
+    __version__: str = __version__  # defines climax.__version__
+
+    orientations = {'x-y': [0, 1, 2], 'z-x': [1, 2, 0], 'z-y': [2, 1, 0]}
+    image_extensions: Tuple[str] = ('.tif', '.tiff', '.jpg', '.jpeg', '.gif', '.png', '.bmp')
+    colormaps: List[str] = plt.colormaps()
+
+
     BINDINGS = [("k", "toggle_dark", "Toggle dark mode")]
+
+    def __init__(self, filename: str|List[str]='cells_movie.tif', channel_strs: Optional[Tuple[str]] = ('', ), cmap:str = 'gray', figsize: Tuple[int, int] =(4,4)):
+        super().__init__()
+        
+        if isinstance(filename, str):
+            volume = climax.read_image(filename, channel_strs)
+            if volume is None:
+                # throw exception instead.
+                print(f'No volume found at that path. The current path is {os.path.curdir}.')
+
+        elif isinstance(filename, list):
+            volume_list: List = []
+            for afile in filename:
+                loaded_stack = climax.read_image(afile, channel_strs)
+                if loaded_stack is not None:
+                    volume_list.append(loaded_stack)
+
+            volume = np.concatenate(np.asarray(volume_list), axis=volume_list[0].ndim-1)
+
+        self.volume: np.ndarray = volume
+        self.slices: np.ndarray = None
+
+        match self.volume.ndim:
+            case 1:
+                self.volume = np.expand_dims(self.volume, axis=(0, 1, 2, 3, ))
+            case 2:
+                self.volume = np.expand_dims(self.volume, axis=(0, 1, 2, ))
+            case 3:
+                self.volume = np.expand_dims(self.volume, axis=(0, 1, ))
+            case 4:
+                self.volume = np.expand_dims(self.volume, axis=0)
+            case 5:
+                pass
+            case _:
+                print(f"I don't know how to deal with {self.volume.ndim}-dimensional images. But file an issue at https://bitbucket.org/rfg_lab/climax/issues and someone will teach me.")
+
+       # image quality control: for images that are not unsigned int, convert to unsigned int with as many bits as necessary for the image range.
+        if not self.volume.dtype.kind == 'u':
+            self.volume = self.volume.astype(np.uint16)
+            im_range = int(np.ceil(self.volume.max()-self.volume.min())) if self.volume.min() < 0. else int(np.ceil(self.volume.max()))
+            min_bytes = int(np.ceil(len(bin(im_range)[2:])/8))
+            self.volume = self.volume.astype(np.dtype(f'uint{min_bytes*8}'))
+
+        self.color = self.volume[0]
+        self.slices = self.color[0]
+
+        self.cmap: str = cmap
+        self.figsize: Tuple[int, int] = figsize
+        self.pix_val_min_max: List = [np.min(self.color), np.max(self.color)]  # stores min and max pixels values in the current channel.
+        self.curslice: int = 0
+        self.view_plane: str = list(climax.orientations.keys())[0]
+
+        self.image_panel = ImagePanel(self.slices[self.curslice])
 
     def compose(self) -> ComposeResult:
         """Create child widgets for the app."""
         yield Header()
-        yield ImagePanel('cells_movie.tif')
+        yield VerticalScroll(self.image_panel, Slider(0, self.slices.shape[0]-1))
         yield Footer()
 
     def action_toggle_dark(self) -> None:
@@ -33,7 +109,40 @@ class climax(App):
             "textual-dark" if self.theme == "textual-light" else "textual-light"
         )
 
+    @classmethod
+    def read_image(cls, file_path: str, channel_strs: Optional[Tuple[str]]=('',)) -> Optional[np.ndarray]:
+        im: np.ndarray = None
+
+        if os.path.isfile(file_path):        
+            _, ext = os.path.splitext(file_path)
+
+            # First try to read images within the allowed extensions.
+            if str.lower(ext) in climax.image_extensions:
+                im = skimage.io.imread(file_path)
+            # If the extension is unknown, try to read as a tiff file.
+            else:
+                try:
+                    im = skimage.io.imread(file_path, plugin='tifffile')
+                except:
+                    return None
+        
+        elif os.path.isdir(file_path):
+            channels: List[np.ndarray] = [[] for _ in channel_strs]
+
+            for filename in os.listdir(file_path):
+                img = junkie.read_image(os.path.join(file_path, filename))
+
+                if img is not None:
+                    index_list = [theindex for theindex in range(len(channel_strs)) if channel_strs[theindex] in filename]
+
+                    if index_list != []:
+                        channels[index_list[0]].append(img)
+
+            im = np.asarray(channels)
+
+        return im
+
 
 if __name__ == "__main__":
-    app = climax()
+    app = climax(sys.argv[1:])
     app.run()
