@@ -9,27 +9,34 @@ import PIL
 
 from rich_pixels import Pixels
 
+from textual import on
 from textual.app import App, ComposeResult, RenderResult
 from textual.containers import HorizontalGroup, VerticalScroll
 from textual.scrollbar import ScrollBar
 from textual.widget import Widget
-from textual.widgets import Footer, Header
+from textual.widgets import Footer, Header, Static
 
 from textual_slider import Slider
 
 __version__: str = '2025.1.0'  # this must be here for pyproject.toml to find it.
 
 
-class ImagePanel(Widget):    
+class ImagePanel(Static, can_focus=True):    
 
-    def __init__(self, theimage:np.ndarray):
-        super().__init__()
+    def __init__(self, theimage:np.ndarray, id=None):
+        super().__init__(id=id)
 
-        self.pixels = Pixels.from_image(PIL.Image.fromarray(theimage))
-
+        self.set_pixels(theimage)
 
     def render(self) -> RenderResult:
         return self.pixels
+
+    def set_pixels(self, theimage:np.ndarray):
+        self.pixels = Pixels.from_image(PIL.Image.fromarray(theimage))
+
+    def display_slice(self):
+        self.update(self.pixels)
+
 
 
 class climax(App):
@@ -47,6 +54,10 @@ class climax(App):
     def __init__(self, filename: str|List[str]='cells_movie.tif', channel_strs: Optional[Tuple[str]] = ('', ), cmap:str = 'gray', figsize: Tuple[int, int] =(4,4)):
         super().__init__()
         
+        # This if statement here for debugging purposes.
+        if filename==[] or filename is None or filename==False:
+            filename = 'cells_movie.tif'
+
         if isinstance(filename, str):
             volume = climax.read_image(filename, channel_strs)
             if volume is None:
@@ -95,19 +106,27 @@ class climax(App):
         self.curslice: int = 0
         self.view_plane: str = list(climax.orientations.keys())[0]
 
-        self.image_panel = ImagePanel(self.slices[self.curslice])
+        self.image_panel = ImagePanel(self.slices[self.curslice], id="image-panel")
+        self.Z_slider = Slider(0, self.slices.shape[0]-1, id="Z-slider")
 
     def compose(self) -> ComposeResult:
         """Create child widgets for the app."""
-        yield Header()
-        yield VerticalScroll(self.image_panel, Slider(0, self.slices.shape[0]-1))
-        yield Footer()
+        yield Header(id="header")
+        yield VerticalScroll(self.image_panel, self.Z_slider)
+        yield Footer(id="footer")
 
     def action_toggle_dark(self) -> None:
         """An action to toggle dark mode."""
         self.theme = (
             "textual-dark" if self.theme == "textual-light" else "textual-light"
         )
+
+    @on(Slider.Changed)
+    def _Z_slider_change(self) -> None:
+        #if not self._Z_slider.disabled:
+        self.curslice = self.query_one("#Z-slider", Slider).value
+        self.image_panel.set_pixels(self.slices[self.curslice])
+        self.image_panel.display_slice()
 
     @classmethod
     def read_image(cls, file_path: str, channel_strs: Optional[Tuple[str]]=('',)) -> Optional[np.ndarray]:
