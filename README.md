@@ -1,29 +1,115 @@
-# README #
+![Logo](./docs/junkie_logo_100x100.png)
+[![GPLv3 License](https://img.shields.io/badge/License-GPL%20v3-yellow.svg)](https://opensource.org/licenses/GPL-3.0)
 
-This README would normally document whatever steps are necessary to get your application up and running.
+# [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) (a Command Line IMAge eXplorer)
 
-### What is this repository for? ###
+## Installing [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/)
 
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
+We recommend that you install [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) as a tool using [uv](https://github.com/astral-sh/uv):
 
-### How do I get set up? ###
+    $ uv tool install climax-rfglab
 
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
+Doing this will result in the placement of a [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) executable in a bin directory in the PATH, which allows the tool to be run without uv. If the directory with the [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) executable is not on the PATH, a warning will be displayed and the following command can be issued to add it to the PATH:
 
-### Contribution guidelines ###
+    $ uv tool update-shell
 
-* Writing tests
-* Code review
-* Other guidelines
+[CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) can also be installed as a regular [Python](https://www.python.org/downloads/) package using [uv](https://github.com/astral-sh/uv):  
 
-### Who do I talk to? ###
+    $ uv pip install climax-rfglab
 
-* Repo owner or admin
-* Other community or team contact
+or [pip](https://pip.pypa.io/en):
+
+    $ python3 -m pip install climax-rfglab
+
+### A note on the Python interpreter
+
+[CLImax](https://bitbucket.org/rfg_lab/climax/src/master/)requires that you have [Python 3.10 or above](https://www.python.org/downloads/) installed.
+
+## Using [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/)
+How you run [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) depends on how you chose to instaall it.
+
+If you installed [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) as a tool using [uv](https://github.com/astral-sh/uv), then you can invoke [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) with:
+
+    $ climax <filename>
+
+%If you installed [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) as a [Python](https://www.python.org/downloads/) package, you can run it as:
+%
+%    $ python3 -m climax.py <filename>
+
+You can also run [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) without installing, taking advantage of [uvx](https://github.com/astral-sh/uv):
+
+    $ uvx --from climax-rfglab climax <filename>
+
+To start, open a notebook and import [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/):
+
+    from junkie import junkie
+
+There are a few ways to open an image with [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/):
+
+- You can open an image with some other package (e.g. scikit-image, opencv, PIL, etc.) and invoke [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) with a [numpy ndarray](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html) as the parameter:
+
+        import skimage.io as skio
+        astack = skio.imread('cells_movie.tif')
+        myim = junkie(astack)
+
+- You can also specifiy the path to the image that you want to open:
+
+        myim = junkie('cells_movie.tif')
+
+- Or you can indicate a folder that contains an image sequence:
+
+        myim = junkie('./slices')
+
+- If there are image channels split into different files, you can also specify a tuple of strings to distinguish which files in the folder belong to which channel:
+
+        myim = junkie('./slices', ('488', '561'))
+
+- You can use a list of numpy arrays and/or paths to concatenate sideways (i.e. display side-by-side, but all the images must have the same dimensions!!):
+
+        myim = junkie([astack, 'cells_movie.tif'])
+
+- You can combine the list input with the [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) class method *read_image* to display image channels side-by-side:
+
+        myim = junkie([*junkie.read_image('./slices', ('488', '561'))])
+
+[JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) has a couple of additional parameters:
+
+- *cmap* (str) indicates the color map used to display the image. It defaults to *'gray'*. Check [here](https://matplotlib.org/stable/tutorials/colors/colormaps.html) for a list of color maps.
+
+        myim = junkie('cells_movie.tif', cmap='viridis')
+
+- *figsize* (Tuple[int, int]) specifies the image panel size. The image aspect ratio is maintained. It defaults to *(4, 4)*.
+
+        myim = junkie('cells_movie.tif', figsize=(8, 8)
+
+[JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) provides access to the standard [matplotlib](https://matplotlib.org/) toolbar, and also includes a second toolbar with additional functionality:
+
+|icon|function|
+|----------------------------------------|------------------------|
+|![refresh_icon](./docs/refresh_icon.png)|rotate 90&deg; clockwise
+|![refresh_icon](./docs/arrows_h_icon.png)|flip horizontally|
+|![refresh_icon](./docs/arrows_v_icon.png)|flip vertically|
+|![refresh_icon](./docs/shield_icon.png)|invert color map|
+|![refresh_icon](./docs/area_chart_icon.png)|hide/show axes|
+|![refresh_icon](./docs/fast_forward_icon.png)|continuous/discrete update|
+
+## [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) today
+
+As we develop and improve [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/), there may be small changes to the user interface. This is how [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) looks as of today:
+
+![JuNkIE today](./docs/junkie_today.gif)
+
+## Citing [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/)
+
+If you use [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/), please cite this repository. We are working on the paper!
+
+## Adding functionality onto [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/)
+
+If you would like to extend [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/), please check out [JuNkIE-picasso](https://bitbucket.org/raymond_hawkins_utor/junkie_picasso/src/master/), a [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) fork that allows you to define arbitrary image processing pipelines and integrate them into [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/).
+
+## Sponsors
+
+We are grateful for the generous support from the following agencies and institutions, which contribute to the
+development and maintenance of [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/):
+
+![Sponsors](./docs/sponsors.png)
