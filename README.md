@@ -1,4 +1,4 @@
-![Logo](./docs/junkie_logo_100x100.png)
+![Logo](./docs/climax_logo_100x100.png)
 [![GPLv3 License](https://img.shields.io/badge/License-GPL%20v3-yellow.svg)](https://opensource.org/licenses/GPL-3.0)
 
 # [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) (a Command Line IMAge eXplorer)
@@ -32,19 +32,15 @@ If you installed [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) as a
 
     $ climax <filename>
 
-%If you installed [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) as a [Python](https://www.python.org/downloads/) package, you can run it as:
-%
-%    $ python3 -m climax.py <filename>
+If you installed [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) as a [Python](https://www.python.org/downloads/) package, you can run it as:
 
-You can also run [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) without installing, taking advantage of [uvx](https://github.com/astral-sh/uv):
+    $ python3 -m climax.py <filename>
+
+You can also run [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) without installing it, taking advantage of [uvx](https://github.com/astral-sh/uv):
 
     $ uvx --from climax-rfglab climax <filename>
 
-To start, open a notebook and import [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/):
-
-    from junkie import junkie
-
-There are a few ways to open an image with [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/):
+There are a few ways to open an image with [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/):
 
 - You can open an image with some other package (e.g. scikit-image, opencv, PIL, etc.) and invoke [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) with a [numpy ndarray](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html) as the parameter:
 
