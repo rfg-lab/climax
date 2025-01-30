@@ -13,8 +13,7 @@ from textual import on
 from textual.app import App, ComposeResult, RenderResult
 from textual.containers import HorizontalGroup, VerticalScroll
 from textual.scrollbar import ScrollBar
-from textual.widget import Widget
-from textual.widgets import Footer, Header, Static
+from textual.widgets import Footer, Header, Label, Static
 
 from textual_slider import Slider
 
@@ -43,6 +42,12 @@ class climax(App):
     """a Command Line IMAge eXplorer."""
 
     __version__: str = __version__  # defines climax.__version__
+
+    CSS = """
+    Screen {
+        align: center middle;
+    }
+    """
 
     orientations = {'x-y': [0, 1, 2], 'z-x': [1, 2, 0], 'z-y': [2, 1, 0]}
     image_extensions: Tuple[str] = ('.tif', '.tiff', '.jpg', '.jpeg', '.gif', '.png', '.bmp')
@@ -106,13 +111,18 @@ class climax(App):
         self.curslice: int = 0
         self.view_plane: str = list(climax.orientations.keys())[0]
 
-        self.image_panel = ImagePanel(self.slices[self.curslice], id="image-panel")
+        self.Z_slider_name_label = Label("image slice:", id="image-slice-name")
+        self.Z_slider_value_label = Label(f"{self.curslice}", id="image-slice-number")
         self.Z_slider = Slider(0, self.slices.shape[0]-1, id="Z-slider")
+        self.Z_slider_group = HorizontalGroup(self.Z_slider_name_label, self.Z_slider, self.Z_slider_value_label)
+
+        self.image_panel = ImagePanel(self.slices[self.curslice], id="image-panel")
+        
 
     def compose(self) -> ComposeResult:
         """Create child widgets for the app."""
         yield Header(id="header")
-        yield VerticalScroll(self.image_panel, self.Z_slider)
+        yield VerticalScroll(self.Z_slider_group, self.image_panel)
         yield Footer(id="footer")
 
     def action_toggle_dark(self) -> None:
@@ -125,6 +135,7 @@ class climax(App):
     def _Z_slider_change(self) -> None:
         #if not self._Z_slider.disabled:
         self.curslice = self.query_one("#Z-slider", Slider).value
+        self.Z_slider_value_label.update(f"{self.curslice}")
         self.image_panel.set_pixels(self.slices[self.curslice])
         self.image_panel.display_slice()
 
