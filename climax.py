@@ -11,7 +11,7 @@ from rich_pixels import Pixels
 
 from textual import on
 from textual.app import App, ComposeResult, RenderResult
-from textual.containers import HorizontalGroup, VerticalScroll
+from textual.containers import HorizontalGroup, VerticalScroll, Center
 from textual.scrollbar import ScrollBar
 from textual.widgets import Footer, Header, Label, Static
 
@@ -42,13 +42,27 @@ class climax(App):
     """a Command Line IMAge eXplorer."""
 
     __version__: str = __version__  # defines climax.__version__
-
+    
     CSS = """
     Screen {
         align: center middle;
     }
-    """
 
+    #Z-slider-group {
+        text-align: center;
+        content-align: center middle;
+    }
+
+    #image-slice-name {
+        text-align: center;
+        border: 0%;
+    }
+
+    #image-slice-number {
+        text-align: center;
+        border: 0%;
+    }
+    """
     orientations = {'x-y': [0, 1, 2], 'z-x': [1, 2, 0], 'z-y': [2, 1, 0]}
     image_extensions: Tuple[str] = ('.tif', '.tiff', '.jpg', '.jpeg', '.gif', '.png', '.bmp')
     colormaps: List[str] = plt.colormaps()
@@ -114,7 +128,7 @@ class climax(App):
         self.Z_slider_name_label = Label("image slice:", id="image-slice-name")
         self.Z_slider_value_label = Label(f"{self.curslice}", id="image-slice-number")
         self.Z_slider = Slider(0, self.slices.shape[0]-1, id="Z-slider")
-        self.Z_slider_group = HorizontalGroup(self.Z_slider_name_label, self.Z_slider, self.Z_slider_value_label)
+        self.Z_slider_group = HorizontalGroup(self.Z_slider_name_label, self.Z_slider, self.Z_slider_value_label, id="Z-slider-group")
 
         self.image_panel = ImagePanel(self.slices[self.curslice], id="image-panel")
         
