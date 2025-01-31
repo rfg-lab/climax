@@ -43,26 +43,7 @@ class climax(App):
 
     __version__: str = __version__  # defines climax.__version__
     
-    CSS = """
-    Screen {
-        align: center middle;
-    }
-
-    #Z-slider-group {
-        text-align: center;
-        content-align: center middle;
-    }
-
-    #image-slice-name {
-        text-align: center;
-        border: 0%;
-    }
-
-    #image-slice-number {
-        text-align: center;
-        border: 0%;
-    }
-    """
+    CSS_PATH = "climax.tcss"
     orientations = {'x-y': [0, 1, 2], 'z-x': [1, 2, 0], 'z-y': [2, 1, 0]}
     image_extensions: Tuple[str] = ('.tif', '.tiff', '.jpg', '.jpeg', '.gif', '.png', '.bmp')
     colormaps: List[str] = plt.colormaps()

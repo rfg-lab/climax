@@ -1,0 +1,18 @@
+Screen {
+    align: center middle;
+}
+
+#Z-slider-group {
+    text-align: center;
+    content-align: center middle;
+}
+
+#image-slice-name {
+    text-align: center;
+    border: 0%;  # this line here centers the text vertically.
+}
+
+#image-slice-number {
+    text-align: center;
+    border: 0%;  # this line here centers the text vertically.
+}
