@@ -7,12 +7,27 @@ Screen {
     content-align: center middle;
 }
 
-#image-slice-name {
+#image-slice-label {
     text-align: center;
     border: 0%;  # this line here centers the text vertically.
 }
 
-#image-slice-number {
+#image-slice-value {
+    text-align: center;
+    border: 0%;  # this line here centers the text vertically.
+}
+
+#time-slider-group {
+    text-align: center;
+    content-align: center middle;
+}
+
+#time-point-label {
+    text-align: center;
+    border: 0%;  # this line here centers the text vertically.
+}
+
+#time-point-value {
     text-align: center;
     border: 0%;  # this line here centers the text vertically.
 }

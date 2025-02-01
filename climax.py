@@ -106,10 +106,15 @@ class climax(App):
         self.curslice: int = 0
         self.view_plane: str = list(climax.orientations.keys())[0]
 
-        self.Z_slider_name_label = Label("image slice:", id="image-slice-name")
-        self.Z_slider_value_label = Label(f"{self.curslice}", id="image-slice-number")
+        self.Z_slider_name_label = Label("image slice:", id="image-slice-label")
+        self.Z_slider_value_label = Label(f"{self.curslice}", id="image-slice-value")
         self.Z_slider = Slider(0, self.slices.shape[0]-1, id="Z-slider")
         self.Z_slider_group = HorizontalGroup(self.Z_slider_name_label, self.Z_slider, self.Z_slider_value_label, id="Z-slider-group")
+
+        self.time_slider_name_label = Label("time point:", id="time-point-label")
+        self.time_slider_value_label = Label(f"{self.curslice}", id="time-point-value")
+        self.time_slider = Slider(0, self.slices.shape[0]-1, id="time-slider")
+        self.time_slider_group = HorizontalGroup(self.time_slider_name_label, self.time_slider, self.time_slider_value_label, id="time-slider-group")
 
         self.image_panel = ImagePanel(self.slices[self.curslice], id="image-panel")
         
@@ -117,7 +122,7 @@ class climax(App):
     def compose(self) -> ComposeResult:
         """Create child widgets for the app."""
         yield Header(id="header")
-        yield VerticalScroll(self.Z_slider_group, self.image_panel)
+        yield VerticalScroll(self.time_slider_group, self.Z_slider_group, self.image_panel)
         yield Footer(id="footer")
 
     def action_toggle_dark(self) -> None:
