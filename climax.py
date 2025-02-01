@@ -17,7 +17,7 @@ from textual.widgets import Footer, Header, Label, Static
 
 from textual_slider import Slider
 
-__version__: str = '2025.1.0'  # this must be here for pyproject.toml to find it.
+__version__: str = '2025.2.0'  # this must be here for pyproject.toml to find it.
 
 
 class ImagePanel(Static, can_focus=True):    
