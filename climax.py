@@ -68,12 +68,12 @@ class climax(App):
 
     BINDINGS = [("k", "toggle_dark", "Toggle dark mode")]
 
-    def __init__(self, filename: str|List[str]='cells_movie.tif', channel_strs: Optional[Tuple[str]] = ('', ), cmap:str = 'gray', figsize: Tuple[int, int] =(4,4)):
+    def __init__(self, filename: str|List[str]='tests/cells_movie.tif', channel_strs: Optional[Tuple[str]] = ('', ), cmap:str = 'gray', figsize: Tuple[int, int] =(4,4)):
         super().__init__()
         
         # This if statement here for debugging purposes.
         if filename==[] or filename is None or filename==False:
-            filename = 'cells_movie.tif'
+            filename = 'tests/cells_movie.tif'
 
         if isinstance(filename, str):
             volume = climax.read_image(filename, channel_strs)
