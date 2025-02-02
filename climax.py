@@ -111,7 +111,7 @@ class climax(App):
         self.Z_slider = Slider(0, self.slices.shape[0]-1, id="Z-slider")
         self.Z_slider_group = HorizontalGroup(self.Z_slider_name_label, self.Z_slider, self.Z_slider_value_label, id="Z-slider-group")
 
-        self.time_slider_name_label = Label("time point:", id="time-point-label")
+        self.time_slider_name_label = Label("time point: ", id="time-point-label")
         self.time_slider_value_label = Label(f"{self.curslice}", id="time-point-value")
         self.time_slider = Slider(0, self.slices.shape[0]-1, id="time-slider")
         self.time_slider_group = HorizontalGroup(self.time_slider_name_label, self.time_slider, self.time_slider_value_label, id="time-slider-group")

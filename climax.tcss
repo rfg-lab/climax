@@ -7,27 +7,7 @@ Screen {
     content-align: center middle;
 }
 
-#image-slice-label {
-    text-align: center;
-    border: 0%;  # this line here centers the text vertically.
-}
-
-#image-slice-value {
-    text-align: center;
-    border: 0%;  # this line here centers the text vertically.
-}
-
-#time-slider-group {
-    text-align: center;
-    content-align: center middle;
-}
-
-#time-point-label {
-    text-align: center;
-    border: 0%;  # this line here centers the text vertically.
-}
-
-#time-point-value {
+Label {
     text-align: center;
     border: 0%;  # this line here centers the text vertically.
 }
