@@ -2,12 +2,7 @@ Screen {
     align: center middle;
 }
 
-#Z-slider-group {
-    text-align: center;
-    content-align: center middle;
-}
-
 Label {
-    text-align: center;
+    text-align: right;
     border: 0%;  # this line here centers the text vertically.
 }

@@ -36,6 +36,23 @@ class ImagePanel(Static, can_focus=True):
     def display_slice(self):
         self.update(self.pixels)
 
+    """def display_slice(self, reset_slices: Optional[bool] = False):
+        # Transpose the volume to orient according to the slice plane.
+        if reset_slices or self.view_plane != self._plane_selection.value:
+            self.view_plane = self._plane_selection.value
+            self.image_data = np.transpose(self.slices, junkie.orientations[self.view_plane])
+            
+            self._Z_slider.max = self.image_data.shape[0]-1
+
+            self._setupUI()            
+            
+            plt.figure(self.fig)
+            self.im_axes = plt.imshow(self.image_data[self.curslice,:,:], vmin=self._vmin_slider.value, vmax=self._vmax_slider.value, cmap=self.cmap)
+            
+        # Plot slice for the given plane and slice.
+        else:
+            self.im_axes.set(data=self.image_data[self.curslice, :, :], clim=[self._vmin_slider.value, self._vmax_slider.value], cmap=self.cmap)"""
+
 
 
 class climax(App):
@@ -116,13 +133,19 @@ class climax(App):
         self.time_slider = Slider(0, self.slices.shape[0]-1, id="time-slider")
         self.time_slider_group = HorizontalGroup(self.time_slider_name_label, self.time_slider, self.time_slider_value_label, id="time-slider-group")
 
+        self.channel_slider_name_label = Label("channel:    ", id="channel-point-label")
+        self.channel_slider_value_label = Label(f"{self.curslice}", id="channel-point-value")
+        self.channel_slider = Slider(0, self.slices.shape[0]-1, id="channel-slider")
+        self.channel_slider_group = HorizontalGroup(self.channel_slider_name_label, self.channel_slider, self.channel_slider_value_label, id="channel-slider-group")
+
+        self._setupUI()
         self.image_panel = ImagePanel(self.slices[self.curslice], id="image-panel")
         
 
     def compose(self) -> ComposeResult:
         """Create child widgets for the app."""
         yield Header(id="header")
-        yield VerticalScroll(self.time_slider_group, self.Z_slider_group, self.image_panel)
+        yield VerticalScroll(self.channel_slider_group, self.time_slider_group, self.Z_slider_group, self.image_panel)
         yield Footer(id="footer")
 
     def action_toggle_dark(self) -> None:
@@ -138,6 +161,13 @@ class climax(App):
         self.Z_slider_value_label.update(f"{self.curslice}")
         self.image_panel.set_pixels(self.slices[self.curslice])
         self.image_panel.display_slice()
+
+    def _setupUI(self):
+        self.channel_slider.disabled = False if self.volume.shape[0] > 1 else True
+        self.time_slider.disabled = False if self.volume.shape[1] > 1 else True
+        self.Z_slider.disabled = False if self.slices.shape[0] > 1 else True
+        #self._plane_selection.disabled = False if self.slices.shape[0] > 1 else True
+
 
     @classmethod
     def read_image(cls, file_path: str, channel_strs: Optional[Tuple[str]]=('',)) -> Optional[np.ndarray]:
