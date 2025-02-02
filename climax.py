@@ -73,7 +73,7 @@ class climax(App):
         
         # This if statement here for debugging purposes.
         if filename==[] or filename is None or filename==False:
-            filename = 'tests/cells_movie.tif'
+            filename = 'tests/n1_w1C488D-neg_s1_t1.TIF'
 
         if isinstance(filename, str):
             volume = climax.read_image(filename, channel_strs)
@@ -123,19 +123,22 @@ class climax(App):
         self.curslice: int = 0
         self.view_plane: str = list(climax.orientations.keys())[0]
 
+        max_Z = self.slices.shape[0]-1 if self.slices.shape[0]>1 else 1        
         self.Z_slider_name_label = Label("image slice:", id="image-slice-label")
         self.Z_slider_value_label = Label(f"{self.curslice}", id="image-slice-value")
-        self.Z_slider = Slider(0, self.slices.shape[0]-1, id="Z-slider")
+        self.Z_slider = Slider(0, max_Z, id="Z-slider")
         self.Z_slider_group = HorizontalGroup(self.Z_slider_name_label, self.Z_slider, self.Z_slider_value_label, id="Z-slider-group")
 
+        max_time = self.volume.shape[1]-1 if self.volume.shape[1]>1 else 1
         self.time_slider_name_label = Label("time point: ", id="time-point-label")
         self.time_slider_value_label = Label(f"{self.curslice}", id="time-point-value")
-        self.time_slider = Slider(0, self.slices.shape[0]-1, id="time-slider")
+        self.time_slider = Slider(0, max_time, id="time-slider")
         self.time_slider_group = HorizontalGroup(self.time_slider_name_label, self.time_slider, self.time_slider_value_label, id="time-slider-group")
 
+        max_channel = self.volume.shape[0]-1 if self.volume.shape[0]>1 else 1
         self.channel_slider_name_label = Label("channel:    ", id="channel-point-label")
         self.channel_slider_value_label = Label(f"{self.curslice}", id="channel-point-value")
-        self.channel_slider = Slider(0, self.slices.shape[0]-1, id="channel-slider")
+        self.channel_slider = Slider(0, max_channel, id="channel-slider")
         self.channel_slider_group = HorizontalGroup(self.channel_slider_name_label, self.channel_slider, self.channel_slider_value_label, id="channel-slider-group")
 
         self._setupUI()
@@ -156,11 +159,27 @@ class climax(App):
 
     @on(Slider.Changed)
     def _Z_slider_change(self) -> None:
-        #if not self._Z_slider.disabled:
-        self.curslice = self.query_one("#Z-slider", Slider).value
-        self.Z_slider_value_label.update(f"{self.curslice}")
-        self.image_panel.set_pixels(self.slices[self.curslice])
-        self.image_panel.display_slice()
+        if not self.Z_slider.disabled:
+            self.curslice = self.query_one("#Z-slider", Slider).value
+            self.Z_slider_value_label.update(f"{self.curslice}")
+            self.image_panel.set_pixels(self.slices[self.curslice])
+            self.image_panel.display_slice()
+
+    @on(Slider.Changed)
+    def _time_slider_change(self) -> None:
+        if not self.time_slider.disabled:
+            self.curslice = self.query_one("#Z-slider", Slider).value
+            self.time_slider_value_label.update(f"{self.curslice}")
+            self.image_panel.set_pixels(self.slices[self.curslice])
+            self.image_panel.display_slice()
+
+    @on(Slider.Changed)
+    def _channel_slider_change(self) -> None:
+        if not self.channel_slider.disabled:
+            self.curslice = self.query_one("#Z-slider", Slider).value
+            self.channel_slider_value_label.update(f"{self.curslice}")
+            self.image_panel.set_pixels(self.slices[self.curslice])
+            self.image_panel.display_slice()
 
     def _setupUI(self):
         self.channel_slider.disabled = False if self.volume.shape[0] > 1 else True
