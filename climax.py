@@ -117,11 +117,11 @@ class climax(App):
         self.color = self.volume[0]
         self.slices = self.color[0]
 
-        self.cmap: str = cmap
-        self.figsize: Tuple[int, int] = figsize
-        self.pix_val_min_max: List = [np.min(self.color), np.max(self.color)]  # stores min and max pixels values in the current channel.
+        self.cmap: str = cmap  # not implemented
+        self.figsize: Tuple[int, int] = figsize  # not implemented
+        self.pix_val_min_max: List = [np.min(self.color), np.max(self.color)]  # not implemented
         self.curslice: int = 0
-        self.view_plane: str = list(climax.orientations.keys())[0]
+        self.view_plane: str = list(climax.orientations.keys())[0]  # not implemented
 
         max_Z = self.slices.shape[0]-1 if self.slices.shape[0]>1 else 1        
         self.Z_slider_name_label = Label("image slice:", id="image-slice-label")
@@ -182,7 +182,7 @@ class climax(App):
             self.image_panel.display_slice()
 
     def _setupUI(self):
-        self.channel_slider.disabled = False if self.volume.shape[0] > 1 else True
+        self.channel_slider.disabled = False if self.volume.shape[0] > 1 else True  # IS THERE A WAY TO GRAY THESE OUT?
         self.time_slider.disabled = False if self.volume.shape[1] > 1 else True
         self.Z_slider.disabled = False if self.slices.shape[0] > 1 else True
         #self._plane_selection.disabled = False if self.slices.shape[0] > 1 else True
