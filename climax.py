@@ -12,6 +12,7 @@ from rich_pixels import Pixels
 from textual import on
 from textual.app import App, ComposeResult, RenderResult
 from textual.containers import HorizontalGroup, VerticalScroll, Center
+from textual.events import MouseRelease
 from textual.scrollbar import ScrollBar
 from textual.widgets import Footer, Header, Label, Static
 
@@ -68,12 +69,12 @@ class climax(App):
 
     BINDINGS = [("k", "toggle_dark", "Toggle dark mode")]
 
-    def __init__(self, filename: str|List[str]='tests/cells_movie.tif', channel_strs: Optional[Tuple[str]] = ('', ), cmap:str = 'gray', figsize: Tuple[int, int] =(4,4)):
+    def __init__(self, filename: str|List[str]='tests/slices', channel_strs: Optional[Tuple[str]] = ('', ), cmap:str = 'gray', figsize: Tuple[int, int] =(4,4)):
         super().__init__()
         
         # This if statement here for debugging purposes.
         if filename==[] or filename is None or filename==False:
-            filename = 'tests/n1_w1C488D-neg_s1_t1.TIF'
+            filename = 'tests/slices'
 
         if isinstance(filename, str):
             volume = climax.read_image(filename, channel_strs)
@@ -157,27 +158,30 @@ class climax(App):
             "textual-dark" if self.theme == "textual-light" else "textual-light"
         )
 
-    @on(Slider.Changed)
+    @on(Slider.Clicked, "#Z-slider")
     def _Z_slider_change(self) -> None:
         if not self.Z_slider.disabled:
-            self.curslice = self.query_one("#Z-slider", Slider).value
+            self.curslice = self.Z_slider.value
             self.Z_slider_value_label.update(f"{self.curslice}")
             self.image_panel.set_pixels(self.slices[self.curslice])
             self.image_panel.display_slice()
 
-    @on(Slider.Changed)
+    @on(Slider.Changed, "#time-slider")
     def _time_slider_change(self) -> None:
         if not self.time_slider.disabled:
-            self.curslice = self.query_one("#Z-slider", Slider).value
-            self.time_slider_value_label.update(f"{self.curslice}")
+            curtime = self.time_slider.value
+            self.slices = self.color[curtime]
+            self.time_slider_value_label.update(f"{curtime}")
             self.image_panel.set_pixels(self.slices[self.curslice])
             self.image_panel.display_slice()
 
-    @on(Slider.Changed)
+    @on(Slider.Changed, "#channel-slider")
     def _channel_slider_change(self) -> None:
         if not self.channel_slider.disabled:
-            self.curslice = self.query_one("#Z-slider", Slider).value
-            self.channel_slider_value_label.update(f"{self.curslice}")
+            curchannel = self.channel_slider.value
+            self.color = self.volume[curchannel]
+            self.slices = self.color[self.time_slider.value]
+            self.channel_slider_value_label.update(f"{curchannel}")
             self.image_panel.set_pixels(self.slices[self.curslice])
             self.image_panel.display_slice()
 
@@ -209,7 +213,7 @@ class climax(App):
             channels: List[np.ndarray] = [[] for _ in channel_strs]
 
             for filename in os.listdir(file_path):
-                img = junkie.read_image(os.path.join(file_path, filename))
+                img = cls.read_image(os.path.join(file_path, filename))
 
                 if img is not None:
                     index_list = [theindex for theindex in range(len(channel_strs)) if channel_strs[theindex] in filename]
