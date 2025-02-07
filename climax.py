@@ -14,7 +14,7 @@ from textual.app import App, ComposeResult, RenderResult
 from textual.containers import HorizontalGroup, VerticalScroll, Center
 from textual.events import MouseRelease
 from textual.scrollbar import ScrollBar
-from textual.widgets import Footer, Header, Label, Static
+from textual.widgets import Button, Footer, Header, Label, Static, Switch
 
 from _slider import Slider
 
@@ -125,6 +125,12 @@ class climax(App):
         self.curslice: int = 0
         self.view_plane: str = list(climax.orientations.keys())[0]  # not implemented
 
+        self.create_UI()
+        self._setupUI()
+        self.image_panel = ImagePanel(self.slices[self.curslice], id="image-panel")
+        
+
+    def create_UI(self):
         max_Z = self.slices.shape[0]-1 if self.slices.shape[0]>1 else 1        
         self.Z_slider_name_label = Label("image slice:", id="image-slice-label")
         self.Z_slider_value_label = Label(f"{self.curslice}", id="image-slice-value")
@@ -143,14 +149,15 @@ class climax(App):
         self.channel_slider = Slider(0, max_channel, id="channel-slider")
         self.channel_slider_group = HorizontalGroup(self.channel_slider_name_label, self.channel_slider, self.channel_slider_value_label, id="channel-slider-group")
 
-        self._setupUI()
-        self.image_panel = ImagePanel(self.slices[self.curslice], id="image-panel")
-        
+        self.continuous_update_label = Label("update: ", id="update-label")
+        self.continuous_update_switch = Switch(value=self.continuous_update, id="update-switch", tooltip="update continuously")
+
+        self.button_bar = HorizontalGroup(self.continuous_update_switch)
 
     def compose(self) -> ComposeResult:
         """Create child widgets for the app."""
         yield Header(id="header")
-        yield VerticalScroll(self.channel_slider_group, self.time_slider_group, self.Z_slider_group, self.image_panel)
+        yield VerticalScroll(self.channel_slider_group, self.time_slider_group, self.Z_slider_group, self.button_bar, self.image_panel)
         yield Footer(id="footer")
 
     def action_toggle_dark(self) -> None:
@@ -207,6 +214,10 @@ class climax(App):
         if not self.channel_slider.disabled and not self.continuous_update:
             self.image_panel.set_pixels(self.slices[self.curslice])
             self.image_panel.display_slice()
+
+    @on(Switch.Changed, "#update-switch")
+    def _update_switch_change(self) -> None:
+        self.continuous_update = not self.continuous_update
 
     def _setupUI(self):
         self.channel_slider.disabled = False if self.volume.shape[0] > 1 else True  # IS THERE A WAY TO GRAY THESE OUT?
