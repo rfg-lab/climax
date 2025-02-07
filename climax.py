@@ -16,7 +16,7 @@ from textual.events import MouseRelease
 from textual.scrollbar import ScrollBar
 from textual.widgets import Footer, Header, Label, Static
 
-from textual_slider import Slider
+from _slider import Slider
 
 __version__: str = '2025.2.0'  # this must be here for pyproject.toml to find it.
 
