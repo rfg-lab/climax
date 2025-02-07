@@ -121,6 +121,7 @@ class climax(App):
         self.cmap: str = cmap  # not implemented
         self.figsize: Tuple[int, int] = figsize  # not implemented
         self.pix_val_min_max: List = [np.min(self.color), np.max(self.color)]  # not implemented
+        self.continuous_update: bool = True  # continuous update or only on mouse up (useful)
         self.curslice: int = 0
         self.view_plane: str = list(climax.orientations.keys())[0]  # not implemented
 
@@ -158,11 +159,19 @@ class climax(App):
             "textual-dark" if self.theme == "textual-light" else "textual-light"
         )
 
-    @on(Slider.Clicked, "#Z-slider")
+    @on(Slider.Changed, "#Z-slider")
     def _Z_slider_change(self) -> None:
         if not self.Z_slider.disabled:
             self.curslice = self.Z_slider.value
             self.Z_slider_value_label.update(f"{self.curslice}")
+
+            if self.continuous_update:
+                self.image_panel.set_pixels(self.slices[self.curslice])
+                self.image_panel.display_slice()
+
+    @on(Slider.Clicked, "#Z-slider")
+    def _Z_slider_click(self) -> None:
+        if not self.Z_slider.disabled and not self.continuous_update:
             self.image_panel.set_pixels(self.slices[self.curslice])
             self.image_panel.display_slice()
 
@@ -172,6 +181,13 @@ class climax(App):
             curtime = self.time_slider.value
             self.slices = self.color[curtime]
             self.time_slider_value_label.update(f"{curtime}")
+            if self.continuous_update:
+                self.image_panel.set_pixels(self.slices[self.curslice])
+                self.image_panel.display_slice()
+
+    @on(Slider.Clicked, "#time-slider")
+    def _time_slider_click(self) -> None:
+        if not self.time_slider.disabled and not self.continuous_update:
             self.image_panel.set_pixels(self.slices[self.curslice])
             self.image_panel.display_slice()
 
@@ -182,6 +198,13 @@ class climax(App):
             self.color = self.volume[curchannel]
             self.slices = self.color[self.time_slider.value]
             self.channel_slider_value_label.update(f"{curchannel}")
+            if self.continuous_update:
+                self.image_panel.set_pixels(self.slices[self.curslice])
+                self.image_panel.display_slice()
+
+    @on(Slider.Clicked, "#channel-slider")
+    def _channel_slider_click(self) -> None:
+        if not self.channel_slider.disabled and not self.continuous_update:
             self.image_panel.set_pixels(self.slices[self.curslice])
             self.image_panel.display_slice()
 
