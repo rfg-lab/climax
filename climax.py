@@ -11,7 +11,7 @@ from rich_pixels import Pixels
 
 from textual import on
 from textual.app import App, ComposeResult, RenderResult
-from textual.containers import HorizontalGroup, Vertical, VerticalScroll, Center
+from textual.containers import Horizontal, HorizontalGroup, Vertical, VerticalScroll, Center
 from textual.events import MouseRelease
 from textual.scrollbar import ScrollBar
 from textual.widgets import Button, Footer, Header, Label, Static, Switch
@@ -149,6 +149,16 @@ class climax(App):
         self.channel_slider = Slider(0, max_channel, id="channel-slider")
         self.channel_slider_group = HorizontalGroup(self.channel_slider_name_label, self.channel_slider, self.channel_slider_value_label, id="channel-slider-group")
 
+        self.vmin_label = Label("minimum pixel value:", id="vmin-label")
+        self.vmin_value_label = Label(f"{self.curslice}", id="vmin-value-label")
+        self.vmin_slider = Slider(0, self.pix_val_min_max[1], id="vmin-slider")
+        self.vmin_group = HorizontalGroup(self.vmin_label, self.vmin_slider, self.vmin_value_label, id="vmin-slider-group")
+
+        self.vmax_label = Label("maximum pixel value:", id="vmax-label")
+        self.vmax_value_label = Label(f"{self.curslice}", id="vmax-value-label")
+        self.vmax_slider = Slider(0, self.pix_val_min_max[1], id="vmax-slider")
+        self.vmax_group = HorizontalGroup(self.vmax_label, self.vmax_slider, self.vmax_value_label, id="vmax-slider-group")
+
         self.continuous_update_label = Label("update: ", id="update-label")
         self.continuous_update_switch = Switch(value=self.continuous_update, id="update-switch", tooltip="update continuously")
 
@@ -157,7 +167,7 @@ class climax(App):
     def compose(self) -> ComposeResult:
         """Create child widgets for the app."""
         yield Header(id="header")
-        yield Vertical(self.channel_slider_group, self.time_slider_group, self.Z_slider_group, self.button_bar, VerticalScroll(self.image_panel))
+        yield Vertical(Horizontal(Vertical(self.channel_slider_group, self.time_slider_group, self.Z_slider_group, self.button_bar), Vertical(self.vmin_group, self.vmax_group)), VerticalScroll(self.image_panel))
         yield Footer(id="footer")
 
     def on_mount(self) -> None:
