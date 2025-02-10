@@ -11,7 +11,7 @@ from rich_pixels import Pixels
 
 from textual import on
 from textual.app import App, ComposeResult, RenderResult
-from textual.containers import HorizontalGroup, VerticalScroll, Center
+from textual.containers import HorizontalGroup, Vertical, VerticalScroll, Center
 from textual.events import MouseRelease
 from textual.scrollbar import ScrollBar
 from textual.widgets import Button, Footer, Header, Label, Static, Switch
@@ -157,8 +157,14 @@ class climax(App):
     def compose(self) -> ComposeResult:
         """Create child widgets for the app."""
         yield Header(id="header")
-        yield VerticalScroll(self.channel_slider_group, self.time_slider_group, self.Z_slider_group, self.button_bar, self.image_panel)
+        yield Vertical(self.channel_slider_group, self.time_slider_group, self.Z_slider_group, self.button_bar, VerticalScroll(self.image_panel))
         yield Footer(id="footer")
+
+    def on_mount(self) -> None:
+        #self.image_panel.styles.height = "100%"
+        #self.image_panel.styles.width = "100%"
+        pass
+        
 
     def action_toggle_dark(self) -> None:
         """An action to toggle dark mode."""
@@ -261,5 +267,5 @@ class climax(App):
 
 
 if __name__ == "__main__":
-    app = climax(sys.argv[1:])
+    app = climax(sys.argv[1:], ['488', '561'])
     app.run()
