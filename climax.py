@@ -164,10 +164,12 @@ class climax(App):
 
         self.button_bar = HorizontalGroup(self.continuous_update_switch)
 
+        self.dashboard = Horizontal(Vertical(self.channel_slider_group, self.time_slider_group, self.Z_slider_group, self.button_bar), Vertical(self.vmin_group, self.vmax_group), id='dashboard')
+
     def compose(self) -> ComposeResult:
         """Create child widgets for the app."""
         yield Header(id="header")
-        yield Vertical(Horizontal(Vertical(self.channel_slider_group, self.time_slider_group, self.Z_slider_group, self.button_bar), Vertical(self.vmin_group, self.vmax_group)), VerticalScroll(self.image_panel))
+        yield Vertical(self.dashboard, VerticalScroll(self.image_panel, id="image-scroll"))
         yield Footer(id="footer")
 
     def on_mount(self) -> None:

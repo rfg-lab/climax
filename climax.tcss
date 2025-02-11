@@ -6,3 +6,11 @@ Label {
     text-align: right;
     border: 0%;  # this line here centers the text vertically.
 }
+
+#dashboard {
+    height: 1.5fr;
+}
+
+#image-scroll {
+    height: 3fr;
+}
