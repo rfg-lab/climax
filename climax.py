@@ -23,16 +23,20 @@ __version__: str = '2025.2.0'  # this must be here for pyproject.toml to find it
 
 class ImagePanel(Static, can_focus=True):    
 
-    def __init__(self, theimage:np.ndarray, id=None):
+    def __init__(self, theimage:np.ndarray, cmap: str = 'gray', id=None):
         super().__init__(id=id)
 
+        self.cmap = plt.get_cmap(cmap)
         self.set_pixels(theimage)
 
     def render(self) -> RenderResult:
         return self.pixels
 
     def set_pixels(self, theimage:np.ndarray):
-        self.pixels = Pixels.from_image(PIL.Image.fromarray(theimage))
+        self.pixels = Pixels.from_image(PIL.Image.fromarray(np.uint8(self.cmap(theimage)[:, :, 0]*255)))  # THIS DOES NOT WORK.
+
+    def set_cmap(self, thecmap: str = 'gray'):
+        self.cmap = plt.get_cmap(thecmap)
 
     def display_slice(self):
         self.update(self.pixels)
@@ -69,12 +73,12 @@ class climax(App):
 
     BINDINGS = [("k", "toggle_dark", "Toggle dark mode")]
 
-    def __init__(self, filename: str|List[str]='tests/slices', channel_strs: Optional[Tuple[str]] = ('', ), cmap:str = 'gray', figsize: Tuple[int, int] =(4,4)):
+    def __init__(self, filename: str|List[str]='tests/slices', channel_strs: Optional[Tuple[str]] = ('', ), cmap: str = 'gray', figsize: Tuple[int, int] =(4,4)):
         super().__init__()
         
         # This if statement here for debugging purposes.
         if filename==[] or filename is None or filename==False:
-            filename = 'tests/slices'
+            filename = 'tests/cells_movie.tif'
 
         if isinstance(filename, str):
             volume = climax.read_image(filename, channel_strs)
@@ -93,6 +97,7 @@ class climax(App):
 
         self.volume: np.ndarray = volume
         self.slices: np.ndarray = None
+        self.cmap = plt.get_cmap(cmap)
 
         match self.volume.ndim:
             case 1:
@@ -121,7 +126,8 @@ class climax(App):
         self.cmap: str = cmap  # not implemented
         self.figsize: Tuple[int, int] = figsize  # not implemented
         self.pix_val_min_max: List = [np.min(self.color), np.max(self.color)]  # not implemented
-        self.continuous_update: bool = True  # continuous update or only on mouse up (useful)
+        self.invert_image: bool = False  # invert image
+        self.continuous_update: bool = True  # continuous update or only on mouse up
         self.curslice: int = 0
         self.view_plane: str = list(climax.orientations.keys())[0]  # not implemented
 
@@ -159,10 +165,12 @@ class climax(App):
         self.vmax_slider = Slider(0, self.pix_val_min_max[1], id="vmax-slider")
         self.vmax_group = HorizontalGroup(self.vmax_label, self.vmax_slider, self.vmax_value_label, id="vmax-slider-group")
 
+        self.invert_image_label = Label("invert: ", id="invert-label")
+        self.invert_image_switch = Switch(value=self.invert_image, id="invert-switch", tooltip="invert image")
         self.continuous_update_label = Label("update: ", id="update-label")
         self.continuous_update_switch = Switch(value=self.continuous_update, id="update-switch", tooltip="update continuously")
 
-        self.button_bar = HorizontalGroup(self.continuous_update_switch)
+        self.button_bar = HorizontalGroup(self.invert_image_switch, self.continuous_update_switch)
 
         self.dashboard = Horizontal(Vertical(self.channel_slider_group, self.time_slider_group, self.Z_slider_group, self.button_bar), Vertical(self.vmin_group, self.vmax_group), id='dashboard')
 
@@ -236,6 +244,20 @@ class climax(App):
     @on(Switch.Changed, "#update-switch")
     def _update_switch_change(self) -> None:
         self.continuous_update = not self.continuous_update
+
+    @on(Switch.Changed, "#invert-switch")
+    def _invert_switch_change(self) -> None:
+        self.invert_image = not self.invert_image
+        if self.cmap.endswith("_r"):
+            self.cmap = self.cmap[:-2]
+        else:
+            self.cmap += "_r"
+
+        self.image_panel.set_cmap(self.cmap)
+        self.image_panel.set_pixels(self.slices[self.curslice])
+        self.image_panel.display_slice()
+
+
 
     def _setupUI(self):
         self.channel_slider.disabled = False if self.volume.shape[0] > 1 else True  # IS THERE A WAY TO GRAY THESE OUT?
