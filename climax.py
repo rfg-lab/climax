@@ -26,14 +26,14 @@ class ImagePanel(Static, can_focus=True):
     def __init__(self, theimage:np.ndarray, cmap: str = 'gray', id=None):
         super().__init__(id=id)
 
-        self.cmap = plt.get_cmap(cmap)
+        self.set_cmap(cmap)
         self.set_pixels(theimage)
 
     def render(self) -> RenderResult:
         return self.pixels
 
     def set_pixels(self, theimage:np.ndarray):
-        self.pixels = Pixels.from_image(PIL.Image.fromarray(np.uint8(self.cmap(theimage)[:, :, 0]*255)))  # THIS DOES NOT WORK.
+        self.pixels = Pixels.from_image(PIL.Image.fromarray(np.uint8(self.cmap(theimage)*255)))  # THIS DOES NOT WORK.
 
     def set_cmap(self, thecmap: str = 'gray'):
         self.cmap = plt.get_cmap(thecmap)
@@ -301,5 +301,5 @@ class climax(App):
 
 
 if __name__ == "__main__":
-    app = climax(sys.argv[1:], ['488', '561'])
+    app = climax(sys.argv[1:], ['488', '561'], 'viridis')
     app.run()
