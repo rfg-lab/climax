@@ -241,6 +241,18 @@ class climax(App):
             self.image_panel.set_pixels(self.slices[self.curslice])
             self.image_panel.display_slice()
 
+    @on(Slider.Changed, "#vmin-slider")
+    def _vmin_slider_change(self) -> None:
+        if self.vmin_slider.value > self.vmax_slider.value:
+            self.vmax_slider.value = self.vmin_slider.value
+        self.vmin_value_label.update(f"{self.vmin_slider.value}")
+
+    @on(Slider.Changed, "#vmax-slider")
+    def _vmax_slider_change(self) -> None:
+        if self.vmax_slider.value < self.vmin_slider.value:
+            self.vmin_slider.value = self.vmax_slider.value
+        self.vmax_value_label.update(f"{self.vmax_slider.value}")
+
     @on(Switch.Changed, "#update-switch")
     def _update_switch_change(self) -> None:
         self.continuous_update = not self.continuous_update
