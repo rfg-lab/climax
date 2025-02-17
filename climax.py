@@ -36,7 +36,7 @@ class ImagePanel(Static, can_focus=True):
         mapped_image = np.uint8(self.cmap(theimage)*255)  # apply colormap.
         for achannel in range(mapped_image.shape[2]):
             mapped_image[:, :, achannel] = self.stretch(np.clip(mapped_image[:, :, achannel], vmin, vmax))
-        self.pixels = Pixels.from_image(PIL.Image.fromarray(mapped_image))
+        self.pixels = Pixels.from_image(PIL.Image.fromarray(np.uint8(mapped_image)))
 
     def set_cmap(self, thecmap: str = 'gray'):
         self.cmap = plt.get_cmap(thecmap)
@@ -361,5 +361,5 @@ class climax(App):
 
 
 if __name__ == "__main__":
-    app = climax(sys.argv[1:], ['488', '561'], 'viridis')
+    app = climax(sys.argv[1:], ['488', '561'], 'gray')
     app.run()
