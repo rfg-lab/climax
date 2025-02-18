@@ -35,7 +35,7 @@ class ImagePanel(Static, can_focus=True):
     def set_pixels(self, theimage:np.ndarray, vmin: int = 0, vmax: int = 255):
         mapped_image = np.uint8(self.cmap(theimage)*255)  # apply colormap.
         for achannel in range(mapped_image.shape[2]):
-            mapped_image[:, :, achannel] = self.stretch(np.clip(mapped_image[:, :, achannel], vmin, vmax))
+            mapped_image[:, :, achannel] = self.stretch(np.clip(mapped_image[:, :, achannel], vmin, vmax))  # THIS WORKS FOR 8-BIT IMAGES, NOT FOR 16-BIT IMAGES (or at least not for images with pixel values in a 16-BIT range)
         self.pixels = Pixels.from_image(PIL.Image.fromarray(np.uint8(mapped_image)))
 
     def set_cmap(self, thecmap: str = 'gray'):
@@ -141,7 +141,6 @@ class climax(App):
 
         self.volume: np.ndarray = volume
         self.slices: np.ndarray = None
-        self.cmap = plt.get_cmap(cmap)
 
         match self.volume.ndim:
             case 1:
@@ -177,7 +176,7 @@ class climax(App):
 
         self.create_UI()
         self._setupUI()
-        self.image_panel = ImagePanel(self.slices[self.curslice], id="image-panel")
+        self.image_panel = ImagePanel(self.slices[self.curslice], cmap=self.cmap, id="image-panel")
         
 
     def create_UI(self):
@@ -361,5 +360,5 @@ class climax(App):
 
 
 if __name__ == "__main__":
-    app = climax(sys.argv[1:], ['488', '561'], 'gray')
+    app = climax(sys.argv[1:], ['488', '561'], 'viridis')
     app.run()
