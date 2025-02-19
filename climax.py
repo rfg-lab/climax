@@ -14,7 +14,7 @@ from textual.app import App, ComposeResult, RenderResult
 from textual.containers import Horizontal, HorizontalGroup, Vertical, VerticalScroll, Center
 from textual.events import MouseRelease
 from textual.scrollbar import ScrollBar
-from textual.widgets import Button, Footer, Header, Label, Static, Switch
+from textual.widgets import Button, Footer, Header, Label, Select, Static, Switch
 
 from _slider import Slider
 
@@ -213,9 +213,12 @@ class climax(App):
         self.continuous_update_label = Label("update: ", id="update-label")
         self.continuous_update_switch = Switch(value=self.continuous_update, id="update-switch", tooltip="update continuously")
 
+        self.auto_contrast_button = Button("auto", id="auto-contrast-button")
+        self.colormap_select = Select.from_values(self.colormaps, value=self.cmap, id="colormap-select")
+
         self.button_bar = HorizontalGroup(self.invert_image_switch, self.continuous_update_switch)
 
-        self.dashboard = Horizontal(Vertical(self.channel_slider_group, self.time_slider_group, self.Z_slider_group, self.button_bar), Vertical(self.vmin_group, self.vmax_group), id='dashboard')
+        self.dashboard = Horizontal(Vertical(self.channel_slider_group, self.time_slider_group, self.Z_slider_group, self.button_bar), Vertical(self.vmin_group, self.vmax_group, Horizontal(self.auto_contrast_button, self.colormap_select)), id='dashboard')
 
     def compose(self) -> ComposeResult:
         """Create child widgets for the app."""
@@ -312,10 +315,21 @@ class climax(App):
         else:
             self.cmap += "_r"
 
+        self.colormap_select.value = self.cmap
         self.image_panel.set_cmap(self.cmap)
         self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
         self.image_panel.display_slice()
 
+    @on(Button.Pressed, "#auto-contrast-button")
+    def _auto_contrast_pressed(self) -> None:
+        pass
+
+    @on(Select.Changed, "#colormap-select")
+    def __cmap_changed(self) -> None:
+        self.cmap = self.colormap_select.value
+        self.image_panel.set_cmap(self.cmap)
+        self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
+        self.image_panel.display_slice()
 
 
     def _setupUI(self):
