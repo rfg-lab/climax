@@ -208,6 +208,7 @@ class climax(App):
         self.vmax_slider = Slider(0, self.pix_val_min_max[1], value=self.pix_val_min_max[1], id="vmax-slider")
         self.vmax_group = HorizontalGroup(self.vmax_label, self.vmax_slider, self.vmax_value_label, id="vmax-slider-group")
 
+        self.rotate_button = Button("rotate", id="rotate-button", tooltip="rotate 90° clockwise")
         self.invert_image_label = Label("invert: ", id="invert-label")
         self.invert_image_switch = Switch(value=self.invert_image, id="invert-switch", tooltip="invert image")
         self.continuous_update_label = Label("update: ", id="update-label")
@@ -216,7 +217,7 @@ class climax(App):
         self.auto_contrast_button = Button("auto", id="auto-contrast-button")
         self.colormap_select = Select.from_values(self.colormaps, value=self.cmap, id="colormap-select")
 
-        self.button_bar = HorizontalGroup(self.invert_image_switch, self.continuous_update_switch)
+        self.button_bar = HorizontalGroup(self.rotate_button, self.invert_image_switch, self.continuous_update_switch)
 
         self.dashboard = Horizontal(Vertical(self.channel_slider_group, self.time_slider_group, self.Z_slider_group, self.button_bar), Vertical(self.vmin_group, self.vmax_group, Horizontal(self.auto_contrast_button, self.colormap_select)), id='dashboard')
 
@@ -300,6 +301,14 @@ class climax(App):
         if self.vmax_slider.value < self.vmin_slider.value:
             self.vmin_slider.value = self.vmax_slider.value
         self.vmax_value_label.update(f"{self.vmax_slider.value}")
+        self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
+        self.image_panel.display_slice()
+
+    @on(Button.Pressed, "#rotate-button")
+    def _rotate_button_press(self) -> None:
+        self.volume = np.rot90(self.volume, -1, (3, 4))
+        self.color = self.volume[self.channel_slider.value]
+        self.slices = self.color[self.time_slider.value]
         self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
         self.image_panel.display_slice()
 
