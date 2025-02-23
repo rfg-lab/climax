@@ -117,6 +117,8 @@ class climax(App):
 
     BINDINGS = [("k", "toggle_dark", "Toggle dark mode")]
 
+    AUTO_FOCUS = "#Z-slider"
+
     def __init__(self, filename: str|List[str]='tests/slices', channel_strs: Optional[Tuple[str]] = ('', ), cmap: str = 'gray', figsize: Tuple[int, int] =(4,4)):
         super().__init__()
         
