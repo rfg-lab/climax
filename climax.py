@@ -6,14 +6,13 @@ import matplotlib.pyplot as plt
 import numpy as np
 import skimage
 import PIL
+from PIL import Image
 
 from rich_pixels import Pixels
 
-from textual import on
+from textual import on, events
 from textual.app import App, ComposeResult, RenderResult
-from textual.containers import Horizontal, HorizontalGroup, Vertical, VerticalScroll, Center
-from textual.events import MouseRelease
-from textual.scrollbar import ScrollBar
+from textual.containers import Horizontal, HorizontalGroup, Vertical, VerticalScroll
 from textual.widgets import Button, Footer, Header, Label, Select, Static, Switch
 
 from _slider import Slider
@@ -32,17 +31,28 @@ class ImagePanel(Static, can_focus=True):
     def render(self) -> RenderResult:
         return self.pixels
 
-    def set_pixels(self, theimage:np.ndarray, vmin: int = 0, vmax: int = 255):
+    def set_pixels(self, theimage: np.ndarray, vmin: int = 0, vmax: int = 255):
+        self.image = theimage
         mapped_image = np.uint8(self.cmap(theimage)*255)  # apply colormap.
         for achannel in range(mapped_image.shape[2]):
             mapped_image[:, :, achannel] = self.stretch(np.clip(mapped_image[:, :, achannel], vmin, vmax))  # THIS WORKS FOR 8-BIT IMAGES, NOT FOR 16-BIT IMAGES (or at least not for images with pixel values in a 16-BIT range)
-        self.pixels = Pixels.from_image(PIL.Image.fromarray(np.uint8(mapped_image)))
+        self.pixels = Pixels.from_image(PIL.Image.fromarray(np.uint8(mapped_image))) 
 
     def set_cmap(self, thecmap: str = 'gray'):
         self.cmap = plt.get_cmap(thecmap)
 
     def display_slice(self):
         self.update(self.pixels)
+
+    async def _on_mouse_move(self, event: events.MouseMove) -> None:
+        x, y = event.x, 2*event.y
+        y1 = y+1
+
+        if x < self.image.shape[1] and y1 < self.image.shape[0]:
+            self.tooltip = f"({x}, {y}/{y1})=({self.image[y, x]}/{self.image[y1, x]})"  # We do not seem to be able to get subpixel resolution for the MouseEvent.
+        else:
+            self.tooltip = None
+        event.stop()
 
     """def display_slice(self, reset_slices: Optional[bool] = False):
         # Transpose the volume to orient according to the slice plane.
@@ -103,7 +113,7 @@ class ImagePanel(Static, can_focus=True):
 
         return image_out
 
-
+        
 class climax(App):
     """a Command Line IMAge eXplorer."""
 
