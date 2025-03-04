@@ -134,7 +134,7 @@ class climax(App):
         
         # This if statement here for debugging purposes.
         if filename==[] or filename is None or filename==False:
-            filename = 'tests/cells_movie.tif'
+            filename = 'tests/a16bmovie.tif'
 
         if isinstance(filename, str):
             volume = climax.read_image(filename, channel_strs)
@@ -259,13 +259,19 @@ class climax(App):
             self.curslice = self.Z_slider.value
             self.Z_slider_value_label.update(f"{self.curslice}")
 
-            if self.continuous_update:
+            if self.continuous_update:  # this will not update the image if you use the keyboard to browse across slices. Need to add a key up event similar to the Slider.Clicked event.
                 self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
                 self.image_panel.display_slice()
 
     @on(Slider.Clicked, "#Z-slider")
     def _Z_slider_click(self) -> None:
         if not self.Z_slider.disabled and not self.continuous_update:
+            self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
+            self.image_panel.display_slice()
+
+    @on(Slider.Keyed, "#Z-slider")
+    def _Z_slider_key(self) -> None:
+        if not self.Z_slider.disabled:
             self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
             self.image_panel.display_slice()
 
@@ -278,6 +284,15 @@ class climax(App):
             if self.continuous_update:
                 self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
                 self.image_panel.display_slice()
+
+    @on(Slider.Keyed, "#time-slider")
+    def _time_slider_key(self) -> None:
+        if not self.time_slider.disabled:
+            curtime = self.time_slider.value
+            self.slices = self.color[curtime]
+            self.time_slider_value_label.update(f"{curtime}")
+            self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
+            self.image_panel.display_slice()
 
     @on(Slider.Clicked, "#time-slider")
     def _time_slider_click(self) -> None:
@@ -296,6 +311,16 @@ class climax(App):
                 self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
                 self.image_panel.display_slice()
 
+    @on(Slider.Keyed, "#channel-slider")
+    def _channel_slider_key(self) -> None:
+        if not self.channel_slider.disabled:
+            curchannel = self.channel_slider.value
+            self.color = self.volume[curchannel]
+            self.slices = self.color[self.time_slider.value]
+            self.channel_slider_value_label.update(f"{curchannel}")
+            self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
+            self.image_panel.display_slice()
+
     @on(Slider.Clicked, "#channel-slider")
     def _channel_slider_click(self) -> None:
         if not self.channel_slider.disabled and not self.continuous_update:
@@ -307,16 +332,46 @@ class climax(App):
         if self.vmin_slider.value > self.vmax_slider.value:
             self.vmax_slider.value = self.vmin_slider.value
         self.vmin_value_label.update(f"{self.vmin_slider.value}")
+        if self.continuous_update:
+            self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
+            self.image_panel.display_slice()
+
+    @on(Slider.Keyed, "#vmin-slider")
+    def _vmin_slider_key(self) -> None:
+        if self.vmin_slider.value > self.vmax_slider.value:
+            self.vmax_slider.value = self.vmin_slider.value
+        self.vmin_value_label.update(f"{self.vmin_slider.value}")
         self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
         self.image_panel.display_slice()
+
+    @on(Slider.Clicked, "#vmin-slider")
+    def _vmin_slider_click(self) -> None:
+            if not self.continuous_update:
+                self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
+                self.image_panel.display_slice()
 
     @on(Slider.Changed, "#vmax-slider")
     def _vmax_slider_change(self) -> None:
         if self.vmax_slider.value < self.vmin_slider.value:
             self.vmin_slider.value = self.vmax_slider.value
         self.vmax_value_label.update(f"{self.vmax_slider.value}")
+        if self.continuous_update:
+            self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
+            self.image_panel.display_slice()
+
+    @on(Slider.Keyed, "#vmax-slider")
+    def _vmax_slider_key(self) -> None:
+        if self.vmax_slider.value < self.vmin_slider.value:
+            self.vmin_slider.value = self.vmax_slider.value
+        self.vmax_value_label.update(f"{self.vmax_slider.value}")
         self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
         self.image_panel.display_slice()
+
+    @on(Slider.Clicked, "#vmax-slider")
+    def _vmax_slider_click(self) -> None:
+            if not self.continuous_update:
+                self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
+                self.image_panel.display_slice()
 
     @on(Button.Pressed, "#rotate-button")
     def _rotate_button_press(self) -> None:
@@ -361,7 +416,7 @@ class climax(App):
 
     @on(Button.Pressed, "#auto-contrast-button")
     def _auto_contrast_pressed(self) -> None:
-        pass
+        pass  # this should stretch within the limits of the current slice, similar to how imagej does it (how about junkie?)
 
     @on(Select.Changed, "#colormap-select")
     def __cmap_changed(self) -> None:

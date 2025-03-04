@@ -16,10 +16,10 @@ from textual.widget import Widget
 class Slider(Widget, can_focus=True):
     """A simple slider widget -- most code blatantly stolen from textual_slider by Tom Gooding - https://github.com/TomJGooding/textual-slider"""
 
-    BINDINGS = [
-        Binding("right", "slide_right", "Slide Right", show=False),
-        Binding("left", "slide_left", "Slide Left", show=False),
-    ]
+    #BINDINGS = [
+    #    Binding("right", "slide_right", "Slide Right", show=False),
+    #    Binding("left", "slide_left", "Slide Left", show=False),
+    #]
 
     COMPONENT_CLASSES = {"slider--slider"}
 
@@ -76,6 +76,23 @@ class Slider(Widget, can_focus=True):
             super().__init__()
             self.value: int = value
             self.slider: Slider = slider
+
+        @property
+        def control(self) -> Slider:
+            return self.slider
+
+    ## This class added by RFG to generate a key pressed.
+    class Keyed(Message):
+        """Posted when the slider is focused and a key is pressed.
+
+        This message can be handled using an `on_slider_keyed` method.
+        """
+
+        def __init__(self, slider: Slider, value: int, key: str) -> None:
+            super().__init__()
+            self.value: int = value
+            self.slider: Slider = slider
+            self.key: str = key
 
         @property
         def control(self) -> Slider:
@@ -195,3 +212,16 @@ class Slider(Widget, can_focus=True):
         # Added by RFG to emit a clicked message.
         self.post_message(self.Clicked(self, self.value))
 
+    async def _on_key(self, event: events.Key) -> None:
+        event.stop()
+
+        match event.key:
+            case 'left':
+                self.action_slide_left()
+                self.post_message(self.Keyed(self, self.value, event.key))
+
+            case 'right':
+                self.action_slide_right()
+                self.post_message(self.Keyed(self, self.value, event.key))
+
+            
