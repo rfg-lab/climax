@@ -35,7 +35,7 @@ class ImagePanel(Static, can_focus=True):
         self.image = theimage
         mapped_image = np.uint8(self.cmap(theimage)*255)  # apply colormap.
         for achannel in range(mapped_image.shape[2]):
-            mapped_image[:, :, achannel] = self.stretch(np.clip(mapped_image[:, :, achannel], vmin, vmax))  # THIS WORKS FOR 8-BIT IMAGES, NOT FOR 16-BIT IMAGES (or at least not for images with pixel values in a 16-BIT range)
+            mapped_image[:, :, achannel] = self.stretch(np.clip(mapped_image[:, :, achannel], vmin, vmax))  # THIS WORKS FOR 8-BIT IMAGES, HOW ABOUT FOR 16-BIT IMAGES (or images with pixel values in a 16-BIT range)
         self.pixels = Pixels.from_image(PIL.Image.fromarray(np.uint8(mapped_image))) 
 
     def set_cmap(self, thecmap: str = 'gray'):
@@ -134,7 +134,7 @@ class climax(App):
         
         # This if statement here for debugging purposes.
         if filename==[] or filename is None or filename==False:
-            filename = 'tests/a16bmovie.tif'
+            filename = 'tests/cells_movie.tif'
 
         if isinstance(filename, str):
             volume = climax.read_image(filename, channel_strs)
@@ -416,7 +416,13 @@ class climax(App):
 
     @on(Button.Pressed, "#auto-contrast-button")
     def _auto_contrast_pressed(self) -> None:
-        pass  # this should stretch within the limits of the current slice, similar to how imagej does it (how about junkie?)
+        low = np.min(self.slices[self.curslice,:,:])
+        high = np.max(self.slices[self.curslice,:,:])
+
+        self.vmin_slider.value = low  # This triggers vmin and vmax changed events. Would be nicer if only one event was triggered that run the commeted code below, but we still need to update the sliders ...
+        self.vmax_slider.value = high
+        #self.image_panel.set_pixels(self.slices[self.curslice], low, high)
+        #self.image_panel.display_slice()
 
     @on(Select.Changed, "#colormap-select")
     def __cmap_changed(self) -> None:
