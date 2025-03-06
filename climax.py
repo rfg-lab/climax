@@ -231,7 +231,7 @@ class climax(App):
         self.auto_contrast_button = Button("auto", id="auto-contrast-button")
         self.colormap_select = Select.from_values(self.colormaps, value=self.cmap, id="colormap-select")
 
-        self.button_bar = HorizontalGroup(self.rotate_button, self.flip_horizontal_button, self.flip_vertical_button, self.invert_image_switch, self.continuous_update_switch)
+        self.button_bar = HorizontalGroup(self.rotate_button, self.flip_horizontal_button, self.flip_vertical_button, self.invert_image_label, self.invert_image_switch, self.continuous_update_label, self.continuous_update_switch)
 
         self.dashboard = Horizontal(Vertical(self.channel_slider_group, self.time_slider_group, self.Z_slider_group, self.button_bar), Vertical(self.vmin_group, self.vmax_group, Horizontal(self.auto_contrast_button, self.colormap_select)), id='dashboard')
 
