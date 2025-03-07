@@ -2,15 +2,24 @@ Screen {
     align: center middle;
 }
 
+#main {
+    /*width: 100h;
+    height: 100w;*/
+    width: auto;
+    height: auto;
+    border: heavy white;
+}
+
 Label {
     text-align: right;
-    border: 0%;  # this line here centers the text vertically.
+    border: 0%;  /* this line here centers the text vertically */
 }
 
 #dashboard {
-    height: 1.5fr;
+    height: 14;
 }
 
 #image-scroll {
-    height: 3fr;
+    height: 1fr;
+    border: red
 }

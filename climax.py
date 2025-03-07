@@ -12,7 +12,7 @@ from rich_pixels import Pixels
 
 from textual import on, events
 from textual.app import App, ComposeResult, RenderResult
-from textual.containers import Horizontal, HorizontalGroup, Vertical, VerticalScroll
+from textual.containers import Horizontal, HorizontalGroup, HorizontalScroll, Vertical, VerticalScroll
 from textual.widgets import Button, Footer, Header, Label, Select, Static, Switch
 
 from _slider import Slider
@@ -196,29 +196,29 @@ class climax(App):
         self.Z_slider_name_label = Label("image slice:", id="image-slice-label")
         self.Z_slider_value_label = Label(f"{self.curslice}", id="image-slice-value")
         self.Z_slider = Slider(0, max_Z, id="Z-slider")
-        self.Z_slider_group = HorizontalGroup(self.Z_slider_name_label, self.Z_slider, self.Z_slider_value_label, id="Z-slider-group")
+        self.Z_slider_group = HorizontalScroll(self.Z_slider_name_label, self.Z_slider, self.Z_slider_value_label, id="Z-slider-group")
 
         max_time = self.volume.shape[1]-1 if self.volume.shape[1]>1 else 1
         self.time_slider_name_label = Label("time point: ", id="time-point-label")
         self.time_slider_value_label = Label(f"{self.curslice}", id="time-point-value")
         self.time_slider = Slider(0, max_time, id="time-slider")
-        self.time_slider_group = HorizontalGroup(self.time_slider_name_label, self.time_slider, self.time_slider_value_label, id="time-slider-group")
+        self.time_slider_group = HorizontalScroll(self.time_slider_name_label, self.time_slider, self.time_slider_value_label, id="time-slider-group")
 
         max_channel = self.volume.shape[0]-1 if self.volume.shape[0]>1 else 1
         self.channel_slider_name_label = Label("channel:    ", id="channel-point-label")
         self.channel_slider_value_label = Label(f"{self.curslice}", id="channel-point-value")
         self.channel_slider = Slider(0, max_channel, id="channel-slider")
-        self.channel_slider_group = HorizontalGroup(self.channel_slider_name_label, self.channel_slider, self.channel_slider_value_label, id="channel-slider-group")
+        self.channel_slider_group = HorizontalScroll(self.channel_slider_name_label, self.channel_slider, self.channel_slider_value_label, id="channel-slider-group")
 
         self.vmin_label = Label("minimum pixel value:", id="vmin-label")
         self.vmin_value_label = Label(f"{self.curslice}", id="vmin-value-label")
         self.vmin_slider = Slider(0, self.pix_val_min_max[1], value=self.pix_val_min_max[0], id="vmin-slider")
-        self.vmin_group = HorizontalGroup(self.vmin_label, self.vmin_slider, self.vmin_value_label, id="vmin-slider-group")
+        self.vmin_group = HorizontalScroll(self.vmin_label, self.vmin_slider, self.vmin_value_label, id="vmin-slider-group")
 
         self.vmax_label = Label("maximum pixel value:", id="vmax-label")
         self.vmax_value_label = Label(f"{self.curslice}", id="vmax-value-label")
         self.vmax_slider = Slider(0, self.pix_val_min_max[1], value=self.pix_val_min_max[1], id="vmax-slider")
-        self.vmax_group = HorizontalGroup(self.vmax_label, self.vmax_slider, self.vmax_value_label, id="vmax-slider-group")
+        self.vmax_group = HorizontalScroll(self.vmax_label, self.vmax_slider, self.vmax_value_label, id="vmax-slider-group")
 
         self.rotate_button = Button("rotate", id="rotate-button", tooltip="rotate 90° clockwise")
         self.flip_horizontal_button = Button("flip h.", id="fliph-button", tooltip="flip horizontal")
@@ -231,14 +231,14 @@ class climax(App):
         self.auto_contrast_button = Button("auto", id="auto-contrast-button")
         self.colormap_select = Select.from_values(self.colormaps, value=self.cmap, id="colormap-select")
 
-        self.button_bar = HorizontalGroup(self.rotate_button, self.flip_horizontal_button, self.flip_vertical_button, self.invert_image_label, self.invert_image_switch, self.continuous_update_label, self.continuous_update_switch)
+        self.button_bar = HorizontalScroll(self.rotate_button, self.flip_horizontal_button, self.flip_vertical_button, self.invert_image_label, self.invert_image_switch, self.continuous_update_label, self.continuous_update_switch)
 
-        self.dashboard = Horizontal(Vertical(self.channel_slider_group, self.time_slider_group, self.Z_slider_group, self.button_bar), Vertical(self.vmin_group, self.vmax_group, Horizontal(self.auto_contrast_button, self.colormap_select)), id='dashboard')
+        self.dashboard = Horizontal(Vertical(self.channel_slider_group, self.time_slider_group, self.Z_slider_group, self.button_bar), Vertical(self.vmin_group, self.vmax_group, HorizontalScroll(self.auto_contrast_button, self.colormap_select)), id='dashboard')
 
     def compose(self) -> ComposeResult:
         """Create child widgets for the app."""
         yield Header(id="header")
-        yield Vertical(self.dashboard, VerticalScroll(self.image_panel, id="image-scroll"))
+        yield Vertical(self.dashboard, VerticalScroll(self.image_panel, id="image-scroll"), id="main")
         yield Footer(id="footer")
 
     def on_mount(self) -> None:
