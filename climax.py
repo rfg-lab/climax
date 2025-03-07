@@ -10,6 +10,8 @@ from PIL import Image
 
 from rich_pixels import Pixels
 
+import scipy.stats as scistats
+
 from textual import on, events
 from textual.app import App, ComposeResult, RenderResult
 from textual.containers import Horizontal, HorizontalGroup, HorizontalScroll, Vertical, VerticalScroll
@@ -416,8 +418,8 @@ class climax(App):
 
     @on(Button.Pressed, "#auto-contrast-button")
     def _auto_contrast_pressed(self) -> None:
-        low = np.min(self.slices[self.curslice,:,:])
-        high = np.max(self.slices[self.curslice,:,:])
+        low = scistats.mode(self.slices[self.curslice,:,:].ravel())[0]
+        high = np.percentile(self.slices[self.curslice,:,:], 99)
 
         self.vmin_slider.value = low  # This triggers vmin and vmax changed events. Would be nicer if only one event was triggered that run the commeted code below, but we still need to update the sliders ...
         self.vmax_slider.value = high
