@@ -14,12 +14,12 @@ import scipy.stats as scistats
 
 from textual import on, events
 from textual.app import App, ComposeResult, RenderResult
-from textual.containers import Horizontal, HorizontalGroup, HorizontalScroll, Vertical, VerticalScroll
+from textual.containers import Horizontal, HorizontalGroup, HorizontalScroll, Vertical, VerticalScroll, Grid
 from textual.widgets import Button, Footer, Header, Label, Select, Static, Switch
 
 from _slider import Slider
 
-__version__: str = '2025.2.0'  # this must be here for pyproject.toml to find it.
+__version__: str = '2025.3.0'  # this must be here for pyproject.toml to find it.
 
 
 class ImagePanel(Static, can_focus=True):    

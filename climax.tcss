@@ -21,5 +21,4 @@ Label {
 
 #image-scroll {
     height: 1fr;
-    border: red
 }
