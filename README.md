@@ -26,7 +26,7 @@ or [pip](https://pip.pypa.io/en):
 [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/)requires that you have [Python 3.10 or above](https://www.python.org/downloads/) installed.
 
 ## Using [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/)
-How you run [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) depends on how you chose to instaall it.
+How you run [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) depends on how you chose to install it.
 
 If you installed [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) as a tool using [uv](https://github.com/astral-sh/uv), then you can invoke [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) with:
 
