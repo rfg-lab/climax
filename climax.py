@@ -13,7 +13,7 @@ from rich_pixels import Pixels
 from textual import on, events
 from textual.app import App, ComposeResult, RenderResult
 from textual.containers import Horizontal, HorizontalGroup, HorizontalScroll, Vertical, VerticalScroll, Grid
-from textual.widgets import Button, Footer, Header, Label, Select, Static, Switch
+from textual.widgets import Button, Footer, Header, Label, Select, RadioButton, RadioSet, Static, Switch
 
 from _slider import Slider
 
@@ -178,11 +178,11 @@ class climax(App):
         self.color = self.volume[0]
         self.slices = self.color[0]
 
-        self.cmap: str = cmap  # not implemented
+        self.cmap: str = cmap 
         self.figsize: Tuple[int, int] = figsize  # not implemented
-        self.pix_val_min_max: List = [np.min(self.color), np.max(self.color)]  # not implemented
+        self.pix_val_min_max: List = [np.min(self.color), np.max(self.color)]
         self.invert_image: bool = False  # invert image
-        self.continuous_update: bool = True  # continuous update or only on mouse up
+        self.continuous_update: bool = True  # continuous update
         self.curslice: int = 0
         self.view_plane: str = list(climax.orientations.keys())[0]  # not implemented
 
@@ -228,12 +228,14 @@ class climax(App):
         self.continuous_update_label = Label("update: ", id="update-label")
         self.continuous_update_switch = Switch(value=self.continuous_update, id="update-switch", tooltip="update continuously")
 
+        self.slice_radio_set = RadioSet(RadioButton('x-y', value=True),RadioButton('z-y'), RadioButton('z-x'), id="plane-radio", tooltip='slicing plane')
+
         self.auto_contrast_button = Button("auto", id="auto-contrast-button")
         self.colormap_select = Select.from_values(self.colormaps, value=self.cmap, id="colormap-select")
 
         self.button_bar = HorizontalScroll(self.rotate_button, self.flip_horizontal_button, self.flip_vertical_button, self.invert_image_label, self.invert_image_switch, self.continuous_update_label, self.continuous_update_switch)
 
-        self.dashboard = Horizontal(Vertical(self.channel_slider_group, self.time_slider_group, self.Z_slider_group, self.button_bar), Vertical(self.vmin_group, self.vmax_group, HorizontalScroll(self.auto_contrast_button, self.colormap_select)), id='dashboard')
+        self.dashboard = Horizontal(Vertical(self.channel_slider_group, self.time_slider_group, self.Z_slider_group, self.button_bar), self.slice_radio_set, Vertical(self.vmin_group, self.vmax_group, HorizontalScroll(self.auto_contrast_button, self.colormap_select)), id='dashboard')
 
     def compose(self) -> ComposeResult:
         """Create child widgets for the app."""
@@ -259,7 +261,7 @@ class climax(App):
             self.curslice = self.Z_slider.value
             self.Z_slider_value_label.update(f"{self.curslice}")
 
-            if self.continuous_update:  # this will not update the image if you use the keyboard to browse across slices. Need to add a key up event similar to the Slider.Clicked event.
+            if self.continuous_update:
                 self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
                 self.image_panel.display_slice()
 
@@ -419,10 +421,16 @@ class climax(App):
         low = climax.mode(self.slices[self.curslice,:,:].ravel())[0]
         high = np.percentile(self.slices[self.curslice,:,:], 99)
 
-        self.vmin_slider.value = low  # This triggers vmin and vmax changed events. Would be nicer if only one event was triggered that run the commeted code below, but we still need to update the sliders ...
+        self.vmin_slider.value = low  # This triggers vmin and vmax changed events. Would be nicer if only one event was triggered, but we still need to update the sliders ...
         self.vmax_slider.value = high
-        #self.image_panel.set_pixels(self.slices[self.curslice], low, high)
-        #self.image_panel.display_slice()
+
+        old_update = self.continuous_update
+        self.continuous_update = True
+
+        self._vmin_slider_change()
+        self._vmax_slider_change()
+
+        self.continuous_update = old_update
 
     @on(Select.Changed, "#colormap-select")
     def __cmap_changed(self) -> None:
