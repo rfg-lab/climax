@@ -228,8 +228,9 @@ class climax(App):
         self.continuous_update_label = Label("update: ", id="update-label")
         self.continuous_update_switch = Switch(value=self.continuous_update, id="update-switch", tooltip="update continuously")
 
-        self.slice_radio_set = RadioSet(RadioButton('x-y', value=True),RadioButton('z-y'), RadioButton('z-x'), id="plane-radio", tooltip='slicing plane')
-
+        #self.slice_radio_set = RadioSet(RadioButton('x-y', value=True),RadioButton('z-y'), RadioButton('z-x'), id="plane-radio", tooltip='slicing plane')
+        self.slice_radio_set = RadioSet(*[RadioButton(anorientation, value=(not anindex)) for anindex, anorientation in enumerate(self.orientations.keys())], id="plane-radio", tooltip='slicing plane')
+        
         self.auto_contrast_button = Button("auto", id="auto-contrast-button")
         self.colormap_select = Select.from_values(self.colormaps, value=self.cmap, id="colormap-select")
 
