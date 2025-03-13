@@ -184,7 +184,7 @@ class climax(App):
         self.invert_image: bool = False  # invert image
         self.continuous_update: bool = True  # continuous update
         self.curslice: int = 0
-        self.view_plane: str = list(climax.orientations.keys())[0]  # not implemented
+        self.view_plane: str = list(climax.orientations.keys())[0]
 
         self.create_UI()
         self._setupUI()
@@ -262,20 +262,17 @@ class climax(App):
             self.Z_slider_value_label.update(f"{self.curslice}")
 
             if self.continuous_update:
-                self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
-                self.image_panel.display_slice()
+                self.display_slice()
 
     @on(Slider.Clicked, "#Z-slider")
     def _Z_slider_click(self) -> None:
         if not self.Z_slider.disabled and not self.continuous_update:
-            self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
-            self.image_panel.display_slice()
+            self.display_slice()
 
     @on(Slider.Keyed, "#Z-slider")
     def _Z_slider_key(self) -> None:
         if not self.Z_slider.disabled:
-            self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
-            self.image_panel.display_slice()
+            self.display_slice()
 
     @on(Slider.Changed, "#time-slider")
     def _time_slider_change(self) -> None:
@@ -284,8 +281,7 @@ class climax(App):
             self.slices = self.color[curtime]
             self.time_slider_value_label.update(f"{curtime}")
             if self.continuous_update:
-                self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
-                self.image_panel.display_slice()
+                self.display_slice()
 
     @on(Slider.Keyed, "#time-slider")
     def _time_slider_key(self) -> None:
@@ -293,14 +289,12 @@ class climax(App):
             curtime = self.time_slider.value
             self.slices = self.color[curtime]
             self.time_slider_value_label.update(f"{curtime}")
-            self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
-            self.image_panel.display_slice()
+            self.display_slice()
 
     @on(Slider.Clicked, "#time-slider")
     def _time_slider_click(self) -> None:
         if not self.time_slider.disabled and not self.continuous_update:
-            self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
-            self.image_panel.display_slice()
+            self.display_slice()
 
     @on(Slider.Changed, "#channel-slider")
     def _channel_slider_change(self) -> None:
@@ -310,8 +304,7 @@ class climax(App):
             self.slices = self.color[self.time_slider.value]
             self.channel_slider_value_label.update(f"{curchannel}")
             if self.continuous_update:
-                self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
-                self.image_panel.display_slice()
+                self.display_slice()
 
     @on(Slider.Keyed, "#channel-slider")
     def _channel_slider_key(self) -> None:
@@ -320,14 +313,12 @@ class climax(App):
             self.color = self.volume[curchannel]
             self.slices = self.color[self.time_slider.value]
             self.channel_slider_value_label.update(f"{curchannel}")
-            self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
-            self.image_panel.display_slice()
+            self.display_slice()
 
     @on(Slider.Clicked, "#channel-slider")
     def _channel_slider_click(self) -> None:
         if not self.channel_slider.disabled and not self.continuous_update:
-            self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
-            self.image_panel.display_slice()
+            self.display_slice()
 
     @on(Slider.Changed, "#vmin-slider")
     def _vmin_slider_change(self) -> None:
@@ -335,22 +326,19 @@ class climax(App):
             self.vmax_slider.value = self.vmin_slider.value
         self.vmin_value_label.update(f"{self.vmin_slider.value}")
         if self.continuous_update:
-            self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
-            self.image_panel.display_slice()
+            self.display_slice()
 
     @on(Slider.Keyed, "#vmin-slider")
     def _vmin_slider_key(self) -> None:
         if self.vmin_slider.value > self.vmax_slider.value:
             self.vmax_slider.value = self.vmin_slider.value
         self.vmin_value_label.update(f"{self.vmin_slider.value}")
-        self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
-        self.image_panel.display_slice()
+        self.display_slice()
 
     @on(Slider.Clicked, "#vmin-slider")
     def _vmin_slider_click(self) -> None:
             if not self.continuous_update:
-                self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
-                self.image_panel.display_slice()
+                self.display_slice()
 
     @on(Slider.Changed, "#vmax-slider")
     def _vmax_slider_change(self) -> None:
@@ -358,46 +346,40 @@ class climax(App):
             self.vmin_slider.value = self.vmax_slider.value
         self.vmax_value_label.update(f"{self.vmax_slider.value}")
         if self.continuous_update:
-            self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
-            self.image_panel.display_slice()
+            self.display_slice()
 
     @on(Slider.Keyed, "#vmax-slider")
     def _vmax_slider_key(self) -> None:
         if self.vmax_slider.value < self.vmin_slider.value:
             self.vmin_slider.value = self.vmax_slider.value
         self.vmax_value_label.update(f"{self.vmax_slider.value}")
-        self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
-        self.image_panel.display_slice()
+        self.display_slice()
 
     @on(Slider.Clicked, "#vmax-slider")
     def _vmax_slider_click(self) -> None:
             if not self.continuous_update:
-                self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
-                self.image_panel.display_slice()
+                self.display_slice()
 
     @on(Button.Pressed, "#rotate-button")
     def _rotate_button_press(self) -> None:
         self.volume = np.rot90(self.volume, -1, (3, 4))
         self.color = self.volume[self.channel_slider.value]
         self.slices = self.color[self.time_slider.value]
-        self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
-        self.image_panel.display_slice()
+        self.display_slice()
 
     @on(Button.Pressed, "#fliph-button")
     def _flip_horizontal_button_press(self) -> None:
         self.volume = self.volume[..., ::-1]
         self.color = self.volume[self.channel_slider.value]
         self.slices = self.color[self.time_slider.value]
-        self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
-        self.image_panel.display_slice()
+        self.display_slice()
 
     @on(Button.Pressed, "#flipv-button")
     def _flip_vertical_button_press(self) -> None:
         self.volume = self.volume[..., ::-1, :]
         self.color = self.volume[self.channel_slider.value]
         self.slices = self.color[self.time_slider.value]
-        self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
-        self.image_panel.display_slice()
+        self.display_slice()
 
     @on(Switch.Changed, "#update-switch")
     def _update_switch_change(self) -> None:
@@ -413,8 +395,7 @@ class climax(App):
 
         self.colormap_select.value = self.cmap
         self.image_panel.set_cmap(self.cmap)
-        self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
-        self.image_panel.display_slice()
+        self.display_slice()
 
     @on(Button.Pressed, "#auto-contrast-button")
     def _auto_contrast_pressed(self) -> None:
@@ -436,15 +417,17 @@ class climax(App):
     def __cmap_changed(self) -> None:
         self.cmap = self.colormap_select.value
         self.image_panel.set_cmap(self.cmap)
-        self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
-        self.image_panel.display_slice()
+        self.display_slice()
 
+    @on(RadioSet.Changed, "#plane-radio")
+    def _plane_changed(self) -> None:
+        self.display_slice()
 
     def _setupUI(self):
         self.channel_slider.disabled = False if self.volume.shape[0] > 1 else True  # IS THERE A WAY TO GRAY THESE OUT?
         self.time_slider.disabled = False if self.volume.shape[1] > 1 else True
         self.Z_slider.disabled = False if self.slices.shape[0] > 1 else True
-        #self._plane_selection.disabled = False if self.slices.shape[0] > 1 else True
+        self.slice_radio_set.disabled = False if self.slices.shape[0] > 1 else True
 
 
     @classmethod
@@ -479,6 +462,22 @@ class climax(App):
             im = np.asarray(channels)
 
         return im
+    
+    def display_slice(self, reset_slices: Optional[bool] = False):
+        if reset_slices or self.view_plane != str(self.slice_radio_set.pressed_button.label):
+            self.view_plane = str(self.slice_radio_set.pressed_button.label)
+            self.image_data = np.transpose(self.slices, climax.orientations[self.view_plane])
+    
+            self.Z_slider.max = self.image_data.shape[0]-1
+
+            self._setupUI()
+            self.image_panel.set_pixels(self.image_data[self.curslice, :, :], self.vmin_slider.value, self.vmax_slider.value)
+        else:
+            self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)        
+
+        self.image_panel.display_slice()
+            
+           
 
     @classmethod
     def mode(cls, anarray: np.ndarray):
