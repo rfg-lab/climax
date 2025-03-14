@@ -185,10 +185,11 @@ class climax(App):
         self.continuous_update: bool = True  # continuous update
         self.curslice: int = 0
         self.view_plane: str = list(climax.orientations.keys())[0]
+        self.image_data = np.transpose(self.slices, climax.orientations[self.view_plane])
 
         self.create_UI()
         self._setupUI()
-        self.image_panel = ImagePanel(self.slices[self.curslice], cmap=self.cmap, id="image-panel")
+        self.image_panel = ImagePanel(self.image_data[self.curslice], cmap=self.cmap, id="image-panel")
         
 
     def create_UI(self):
@@ -237,6 +238,29 @@ class climax(App):
 
         self.dashboard = Horizontal(Vertical(self.channel_slider_group, self.time_slider_group, self.Z_slider_group, self.button_bar), self.slice_radio_set, Vertical(self.vmin_group, self.vmax_group, HorizontalScroll(self.auto_contrast_button, self.colormap_select)), id='dashboard')
 
+    def _setupUI(self):
+        self.channel_slider.disabled = False if self.volume.shape[0] > 1 else True  # IS THERE A WAY TO GRAY THESE OUT?
+        self.time_slider.disabled = False if self.volume.shape[1] > 1 else True
+        self.Z_slider.disabled = False if self.slices.shape[0] > 1 else True
+        self.slice_radio_set.disabled = False if self.slices.shape[0] > 1 else True
+
+
+    def display_slice(self, reset_slices: Optional[bool] = False):
+        if reset_slices or self.view_plane != str(self.slice_radio_set.pressed_button.label):
+            self.view_plane = str(self.slice_radio_set.pressed_button.label)
+            self.image_data = np.transpose(self.slices, climax.orientations[self.view_plane])
+    
+            self.Z_slider.max = self.image_data.shape[0]-1
+
+            self.curslice = 0
+            self.Z_slider.value = self.curslice
+
+            self._setupUI()
+
+        self.image_panel.set_pixels(self.image_data[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
+
+        self.image_panel.display_slice()
+            
     def compose(self) -> ComposeResult:
         """Create child widgets for the app."""
         yield Header(id="header")
@@ -281,7 +305,7 @@ class climax(App):
             self.slices = self.color[curtime]
             self.time_slider_value_label.update(f"{curtime}")
             if self.continuous_update:
-                self.display_slice()
+                self.display_slice(True)
 
     @on(Slider.Keyed, "#time-slider")
     def _time_slider_key(self) -> None:
@@ -289,12 +313,12 @@ class climax(App):
             curtime = self.time_slider.value
             self.slices = self.color[curtime]
             self.time_slider_value_label.update(f"{curtime}")
-            self.display_slice()
+            self.display_slice(True)
 
     @on(Slider.Clicked, "#time-slider")
     def _time_slider_click(self) -> None:
         if not self.time_slider.disabled and not self.continuous_update:
-            self.display_slice()
+            self.display_slice(True)
 
     @on(Slider.Changed, "#channel-slider")
     def _channel_slider_change(self) -> None:
@@ -304,7 +328,7 @@ class climax(App):
             self.slices = self.color[self.time_slider.value]
             self.channel_slider_value_label.update(f"{curchannel}")
             if self.continuous_update:
-                self.display_slice()
+                self.display_slice(True)
 
     @on(Slider.Keyed, "#channel-slider")
     def _channel_slider_key(self) -> None:
@@ -313,12 +337,12 @@ class climax(App):
             self.color = self.volume[curchannel]
             self.slices = self.color[self.time_slider.value]
             self.channel_slider_value_label.update(f"{curchannel}")
-            self.display_slice()
+            self.display_slice(True)
 
     @on(Slider.Clicked, "#channel-slider")
     def _channel_slider_click(self) -> None:
         if not self.channel_slider.disabled and not self.continuous_update:
-            self.display_slice()
+            self.display_slice(True)
 
     @on(Slider.Changed, "#vmin-slider")
     def _vmin_slider_change(self) -> None:
@@ -365,21 +389,21 @@ class climax(App):
         self.volume = np.rot90(self.volume, -1, (3, 4))
         self.color = self.volume[self.channel_slider.value]
         self.slices = self.color[self.time_slider.value]
-        self.display_slice()
+        self.display_slice(True)
 
     @on(Button.Pressed, "#fliph-button")
     def _flip_horizontal_button_press(self) -> None:
         self.volume = self.volume[..., ::-1]
         self.color = self.volume[self.channel_slider.value]
         self.slices = self.color[self.time_slider.value]
-        self.display_slice()
+        self.display_slice(True)
 
     @on(Button.Pressed, "#flipv-button")
     def _flip_vertical_button_press(self) -> None:
         self.volume = self.volume[..., ::-1, :]
         self.color = self.volume[self.channel_slider.value]
         self.slices = self.color[self.time_slider.value]
-        self.display_slice()
+        self.display_slice(True)
 
     @on(Switch.Changed, "#update-switch")
     def _update_switch_change(self) -> None:
@@ -421,14 +445,7 @@ class climax(App):
 
     @on(RadioSet.Changed, "#plane-radio")
     def _plane_changed(self) -> None:
-        self.display_slice()
-
-    def _setupUI(self):
-        self.channel_slider.disabled = False if self.volume.shape[0] > 1 else True  # IS THERE A WAY TO GRAY THESE OUT?
-        self.time_slider.disabled = False if self.volume.shape[1] > 1 else True
-        self.Z_slider.disabled = False if self.slices.shape[0] > 1 else True
-        self.slice_radio_set.disabled = False if self.slices.shape[0] > 1 else True
-
+        self.display_slice(True)
 
     @classmethod
     def read_image(cls, file_path: str, channel_strs: Optional[Tuple[str]]=('',)) -> Optional[np.ndarray]:
@@ -463,20 +480,6 @@ class climax(App):
 
         return im
     
-    def display_slice(self, reset_slices: Optional[bool] = False):
-        if reset_slices or self.view_plane != str(self.slice_radio_set.pressed_button.label):
-            self.view_plane = str(self.slice_radio_set.pressed_button.label)
-            self.image_data = np.transpose(self.slices, climax.orientations[self.view_plane])
-    
-            self.Z_slider.max = self.image_data.shape[0]-1
-
-            self._setupUI()
-            self.image_panel.set_pixels(self.image_data[self.curslice, :, :], self.vmin_slider.value, self.vmax_slider.value)
-        else:
-            self.image_panel.set_pixels(self.slices[self.curslice], self.vmin_slider.value, self.vmax_slider.value)        
-
-        self.image_panel.display_slice()
-            
            
 
     @classmethod
