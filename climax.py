@@ -2,6 +2,7 @@ import os
 import sys
 from typing import List, Optional, Tuple
 
+from matplotlib import scale
 import matplotlib.pyplot as plt
 import numpy as np
 import skimage
@@ -33,10 +34,10 @@ class ImagePanel(Static, can_focus=True):
 
     def set_pixels(self, theimage: np.ndarray, vmin: int = 0, vmax: int = 255):
         self.image = theimage
-        mapped_image = np.uint8(self.cmap(theimage)*255)  # apply colormap.
+        mapped_image = self.cmap(self.stretch(np.clip(theimage, vmin, vmax)).astype(np.uint8))  # apply colormap. When you invoke a color map like this, it expects pixel values in the range 0-255. stretch does that conversion
         for achannel in range(mapped_image.shape[2]):
-            mapped_image[:, :, achannel] = self.stretch(np.clip(mapped_image[:, :, achannel], vmin, vmax))  # THIS WORKS FOR 8-BIT IMAGES, HOW ABOUT FOR 16-BIT IMAGES (or images with pixel values in a 16-BIT range)
-        self.pixels = Pixels.from_image(PIL.Image.fromarray(np.uint8(mapped_image))) 
+            mapped_image[:, :, achannel] = self.stretch(mapped_image[:, :, achannel])
+        self.pixels = Pixels.from_image(PIL.Image.fromarray(np.uint8(mapped_image)))
 
     def set_cmap(self, thecmap: str = 'gray'):
         self.cmap = plt.get_cmap(thecmap)
@@ -129,12 +130,12 @@ class climax(App):
 
     AUTO_FOCUS = "#Z-slider"
 
-    def __init__(self, filename: str|List[str]='tests/slices', channel_strs: Optional[Tuple[str]] = ('', ), cmap: str = 'gray', figsize: Tuple[int, int] =(4,4)):
+    def __init__(self, filename: str|List[str]='tests/a16bmovie.tif', channel_strs: Optional[Tuple[str]] = ('', ), cmap: str = 'gray', figsize: Tuple[int, int] =(4,4)):
         super().__init__()
         
         # This if statement here for debugging purposes.
         if filename==[] or filename is None or filename==False:
-            filename = 'tests/cells_movie.tif'
+            filename = 'tests/a16bmovie.tif'
 
         if isinstance(filename, str):
             volume = climax.read_image(filename, channel_strs)
@@ -423,8 +424,8 @@ class climax(App):
 
     @on(Button.Pressed, "#auto-contrast-button")
     def _auto_contrast_pressed(self) -> None:
-        low = climax.mode(self.slices[self.curslice,:,:].ravel())[0]
-        high = np.percentile(self.slices[self.curslice,:,:], 99)
+        low = climax.mode(self.image_data[self.curslice,:,:].ravel())[0]
+        high = np.percentile(self.image_data[self.curslice,:,:], 99)
 
         self.vmin_slider.value = low  # This triggers vmin and vmax changed events. Would be nicer if only one event was triggered, but we still need to update the sliders ...
         self.vmax_slider.value = high
