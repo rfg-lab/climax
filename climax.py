@@ -55,23 +55,6 @@ class ImagePanel(Static, can_focus=True):
             self.tooltip = None
         event.stop()
 
-    """def display_slice(self, reset_slices: Optional[bool] = False):
-        # Transpose the volume to orient according to the slice plane.
-        if reset_slices or self.view_plane != self._plane_selection.value:
-            self.view_plane = self._plane_selection.value
-            self.image_data = np.transpose(self.slices, junkie.orientations[self.view_plane])
-            
-            self._Z_slider.max = self.image_data.shape[0]-1
-
-            self._setupUI()            
-            
-            plt.figure(self.fig)
-            self.im_axes = plt.imshow(self.image_data[self.curslice,:,:], vmin=self._vmin_slider.value, vmax=self._vmax_slider.value, cmap=self.cmap)
-            
-        # Plot slice for the given plane and slice.
-        else:
-            self.im_axes.set(data=self.image_data[self.curslice, :, :], clim=[self._vmin_slider.value, self._vmax_slider.value], cmap=self.cmap)"""
-
     def stretch(self, image_array: np.ndarray, minimum: int = 0, maximum: int = 255) \
             -> np.ndarray:
         """
