@@ -229,14 +229,14 @@ class climax(App):
         self.slice_radio_set.disabled = False if self.slices.shape[0] > 1 else True
 
 
-    def display_slice(self, reset_slices: Optional[bool] = False):
+    def display_slice(self, reset_slices: Optional[bool] = False, curslice: Optional[int] = 0):
         if reset_slices or self.view_plane != str(self.slice_radio_set.pressed_button.label):
             self.view_plane = str(self.slice_radio_set.pressed_button.label)
             self.image_data = np.transpose(self.slices, climax.orientations[self.view_plane])
     
             self.Z_slider.max = self.image_data.shape[0]-1
 
-            self.curslice = 0
+            self.curslice = curslice if curslice <= self.Z_slider.max else 0
             self.Z_slider.value = self.curslice
 
             self._setupUI()
@@ -289,7 +289,7 @@ class climax(App):
             self.slices = self.color[curtime]
             self.time_slider_value_label.update(f"{curtime}")
             if self.continuous_update:
-                self.display_slice(True)
+                self.display_slice(True, self.curslice)
 
     @on(Slider.Keyed, "#time-slider")
     def _time_slider_key(self) -> None:
@@ -297,12 +297,12 @@ class climax(App):
             curtime = self.time_slider.value
             self.slices = self.color[curtime]
             self.time_slider_value_label.update(f"{curtime}")
-            self.display_slice(True)
+            self.display_slice(True, self.curslice)
 
     @on(Slider.Clicked, "#time-slider")
     def _time_slider_click(self) -> None:
         if not self.time_slider.disabled and not self.continuous_update:
-            self.display_slice(True)
+            self.display_slice(True, self.curslice)
 
     @on(Slider.Changed, "#channel-slider")
     def _channel_slider_change(self) -> None:
@@ -312,7 +312,7 @@ class climax(App):
             self.slices = self.color[self.time_slider.value]
             self.channel_slider_value_label.update(f"{curchannel}")
             if self.continuous_update:
-                self.display_slice(True)
+                self.display_slice(True, self.curslice)
 
     @on(Slider.Keyed, "#channel-slider")
     def _channel_slider_key(self) -> None:
@@ -321,12 +321,12 @@ class climax(App):
             self.color = self.volume[curchannel]
             self.slices = self.color[self.time_slider.value]
             self.channel_slider_value_label.update(f"{curchannel}")
-            self.display_slice(True)
+            self.display_slice(True, self.curslice)
 
     @on(Slider.Clicked, "#channel-slider")
     def _channel_slider_click(self) -> None:
         if not self.channel_slider.disabled and not self.continuous_update:
-            self.display_slice(True)
+            self.display_slice(True, self.curslice)
 
     @on(Slider.Changed, "#vmin-slider")
     def _vmin_slider_change(self) -> None:
@@ -373,21 +373,21 @@ class climax(App):
         self.volume = np.rot90(self.volume, -1, (3, 4))
         self.color = self.volume[self.channel_slider.value]
         self.slices = self.color[self.time_slider.value]
-        self.display_slice(True)
+        self.display_slice(True, self.curslice)
 
     @on(Button.Pressed, "#fliph-button")
     def _flip_horizontal_button_press(self) -> None:
         self.volume = self.volume[..., ::-1]
         self.color = self.volume[self.channel_slider.value]
         self.slices = self.color[self.time_slider.value]
-        self.display_slice(True)
+        self.display_slice(True, self.curslice)
 
     @on(Button.Pressed, "#flipv-button")
     def _flip_vertical_button_press(self) -> None:
         self.volume = self.volume[..., ::-1, :]
         self.color = self.volume[self.channel_slider.value]
         self.slices = self.color[self.time_slider.value]
-        self.display_slice(True)
+        self.display_slice(True, self.curslice)
 
     @on(Switch.Changed, "#update-switch")
     def _update_switch_change(self) -> None:
