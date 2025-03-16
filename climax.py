@@ -215,7 +215,7 @@ class climax(App):
 
         self.slice_radio_set = RadioSet(*[RadioButton(anorientation, value=(not anindex)) for anindex, anorientation in enumerate(self.orientations.keys())], id="plane-radio", tooltip='slicing plane')
         
-        self.auto_contrast_button = Button("auto", id="auto-contrast-button")
+        self.auto_contrast_button = Button("auto", id="auto-contrast-button", tooltip="Scale display from image mode to 99th percentile")
         self.colormap_select = Select.from_values(self.colormaps, value=self.cmap, id="colormap-select")
 
         self.button_bar = HorizontalScroll(self.rotate_button, self.flip_horizontal_button, self.flip_vertical_button, self.invert_image_label, self.invert_image_switch, self.continuous_update_label, self.continuous_update_switch)
@@ -407,6 +407,7 @@ class climax(App):
 
     @on(Button.Pressed, "#auto-contrast-button")
     def _auto_contrast_pressed(self) -> None:
+        """Scale from mode to 99th percentile."""
         low = climax.mode(self.image_data[self.curslice,:,:].ravel())[0]
         high = np.percentile(self.image_data[self.curslice,:,:], 99)
 
