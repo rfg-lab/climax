@@ -409,7 +409,7 @@ class climax(App):
     def _auto_contrast_pressed(self) -> None:
         """Scale from mode to 99th percentile."""
         low = climax.mode(self.image_data[self.curslice,:,:].ravel())[0]
-        high = np.percentile(self.image_data[self.curslice,:,:], 99)
+        high = int(np.percentile(self.image_data[self.curslice,:,:], 99))
 
         self.vmin_slider.value = low  # This triggers vmin and vmax changed events. Would be nicer if only one event was triggered, but we still need to update the sliders ...
         self.vmax_slider.value = high
