@@ -2,15 +2,12 @@ import os
 import sys
 from typing import List, Optional, Tuple
 
-from matplotlib import scale
 import matplotlib.pyplot as plt
 import numpy as np
-import rich_pixels
 import skimage
 import PIL
-from PIL import Image
 
-from rich_pixels import Pixels, _renderer
+from rich_pixels import Pixels
 
 from textual import on, events
 from textual.app import App, ComposeResult, RenderResult
