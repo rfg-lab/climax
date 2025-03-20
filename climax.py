@@ -14,7 +14,7 @@ from rich_pixels import Pixels, _renderer
 
 from textual import on, events
 from textual.app import App, ComposeResult, RenderResult
-from textual.containers import Horizontal, HorizontalGroup, HorizontalScroll, Vertical, VerticalScroll, Grid
+from textual.containers import Horizontal, HorizontalScroll, Vertical, VerticalScroll
 from textual.widgets import Button, Footer, Header, Label, Select, RadioButton, RadioSet, Static, Switch
 
 from _slider import Slider
