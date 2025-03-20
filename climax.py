@@ -5,11 +5,12 @@ from typing import List, Optional, Tuple
 from matplotlib import scale
 import matplotlib.pyplot as plt
 import numpy as np
+import rich_pixels
 import skimage
 import PIL
 from PIL import Image
 
-from rich_pixels import Pixels
+from rich_pixels import Pixels, _renderer
 
 from textual import on, events
 from textual.app import App, ComposeResult, RenderResult
@@ -109,9 +110,12 @@ class climax(App):
     colormaps: List[str] = plt.colormaps()
 
 
-    BINDINGS = [("k", "toggle_dark", "Toggle dark mode")]
+    BINDINGS = [("k", "toggle_dark", "Toggle dark mode"),
+                ("right", "next_slice", "Next slice"),
+                ("left", "prev_slice", "Previous slice"),
+                ]
 
-    AUTO_FOCUS = "#Z-slider"
+    AUTO_FOCUS = "#image-panel"
 
     def __init__(self, filename: str|List[str]='tests/a16bmovie.tif', channel_strs: Optional[Tuple[str]] = ('', ), cmap: str = 'gray', figsize: Tuple[int, int] =(4,4)):
         super().__init__()
@@ -236,10 +240,15 @@ class climax(App):
     
             self.Z_slider.max = self.image_data.shape[0]-1
 
-            self.curslice = curslice if curslice <= self.Z_slider.max else 0
+            self.curslice = curslice if 0 <= curslice <= self.Z_slider.max else 0
             self.Z_slider.value = self.curslice
 
             self._setupUI()
+
+        elif curslice:
+            self.curslice = curslice if 0 <= curslice <= self.Z_slider.max else self.curslice
+            self.Z_slider.value = self.curslice
+
 
         self.image_panel.set_pixels(self.image_data[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
 
@@ -465,7 +474,11 @@ class climax(App):
 
         return im
     
-           
+    def action_next_slice(self):
+        self.display_slice(curslice=self.curslice+1)
+
+    def action_prev_slice(self):
+        self.display_slice(curslice=self.curslice-1)
 
     @classmethod
     def mode(cls, anarray: np.ndarray):
