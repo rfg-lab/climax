@@ -16,6 +16,8 @@ from textual.widgets import Button, Footer, Header, Label, Select, RadioButton, 
 
 from _slider import Slider
 
+from rich_pixels import _renderer as renderer
+
 __version__: str = '2025.3.0'  # this must be here for pyproject.toml to find it.
 
 
@@ -30,12 +32,12 @@ class ImagePanel(Static, can_focus=True):
     def render(self) -> RenderResult:
         return self.pixels
 
-    def set_pixels(self, theimage: np.ndarray, vmin: int = 0, vmax: int = 255):
+    def set_pixels(self, theimage: np.ndarray, vmin: Optional[int] = 0, vmax: Optional[int] = 255):
         self.image = theimage
         mapped_image = self.cmap(self.stretch(np.clip(theimage, vmin, vmax)).astype(np.uint8))  # apply colormap. When you invoke a color map like this, it expects pixel values in the range 0-255. stretch does that conversion
         for achannel in range(mapped_image.shape[2]):
             mapped_image[:, :, achannel] = self.stretch(mapped_image[:, :, achannel])
-        self.pixels = Pixels.from_image(PIL.Image.fromarray(np.uint8(mapped_image)))
+        self.pixels = Pixels.from_image(PIL.Image.fromarray(np.uint8(mapped_image)), renderer=renderer.FullcellRenderer())  # resize=(75, 75)
 
     def set_cmap(self, thecmap: str = 'gray'):
         self.cmap = plt.get_cmap(thecmap)

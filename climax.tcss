@@ -1,14 +1,19 @@
 Screen {
+    layout: vertical;
     align: center middle;
-    overflow: auto auto;
+    overflow-x: auto;
+    overflow-y: auto;
 }
 
 #main {
-    /*width: 100h;
-    height: 100w;*/
     width: auto;
     height: auto;
     border: heavy white;
+}
+
+#image-panel {
+    width: auto;
+    height: auto;
 }
 
 Label {
@@ -18,8 +23,4 @@ Label {
 
 #dashboard {
     height: 14;
-}
-
-#image-scroll {
-    height: 1fr;
 }
