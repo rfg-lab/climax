@@ -16,8 +16,6 @@ from textual.widgets import Button, Footer, Header, Label, Select, RadioButton, 
 
 from _slider import Slider
 
-from rich_pixels import _renderer as renderer
-
 __version__: str = '2025.3.0'  # this must be here for pyproject.toml to find it.
 
 
@@ -37,7 +35,7 @@ class ImagePanel(Static, can_focus=True):
         mapped_image = self.cmap(self.stretch(np.clip(theimage, vmin, vmax)).astype(np.uint8))  # apply colormap. When you invoke a color map like this, it expects pixel values in the range 0-255. stretch does that conversion
         for achannel in range(mapped_image.shape[2]):
             mapped_image[:, :, achannel] = self.stretch(mapped_image[:, :, achannel])
-        self.pixels = Pixels.from_image(PIL.Image.fromarray(np.uint8(mapped_image)), renderer=renderer.FullcellRenderer())  # resize=(75, 75)
+        self.pixels = Pixels.from_image(PIL.Image.fromarray(np.uint8(mapped_image)))  # resize=(75, 75)
 
     def set_cmap(self, thecmap: str = 'gray'):
         self.cmap = plt.get_cmap(thecmap)
@@ -235,6 +233,7 @@ class climax(App):
     def display_slice(self, reset_slices: Optional[bool] = False, curslice: Optional[int] = 0):
         if reset_slices or self.view_plane != str(self.slice_radio_set.pressed_button.label):
             self.view_plane = str(self.slice_radio_set.pressed_button.label)
+            
             self.image_data = np.transpose(self.slices, climax.orientations[self.view_plane])
     
             self.Z_slider.max = self.image_data.shape[0]-1
@@ -258,12 +257,6 @@ class climax(App):
         yield Header(id="header")
         yield Vertical(self.dashboard, VerticalScroll(self.image_panel, id="image-scroll"), id="main")
         yield Footer(id="footer")
-
-    def on_mount(self) -> None:
-        #self.image_panel.styles.height = "100%"
-        #self.image_panel.styles.width = "100%"
-        pass
-        
 
     def action_toggle_dark(self) -> None:
         """An action to toggle dark mode."""
