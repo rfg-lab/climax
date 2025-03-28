@@ -27,6 +27,7 @@ class ImagePanel(Static, can_focus=True):
         self.set_cmap(cmap)
         self.set_pixels(theimage)
 
+
     def render(self) -> RenderResult:
         return self.pixels
 
@@ -36,7 +37,12 @@ class ImagePanel(Static, can_focus=True):
         for achannel in range(mapped_image.shape[2]):
             mapped_image[:, :, achannel] = self.stretch(mapped_image[:, :, achannel])
         self.pixels = Pixels.from_image(PIL.Image.fromarray(np.uint8(mapped_image)))  # by default uses rich_pixels._renderer.HalfcellRenderer
-        self.renderer_yscale = 0.5
+        
+        # These three lines adjust the dimensions of the image panel to fit the image.
+        self.renderer_yscale = 0.5 # should be 1 for FullcellRenderer.
+        self.styles.width = self.image.shape[1]  
+        self.styles.height = self.image.shape[0]*self.renderer_yscale
+
 
     def set_cmap(self, thecmap: str = 'gray'):
         self.cmap = plt.get_cmap(thecmap)
@@ -255,10 +261,6 @@ class climax(App):
     def compose(self) -> ComposeResult:
         """Create child widgets for the app."""
         yield Header(id="header")
-
-        # Explicitly set the size of the ImagePanel to ensure it exceeds the terminal dimensions
-        self.image_panel.styles.width = self.image_panel.image.shape[1]  
-        self.image_panel.styles.height = self.image_panel.image.shape[0]*self.image_panel.renderer_yscale
 
         image_scroll = VerticalScroll(
             HorizontalScroll(self.image_panel, id="horizontal-scroll"),
