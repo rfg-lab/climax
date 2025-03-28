@@ -1,6 +1,6 @@
 import os
 import sys
-from typing import List, Optional, Tuple
+from typing import Optional
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -35,7 +35,8 @@ class ImagePanel(Static, can_focus=True):
         mapped_image = self.cmap(self.stretch(np.clip(theimage, vmin, vmax)).astype(np.uint8))  # apply colormap. When you invoke a color map like this, it expects pixel values in the range 0-255. stretch does that conversion
         for achannel in range(mapped_image.shape[2]):
             mapped_image[:, :, achannel] = self.stretch(mapped_image[:, :, achannel])
-        self.pixels = Pixels.from_image(PIL.Image.fromarray(np.uint8(mapped_image)))  # resize=(75, 75)
+        self.pixels = Pixels.from_image(PIL.Image.fromarray(np.uint8(mapped_image)))  # by default uses rich_pixels._renderer.HalfcellRenderer
+        self.renderer_yscale = 0.5
 
     def set_cmap(self, thecmap: str = 'gray'):
         self.cmap = plt.get_cmap(thecmap)
@@ -48,7 +49,7 @@ class ImagePanel(Static, can_focus=True):
         y1 = y+1
 
         if x < self.image.shape[1] and y1 < self.image.shape[0]:
-            self.tooltip = f"({x}, {y}/{y1})=({self.image[y, x]}/{self.image[y1, x]})"  # We do not seem to be able to get subpixel resolution for the MouseEvent.
+            self.tooltip = f"(x={x}, y={y}/{y1})=({self.image[y, x]}/{self.image[y1, x]})"  # We do not seem to be able to get subpixel resolution for the MouseEvent.
         else:
             self.tooltip = None
         event.stop()
@@ -100,11 +101,11 @@ class climax(App):
     """a Command Line IMAge eXplorer."""
 
     __version__: str = __version__  # defines climax.__version__
-    
+
     CSS_PATH = "climax.tcss"
     orientations = {'x-y': [0, 1, 2], 'z-x': [1, 2, 0], 'z-y': [2, 1, 0]}
-    image_extensions: Tuple[str] = ('.tif', '.tiff', '.jpg', '.jpeg', '.gif', '.png', '.bmp')
-    colormaps: List[str] = plt.colormaps()
+    image_extensions: tuple[str] = ('.tif', '.tiff', '.jpg', '.jpeg', '.gif', '.png', '.bmp')
+    colormaps: list[str] = plt.colormaps()
 
 
     BINDINGS = [("k", "toggle_dark", "Toggle dark mode"),
@@ -114,7 +115,7 @@ class climax(App):
 
     AUTO_FOCUS = "#image-panel"
 
-    def __init__(self, filename: str|List[str]='tests/a16bmovie.tif', channel_strs: Optional[Tuple[str]] = ('', ), cmap: str = 'gray', figsize: Tuple[int, int] =(4,4)):
+    def __init__(self, filename: str|list[str]='tests/a16bmovie.tif', channel_strs: Optional[tuple[str]] = ('', ), cmap: str = 'gray', figsize: tuple[int, int] =(4,4)):
         super().__init__()
         
         # This if statement here for debugging purposes.
@@ -128,7 +129,7 @@ class climax(App):
                 print(f'No volume found at that path. The current path is {os.path.curdir}.')
 
         elif isinstance(filename, list):
-            volume_list: List = []
+            volume_list: list = []
             for afile in filename:
                 loaded_stack = climax.read_image(afile, channel_strs)
                 if loaded_stack is not None:
@@ -164,8 +165,8 @@ class climax(App):
         self.slices = self.color[0]
 
         self.cmap: str = cmap 
-        self.figsize: Tuple[int, int] = figsize  # not implemented
-        self.pix_val_min_max: List = [np.min(self.color), np.max(self.color)]
+        self.figsize: tuple[int, int] = figsize  # not implemented
+        self.pix_val_min_max: list = [np.min(self.color), np.max(self.color)]
         self.invert_image: bool = False  # invert image
         self.continuous_update: bool = True  # continuous update
         self.curslice: int = 0
@@ -175,7 +176,6 @@ class climax(App):
         self.create_UI()
         self._setupUI()
         self.image_panel = ImagePanel(self.image_data[self.curslice], cmap=self.cmap, id="image-panel")
-        
 
     def create_UI(self):
         max_Z = self.slices.shape[0]-1 if self.slices.shape[0]>1 else 1        
@@ -255,14 +255,30 @@ class climax(App):
     def compose(self) -> ComposeResult:
         """Create child widgets for the app."""
         yield Header(id="header")
-        yield Vertical(self.dashboard, VerticalScroll(self.image_panel, id="image-scroll"), id="main")
+
+        # Explicitly set the size of the ImagePanel to ensure it exceeds the terminal dimensions
+        self.image_panel.styles.width = self.image_panel.image.shape[1]  
+        self.image_panel.styles.height = self.image_panel.image.shape[0]*self.image_panel.renderer_yscale
+
+        image_scroll = VerticalScroll(
+            HorizontalScroll(self.image_panel, id="horizontal-scroll"),
+            id="vertical-scroll"
+        )
+        yield Vertical(self.dashboard, image_scroll, id="main")
         yield Footer(id="footer")
+
 
     def action_toggle_dark(self) -> None:
         """An action to toggle dark mode."""
         self.theme = (
             "textual-dark" if self.theme == "textual-light" else "textual-light"
         )
+
+    def action_next_slice(self):
+        self.display_slice(curslice=self.curslice+1)
+
+    def action_prev_slice(self):
+        self.display_slice(curslice=self.curslice-1)
 
     @on(Slider.Changed, "#Z-slider")
     def _Z_slider_change(self) -> None:
@@ -434,7 +450,7 @@ class climax(App):
         self.display_slice(True)
 
     @classmethod
-    def read_image(cls, file_path: str, channel_strs: Optional[Tuple[str]]=('',)) -> Optional[np.ndarray]:
+    def read_image(cls, file_path: str, channel_strs: Optional[tuple[str]]=('',)) -> Optional[np.ndarray]:
         im: np.ndarray = None
 
         if os.path.isfile(file_path):        
@@ -451,7 +467,7 @@ class climax(App):
                     return None
         
         elif os.path.isdir(file_path):
-            channels: List[np.ndarray] = [[] for _ in channel_strs]
+            channels: list[np.ndarray] = [[] for _ in channel_strs]
 
             for filename in os.listdir(file_path):
                 img = cls.read_image(os.path.join(file_path, filename))
@@ -466,12 +482,6 @@ class climax(App):
 
         return im
     
-    def action_next_slice(self):
-        self.display_slice(curslice=self.curslice+1)
-
-    def action_prev_slice(self):
-        self.display_slice(curslice=self.curslice-1)
-
     @classmethod
     def mode(cls, anarray: np.ndarray):
         vals, cnts = np.unique(anarray, return_counts=True)

@@ -1,19 +1,6 @@
 Screen {
     layout: vertical;
     align: center middle;
-    overflow-x: auto;
-    overflow-y: auto;
-}
-
-#main {
-    width: auto;
-    height: auto;
-    border: heavy white;
-}
-
-#image-panel {
-    width: auto;
-    height: auto;
 }
 
 Label {
@@ -23,4 +10,8 @@ Label {
 
 #dashboard {
     height: 14;
+}
+
+#horizontal-scroll, #vertical-scroll {
+    overflow: auto;
 }
