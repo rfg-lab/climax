@@ -1,4 +1,5 @@
 import os
+from pydoc import render_doc
 import sys
 from typing import Optional
 
@@ -115,8 +116,8 @@ class climax(App):
 
 
     BINDINGS = [("k", "toggle_dark", "Toggle dark mode"),
-                ("right", "next_slice", "Next slice"),
-                ("left", "prev_slice", "Previous slice"),
+                (".", "next_slice", "Next slice"),
+                ("comma", "prev_slice", "Previous slice"),
                 ]
 
     AUTO_FOCUS = "#image-panel"
