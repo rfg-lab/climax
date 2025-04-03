@@ -1,14 +1,14 @@
 import os
-from pydoc import render_doc
 import sys
 from typing import Optional
 
 import matplotlib.pyplot as plt
 import numpy as np
-import skimage
 import PIL
+from PIL.Image import Image
+import skimage
 
-from rich_pixels import Pixels
+from rich_pixels import HalfcellRenderer, Pixels
 
 from textual import on, events
 from textual.app import App, ComposeResult, RenderResult
@@ -25,6 +25,11 @@ class ImagePanel(Static, can_focus=True):
     def __init__(self, theimage:np.ndarray, cmap: str = 'gray', id=None):
         super().__init__(id=id)
 
+        self.renderer = HalfcellRenderer()
+        self.renderer_yscale = 0.5
+
+        self.zoom_factor = 1.0
+
         self.set_cmap(cmap)
         self.set_pixels(theimage)
 
@@ -32,17 +37,19 @@ class ImagePanel(Static, can_focus=True):
     def render(self) -> RenderResult:
         return self.pixels
 
-    def set_pixels(self, theimage: np.ndarray, vmin: Optional[int] = 0, vmax: Optional[int] = 255):
+    def set_pixels(self, theimage: np.ndarray, vmin: Optional[int] = 0, vmax: Optional[int] = 255, zoom_factor: Optional[float] = 1.):
         self.image = theimage
+        if zoom_factor:
+            self.zoom_factor = zoom_factor
+
         mapped_image = self.cmap(self.stretch(np.clip(theimage, vmin, vmax)).astype(np.uint8))  # apply colormap. When you invoke a color map like this, it expects pixel values in the range 0-255. stretch does that conversion
         for achannel in range(mapped_image.shape[2]):
             mapped_image[:, :, achannel] = self.stretch(mapped_image[:, :, achannel])
-        self.pixels = Pixels.from_image(PIL.Image.fromarray(np.uint8(mapped_image)))  # by default uses rich_pixels._renderer.HalfcellRenderer
+        self.pixels = Pixels.from_image(PIL.Image.fromarray(np.uint8(mapped_image)), renderer=self.renderer, resize=(int(self.image.shape[0] * self.zoom_factor), int(self.image.shape[1] * self.zoom_factor)))  # by default uses rich_pixels._renderer.HalfcellRenderer
         
         # These three lines adjust the dimensions of the image panel to fit the image.
-        self.renderer_yscale = 0.5 # should be 1 for FullcellRenderer.
-        self.styles.width = self.image.shape[1]  
-        self.styles.height = self.image.shape[0]*self.renderer_yscale
+        self.styles.width = self.image.shape[1] * self.zoom_factor
+        self.styles.height = self.image.shape[0]*self.renderer_yscale * self.zoom_factor 
 
 
     def set_cmap(self, thecmap: str = 'gray'):
@@ -52,11 +59,11 @@ class ImagePanel(Static, can_focus=True):
         self.update(self.pixels)
 
     async def _on_mouse_move(self, event: events.MouseMove) -> None:
-        x, y = event.x, 2*event.y
+        x, y = int(event.x / self.zoom_factor), int(event.y / (self.zoom_factor * self.renderer_yscale))
         y1 = y+1
 
         if x < self.image.shape[1] and y1 < self.image.shape[0]:
-            self.tooltip = f"(x={x}, y={y}/{y1})=({self.image[y, x]}/{self.image[y1, x]})"  # We do not seem to be able to get subpixel resolution for the MouseEvent.
+            self.tooltip = f"(x={x}, y={y}/{y1})=({self.image[y, x]}/{self.image[y1, x]})"  # WORKING FOR ALL BUT THE LAST ROW OF PIXELS IF self.zoom_factor > 1, needs work if self.zoom_factor < 1. # We do not seem to be able to get subpixel resolution for the MouseEvent.
         else:
             self.tooltip = None
         event.stop()
@@ -103,6 +110,72 @@ class ImagePanel(Static, can_focus=True):
 
         return image_out
 
+"""from rich_pixels._renderer import Renderer, GetPixel, _get_color
+from rich.segment import Segment
+from rich.style import Style
+
+class QuartercellRenderer(Renderer):
+
+    def render(self, image: Image, resize: tuple[int, int] | None) -> list[Segment]:
+        # because each row is 4 lines high, so we need to make sure the height is even
+        target_height = resize[1] if resize else image.size[1]
+        if target_height % 2 != 0:
+            target_height += 1
+
+        if image.size[1] != target_height:
+            resize = (
+                (resize[0], target_height) if resize else (image.size[0], target_height)
+            )
+
+        return super().render(image, resize)
+
+    def _get_range(self, height: int) -> range:
+        theheight = height
+
+        while theheight % 4 != 0:
+            theheight -= 1
+
+        return range(0, theheight, 4)
+
+    def _render_line(
+        self, *, line_index: int, width: int, get_pixel: GetPixel
+    ) -> list[Segment]:
+        line = []
+        for x in range(width):
+            line.append(self._render_quartercell(x=x, y=line_index, get_pixel=get_pixel))
+        return line
+
+    def _render_quartercell(self, *, x: int, y: int, get_pixel: GetPixel) -> Segment:
+        colors = []
+
+        # get lower pixel, render lower pixel use foreground color, so it must be first
+        try:
+            lower_color = _get_color(
+                get_pixel((x, y + 3)), default_color=self.default_color
+            )
+            colors.append(lower_color or "")
+        except IndexError as e:
+            print(e)
+
+        midlower_color = _get_color(
+            get_pixel((x, y + 2)), default_color=self.default_color
+        )
+        colors.append(midlower_color or "")
+        
+        midupper_color = _get_color(
+            get_pixel((x, y + 1)), default_color=self.default_color
+        )
+        colors.append(midupper_color or "")
+
+        # get upper pixel, render upper pixel use background color, it is optional
+        upper_color = _get_color(get_pixel((x, y)), default_color=self.default_color)
+        if upper_color:
+            colors.append(upper_color or "")
+
+        style = Style.parse(" on ".join(colors)) if colors else self.null_style
+        # use lower halfheight block to render if lower pixel is not transparent
+        return Segment("▄" if lower_color else " ", style)
+"""
         
 class climax(App):
     """a Command Line IMAge eXplorer."""
@@ -112,22 +185,24 @@ class climax(App):
     CSS_PATH = "climax.tcss"
     orientations = {'x-y': [0, 1, 2], 'z-x': [1, 2, 0], 'z-y': [2, 1, 0]}
     image_extensions: tuple[str] = ('.tif', '.tiff', '.jpg', '.jpeg', '.gif', '.png', '.bmp')
+    zoom_factors: tuple[float] = (1.0, 2.0, 4.0, 8.0, 0.25, 0.5)
     colormaps: list[str] = plt.colormaps()
 
 
     BINDINGS = [("k", "toggle_dark", "toggle dark mode"),
                 (".", "next_slice", "next slice"),
                 ("comma", "prev_slice", "previous slice"),
+                ("z", "zoom", "zoom"),
                 ]
 
     AUTO_FOCUS = "#image-panel"
 
-    def __init__(self, filename: str|list[str]='tests/a16bmovie.tif', channel_strs: Optional[tuple[str]] = ('', ), cmap: str = 'gray', figsize: tuple[int, int] =(4,4)):
+    def __init__(self, filename: str|list[str]='tests/cells_movie.tif', channel_strs: Optional[tuple[str]] = ('', ), cmap: str = 'gray', figsize: tuple[int, int] =(4,4)):
         super().__init__()
         
         # This if statement here for debugging purposes.
         if filename==[] or filename is None or filename==False:
-            filename = 'tests/a16bmovie.tif'
+            filename = 'tests/cells_movie.tif'
 
         if isinstance(filename, str):
             volume = climax.read_image(filename, channel_strs)
@@ -178,6 +253,7 @@ class climax(App):
         self.continuous_update: bool = True  # continuous update
         self.curslice: int = 0
         self.view_plane: str = list(climax.orientations.keys())[0]
+        self.zoom_index: int = 0
         self.image_data = np.transpose(self.slices, climax.orientations[self.view_plane])
 
         self.create_UI()
@@ -237,7 +313,7 @@ class climax(App):
         self.slice_radio_set.disabled = False if self.slices.shape[0] > 1 else True
 
 
-    def display_slice(self, reset_slices: Optional[bool] = False, curslice: Optional[int] = 0):
+    def display_slice(self, reset_slices: Optional[bool] = False, curslice: Optional[int] = 0, zoom_factor: Optional[float] = 1.0) -> None:
         if reset_slices or self.view_plane != str(self.slice_radio_set.pressed_button.label):
             self.view_plane = str(self.slice_radio_set.pressed_button.label)
             
@@ -255,7 +331,7 @@ class climax(App):
             self.Z_slider.value = self.curslice
 
 
-        self.image_panel.set_pixels(self.image_data[self.curslice], self.vmin_slider.value, self.vmax_slider.value)
+        self.image_panel.set_pixels(self.image_data[self.curslice], self.vmin_slider.value, self.vmax_slider.value, zoom_factor=zoom_factor)
 
         self.image_panel.display_slice()
             
@@ -282,6 +358,11 @@ class climax(App):
 
     def action_prev_slice(self):
         self.display_slice(curslice=self.curslice-1)
+
+    def action_zoom(self) -> None:
+        """An action to toggle dark mode."""
+        self.zoom_index = (self.zoom_index + 1) % len(self.zoom_factors)
+        self.display_slice(zoom_factor=self.zoom_factors[self.zoom_index])
 
     @on(Slider.Changed, "#Z-slider")
     def _Z_slider_change(self) -> None:
