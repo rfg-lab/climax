@@ -313,7 +313,7 @@ class climax(App):
         self.slice_radio_set.disabled = False if self.slices.shape[0] > 1 else True
 
 
-    def display_slice(self, reset_slices: Optional[bool] = False, curslice: Optional[int] = 0, zoom_factor: Optional[float] = 1.0) -> None:
+    def display_slice(self, reset_slices: Optional[bool] = False, curslice: Optional[int] = 0) -> None:
         if reset_slices or self.view_plane != str(self.slice_radio_set.pressed_button.label):
             self.view_plane = str(self.slice_radio_set.pressed_button.label)
             
@@ -331,7 +331,7 @@ class climax(App):
             self.Z_slider.value = self.curslice
 
 
-        self.image_panel.set_pixels(self.image_data[self.curslice], self.vmin_slider.value, self.vmax_slider.value, zoom_factor=zoom_factor)
+        self.image_panel.set_pixels(self.image_data[self.curslice], self.vmin_slider.value, self.vmax_slider.value, zoom_factor=self.zoom_factors[self.zoom_index])
 
         self.image_panel.display_slice()
             
@@ -362,7 +362,7 @@ class climax(App):
     def action_zoom(self) -> None:
         """An action to toggle dark mode."""
         self.zoom_index = (self.zoom_index + 1) % len(self.zoom_factors)
-        self.display_slice(zoom_factor=self.zoom_factors[self.zoom_index])
+        self.display_slice()
 
     @on(Slider.Changed, "#Z-slider")
     def _Z_slider_change(self) -> None:
