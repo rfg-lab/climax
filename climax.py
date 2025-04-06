@@ -8,7 +8,7 @@ import PIL
 from PIL.Image import Image
 import skimage
 
-from rich_pixels import HalfcellRenderer, Pixels
+from rich_pixels import FullcellRenderer, Pixels
 
 from textual import on, events
 from textual.app import App, ComposeResult, RenderResult
@@ -25,8 +25,9 @@ class ImagePanel(Static, can_focus=True):
     def __init__(self, theimage:np.ndarray, cmap: str = 'gray', id=None):
         super().__init__(id=id)
 
-        self.renderer = HalfcellRenderer()
-        self.renderer_yscale = 0.5
+        self.renderer = FullcellRenderer()
+        self.renderer_yscale = 1.0
+        self.renderer_xscale = 2.0
 
         self.zoom_factor = 1.0
 
@@ -48,7 +49,7 @@ class ImagePanel(Static, can_focus=True):
         self.pixels = Pixels.from_image(PIL.Image.fromarray(np.uint8(mapped_image)), renderer=self.renderer, resize=(int(self.image.shape[0] * self.zoom_factor), int(self.image.shape[1] * self.zoom_factor)))  # by default uses rich_pixels._renderer.HalfcellRenderer
         
         # These three lines adjust the dimensions of the image panel to fit the image.
-        self.styles.width = self.image.shape[1] * self.zoom_factor
+        self.styles.width = self.image.shape[1]*self.renderer_xscale * self.zoom_factor
         self.styles.height = self.image.shape[0]*self.renderer_yscale * self.zoom_factor 
 
 
@@ -59,11 +60,10 @@ class ImagePanel(Static, can_focus=True):
         self.update(self.pixels)
 
     async def _on_mouse_move(self, event: events.MouseMove) -> None:
-        x, y = int(event.x / self.zoom_factor), int(event.y / (self.zoom_factor * self.renderer_yscale))
-        y1 = y+1
+        x, y = int(event.x / (self.zoom_factor*self.renderer_xscale)), int(event.y / (self.zoom_factor * self.renderer_yscale))
 
-        if x < self.image.shape[1] and y1 < self.image.shape[0]:
-            self.tooltip = f"(x={x}, y={y}/{y1})=({self.image[y, x]}/{self.image[y1, x]})"  # WORKING FOR ALL BUT THE LAST ROW OF PIXELS IF self.zoom_factor > 1, needs work if self.zoom_factor < 1. # We do not seem to be able to get subpixel resolution for the MouseEvent.
+        if x < self.image.shape[1] and y < self.image.shape[0]:
+            self.tooltip = f"(x={x},y={y})={self.image[y, x]}"  # WORKING FOR ALL BUT THE LAST ROW OF PIXELS IF self.zoom_factor > 1, needs work if self.zoom_factor < 1. # We do not seem to be able to get subpixel resolution for the MouseEvent. Can you check the style, and if the foreground color is not set, then you are in the top half (as long as we use the halfcellrenderer?)? No, because the foreground color will always be set. So maybe we should use a full cell renderer that is two characters wide? At least then you have entire pixels?
         else:
             self.tooltip = None
         event.stop()
