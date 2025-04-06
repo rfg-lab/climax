@@ -16,6 +16,8 @@ from textual.containers import Horizontal, HorizontalScroll, Vertical, VerticalS
 from textual.widgets import Button, Footer, Header, Label, Select, RadioButton, RadioSet, Static, Switch
 
 from _slider import Slider
+from rich_pixels._renderer import Segment, GetPixel, _get_color
+from rich.style import Style
 
 __version__: str = '2025.4.0'  # this must be here for pyproject.toml to find it.
 
@@ -25,11 +27,11 @@ class ImagePanel(Static, can_focus=True):
     def __init__(self, theimage:np.ndarray, cmap: str = 'gray', id=None):
         super().__init__(id=id)
 
+        self.zoom_factor = 1.0
+
         self.renderer = FullcellRenderer()
         self.renderer_yscale = 1.0
         self.renderer_xscale = 2.0
-
-        self.zoom_factor = 1.0
 
         self.set_cmap(cmap)
         self.set_pixels(theimage)
@@ -110,7 +112,7 @@ class ImagePanel(Static, can_focus=True):
 
         return image_out
 
-        
+     
 class climax(App):
     """a Command Line IMAge eXplorer."""
 
@@ -119,7 +121,7 @@ class climax(App):
     CSS_PATH = "climax.tcss"
     orientations = {'x-y': [0, 1, 2], 'z-x': [1, 2, 0], 'z-y': [2, 1, 0]}
     image_extensions: tuple[str] = ('.tif', '.tiff', '.jpg', '.jpeg', '.gif', '.png', '.bmp')
-    zoom_factors: tuple[float] = (1.0, 2.0, 4.0, 8.0, 0.25, 0.5)
+    zoom_factors: tuple[float] = (1.0, 2.0, 4.0, 8.0)
     colormaps: list[str] = plt.colormaps()
 
 
