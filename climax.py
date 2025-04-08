@@ -1,3 +1,4 @@
+import argparse
 import os
 import sys
 from typing import Optional
@@ -20,6 +21,7 @@ from rich_pixels._renderer import Segment, GetPixel, _get_color
 from rich.style import Style
 
 __version__: str = '2025.4.0'  # this must be here for pyproject.toml to find it.
+__default_cmap__: str = 'gray'
 
 
 class ImagePanel(Static, can_focus=True):    
@@ -509,5 +511,17 @@ class climax(App):
         return modes[()], counts[()]
 
 if __name__ == "__main__":
-    app = climax(sys.argv[1:], ['488', '561'], 'viridis')
+    parser = argparse.ArgumentParser(
+        prog='climax',
+        description='a Comand Line IMAge eXplorer',
+    )
+
+    parser.add_argument('filename')  # this could be a list?
+    parser.add_argument('-s', '--strings')
+    parser.add_argument('-c', '--cmap', default=__default_cmap__)
+
+    args = parser.parse_args()
+
+    #app = climax(sys.argv[1:], ['488', '561'], 'viridis')
+    app = climax(args.filename, cmap=args.cmap)
     app.run()

@@ -9,7 +9,7 @@ We recommend that you install [CLImax](https://bitbucket.org/rfg_lab/climax/src/
 
     $ uv tool install climax-rfglab
 
-Doing this will result in the placement of a [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) executable in a bin directory in the PATH, which allows the tool to be run without uv. If the directory with the [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) executable is not on the PATH, a warning will be displayed and the following command can be issued to add it to the PATH:
+Doing this will result in the placement of the [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) executable in a bin directory in the PATH, which allows the tool to be run without uv. If the directory with the [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) executable is not in the PATH, a warning will be displayed and the following command can be issued to add it to the PATH:
 
     $ uv tool update-shell
 
@@ -23,7 +23,7 @@ or [pip](https://pip.pypa.io/en):
 
 ### A note on the Python interpreter
 
-[CLImax](https://bitbucket.org/rfg_lab/climax/src/master/)requires that you have [Python 3.10 or above](https://www.python.org/downloads/) installed.
+[CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) requires that you have [Python 3.10 or above](https://www.python.org/downloads/) installed.
 
 ## Using [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/)
 How you run [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) depends on how you chose to install it.
@@ -42,37 +42,27 @@ You can also run [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) with
 
 There are a few ways to open an image with [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/):
 
-- You can open an image with some other package (e.g. scikit-image, opencv, PIL, etc.) and invoke [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) with a [numpy ndarray](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html) as the parameter:
-
-        import skimage.io as skio
-        astack = skio.imread('cells_movie.tif')
-        myim = junkie(astack)
-
 - You can also specifiy the path to the image that you want to open:
 
-        myim = junkie('cells_movie.tif')
+        $ climax cells_movie.tif
 
 - Or you can indicate a folder that contains an image sequence:
 
-        myim = junkie('./slices')
+        $ climax ./slices
 
 - If there are image channels split into different files, you can also specify a tuple of strings to distinguish which files in the folder belong to which channel:
 
-        myim = junkie('./slices', ('488', '561'))
+        $ climax ./slices 
 
-- You can use a list of numpy arrays and/or paths to concatenate sideways (i.e. display side-by-side, but all the images must have the same dimensions!!):
+- You can use a list of paths to concatenate sideways (i.e. display side-by-side, but all the images must have the same dimensions!!):
 
-        myim = junkie([astack, 'cells_movie.tif'])
+        $ climax cells_movie_1.tif cells_movie_2.tif
 
-- You can combine the list input with the [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) class method *read_image* to display image channels side-by-side:
-
-        myim = junkie([*junkie.read_image('./slices', ('488', '561'))])
-
-[JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) has a couple of additional parameters:
+[CLImax](https://bitbucket.org/rfg_lab/junkie/src/master/) has an additional parameter:
 
 - *cmap* (str) indicates the color map used to display the image. It defaults to *'gray'*. Check [here](https://matplotlib.org/stable/tutorials/colors/colormaps.html) for a list of color maps.
 
-        myim = junkie('cells_movie.tif', cmap='viridis')
+        $ climax cells_movie.tif viridis
 
 - *figsize* (Tuple[int, int]) specifies the image panel size. The image aspect ratio is maintained. It defaults to *(4, 4)*.
 
