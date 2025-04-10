@@ -1,4 +1,5 @@
 import argparse
+from ast import arg
 import os
 import sys
 from typing import Optional
@@ -21,7 +22,6 @@ from rich_pixels._renderer import Segment, GetPixel, _get_color
 from rich.style import Style
 
 __version__: str = '2025.4.0'  # this must be here for pyproject.toml to find it.
-__default_cmap__: str = 'gray'
 
 
 class ImagePanel(Static, can_focus=True):    
@@ -119,6 +119,8 @@ class climax(App):
     """a Command Line IMAge eXplorer."""
 
     __version__: str = __version__  # defines climax.__version__
+    __default_cmap__: str = 'gray'
+    __default_channels__: tuple[str] = ('', )
 
     CSS_PATH = "climax.tcss"
     orientations = {'x-y': [0, 1, 2], 'z-x': [1, 2, 0], 'z-y': [2, 1, 0]}
@@ -509,19 +511,24 @@ class climax(App):
         vals, cnts = np.unique(anarray, return_counts=True)
         modes, counts = vals[cnts.argmax()], cnts.max()
         return modes[()], counts[()]
+    
+    @classmethod
+    def parse_arguments(cls) -> argparse.Namespace:
+        parser = argparse.ArgumentParser(
+            prog='climax',
+            description='a Comand Line IMAge eXplorer',
+        )
+
+        parser.add_argument('filename')  # this could be a list?
+        parser.add_argument('-s', '--strings', nargs='*', default=climax.__default_channels__)
+        parser.add_argument('-c', '--cmap', default=climax.__default_cmap__)
+
+        return parser.parse_args()
+
+
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(
-        prog='climax',
-        description='a Comand Line IMAge eXplorer',
-    )
 
-    parser.add_argument('filename')  # this could be a list?
-    parser.add_argument('-s', '--strings')
-    parser.add_argument('-c', '--cmap', default=__default_cmap__)
-
-    args = parser.parse_args()
-
-    #app = climax(sys.argv[1:], ['488', '561'], 'viridis')
-    app = climax(args.filename, cmap=args.cmap)
+    args = climax.parse_arguments()
+    app = climax(args.filename, cmap=args.cmap, channel_strs=args.strings)
     app.run()

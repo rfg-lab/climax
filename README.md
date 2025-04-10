@@ -42,31 +42,25 @@ You can also run [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) with
 
 There are a few ways to open an image with [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/):
 
-- You can also specifiy the path to the image that you want to open:
+- You can specifiy the path to the image that you want to open (e.g. *tests/cells_movie.tif*) :
 
-        $ climax cells_movie.tif
+        $ climax tests/cells_movie.tif
 
-- Or you can indicate a folder that contains an image sequence:
+- Or you can indicate a folder (*slices* in this example) that contains an image sequence:
 
         $ climax ./slices
 
-- If there are image channels split into different files, you can also specify a tuple of strings to distinguish which files in the folder belong to which channel:
+- If there are image channels split into different files, you can specify a group of substrings to distinguish which files in the folder belong to which channel. For example, to open the files in the *slices* folder containing the substrings '488' and '561' as two different channels:
 
-        $ climax ./slices 
+        $ climax ./slices -s 488 561
 
 - You can use a list of paths to concatenate sideways (i.e. display side-by-side, but all the images must have the same dimensions!!):
 
         $ climax cells_movie_1.tif cells_movie_2.tif
 
-[CLImax](https://bitbucket.org/rfg_lab/junkie/src/master/) has an additional parameter:
+- You can specify the color map used to display the image. The color map defaults to *'gray'*. Check [here](https://matplotlib.org/stable/tutorials/colors/colormaps.html) for a list of color maps.
 
-- *cmap* (str) indicates the color map used to display the image. It defaults to *'gray'*. Check [here](https://matplotlib.org/stable/tutorials/colors/colormaps.html) for a list of color maps.
-
-        $ climax cells_movie.tif viridis
-
-- *figsize* (Tuple[int, int]) specifies the image panel size. The image aspect ratio is maintained. It defaults to *(4, 4)*.
-
-        myim = junkie('cells_movie.tif', figsize=(8, 8)
+        $ climax cells_movie.tif -c viridis
 
 [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) provides access to the standard [matplotlib](https://matplotlib.org/) toolbar, and also includes a second toolbar with additional functionality:
 
