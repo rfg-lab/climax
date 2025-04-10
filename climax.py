@@ -10,7 +10,7 @@ import PIL
 from PIL.Image import Image
 import skimage
 
-from rich_pixels import FullcellRenderer, Pixels
+from rich_pixels import HalfcellRenderer, Pixels
 
 from textual import on, events
 from textual.app import App, ComposeResult, RenderResult
@@ -31,9 +31,9 @@ class ImagePanel(Static, can_focus=True):
 
         self.zoom_factor = 1.0
 
-        self.renderer = FullcellRenderer()
-        self.renderer_yscale = 1.0
-        self.renderer_xscale = 2.0
+        self.renderer = HalfcellRenderer()
+        self.renderer_yscale = 0.5
+        self.renderer_xscale = 1.0
 
         self.set_cmap(cmap)
         self.set_pixels(theimage)
@@ -66,8 +66,10 @@ class ImagePanel(Static, can_focus=True):
     async def _on_mouse_move(self, event: events.MouseMove) -> None:
         x, y = int(event.x / (self.zoom_factor*self.renderer_xscale)), int(event.y / (self.zoom_factor * self.renderer_yscale))
 
-        if x < self.image.shape[1] and y < self.image.shape[0]:
-            self.tooltip = f"(x={x},y={y})={self.image[y, x]}"  # WORKING FOR ALL BUT THE LAST ROW OF PIXELS IF self.zoom_factor > 1, needs work if self.zoom_factor < 1. # We do not seem to be able to get subpixel resolution for the MouseEvent. Can you check the style, and if the foreground color is not set, then you are in the top half (as long as we use the halfcellrenderer?)? No, because the foreground color will always be set. So maybe we should use a full cell renderer that is two characters wide? At least then you have entire pixels?
+        if x < self.image.shape[1] and y < self.image.shape[0]-1:
+            self.tooltip = f"(x={x},y={y}:{y+1})={self.image[y, x]}:{self.image[y+1, x]}"  # We do not seem to be able to get subpixel resolution for the MouseEvent. 
+        elif x < self.image.shape[1] and y == self.image.shape[0]-1:
+            self.tooltip = f"(x={x},y={y})={self.image[y, x]}"  # We do not seem to be able to get subpixel resolution for the MouseEvent. 
         else:
             self.tooltip = None
         event.stop()
