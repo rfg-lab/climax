@@ -56,7 +56,6 @@ class ImagePanel(Static, can_focus=True):
         self.styles.width = self.image.shape[1]*self.renderer_xscale * self.zoom_factor
         self.styles.height = self.image.shape[0]*self.renderer_yscale * self.zoom_factor 
 
-
     def set_cmap(self, thecmap: str = 'gray'):
         self.cmap = plt.get_cmap(thecmap)
 
@@ -240,7 +239,7 @@ class climax(App):
         self.continuous_update_switch = Switch(value=self.continuous_update, id="update-switch", tooltip="update continuously")
 
         self.slice_radio_set = RadioSet(*[RadioButton(anorientation, value=(not anindex)) for anindex, anorientation in enumerate(self.orientations.keys())], id="plane-radio", tooltip='slicing plane')
-        
+                
         self.auto_contrast_button = Button("auto", id="auto-contrast-button", tooltip="Scale display from image mode to 99th percentile")
         self.colormap_select = Select.from_values(self.colormaps, value=self.cmap, id="colormap-select")
 
@@ -274,7 +273,6 @@ class climax(App):
 
 
         self.image_panel.set_pixels(self.image_data[self.curslice], self.vmin_slider.value, self.vmax_slider.value, zoom_factor=self.zoom_factors[self.zoom_index])
-
         self.image_panel.display_slice()
             
     def compose(self) -> ComposeResult:
@@ -466,7 +464,7 @@ class climax(App):
         self.continuous_update = old_update
 
     @on(Select.Changed, "#colormap-select")
-    def __cmap_changed(self) -> None:
+    def _cmap_changed(self) -> None:
         self.cmap = self.colormap_select.value
         self.image_panel.set_cmap(self.cmap)
         self.display_slice()
