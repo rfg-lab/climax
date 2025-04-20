@@ -50,9 +50,12 @@ class ImagePanel(Static, can_focus=True):
         mapped_image = self.cmap(self.stretch(np.clip(theimage, vmin, vmax)).astype(np.uint8))  # apply colormap. When you invoke a color map like this, it expects pixel values in the range 0-255. stretch does that conversion
         for achannel in range(mapped_image.shape[2]):
             mapped_image[:, :, achannel] = self.stretch(mapped_image[:, :, achannel])
-        self.pixels = Pixels.from_image(PIL.Image.fromarray(np.uint8(mapped_image)), renderer=self.renderer, resize=(int(self.image.shape[0] * self.zoom_factor), int(self.image.shape[1] * self.zoom_factor)))  # by default uses rich_pixels._renderer.HalfcellRenderer
+        self.pixels = Pixels.from_image(PIL.Image.fromarray(np.uint8(mapped_image)), renderer=self.renderer, resize=(int(self.image.shape[1] * self.zoom_factor), int(self.image.shape[0] * self.zoom_factor)))  # by default uses rich_pixels._renderer.HalfcellRenderer
         
         # These three lines adjust the dimensions of the image panel to fit the image.
+        from textual.css.scalar import Scalar, Unit
+        #self.styles.width = Scalar(self.image.shape[1]*self.renderer_xscale * self.zoom_factor, Unit.CELLS, Unit.FRACTION)
+        #self.styles.height = Scalar(self.image.shape[0]*self.renderer_yscale * self.zoom_factor, Unit.CELLS, Unit.FRACTION)
         self.styles.width = self.image.shape[1]*self.renderer_xscale * self.zoom_factor
         self.styles.height = self.image.shape[0]*self.renderer_yscale * self.zoom_factor 
 
