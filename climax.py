@@ -18,8 +18,6 @@ from textual.containers import Horizontal, HorizontalScroll, Vertical, VerticalS
 from textual.widgets import Button, Footer, Header, Label, Select, RadioButton, RadioSet, Static, Switch
 
 from _slider import Slider
-from rich_pixels._renderer import Segment, GetPixel, _get_color
-from rich.style import Style
 
 __version__: str = '2025.4.0'  # this must be here for pyproject.toml to find it.
 
@@ -53,9 +51,6 @@ class ImagePanel(Static, can_focus=True):
         self.pixels = Pixels.from_image(PIL.Image.fromarray(np.uint8(mapped_image)), renderer=self.renderer, resize=(int(self.image.shape[1] * self.zoom_factor), int(self.image.shape[0] * self.zoom_factor)))  # by default uses rich_pixels._renderer.HalfcellRenderer
         
         # These three lines adjust the dimensions of the image panel to fit the image.
-        from textual.css.scalar import Scalar, Unit
-        #self.styles.width = Scalar(self.image.shape[1]*self.renderer_xscale * self.zoom_factor, Unit.CELLS, Unit.FRACTION)
-        #self.styles.height = Scalar(self.image.shape[0]*self.renderer_yscale * self.zoom_factor, Unit.CELLS, Unit.FRACTION)
         self.styles.width = self.image.shape[1]*self.renderer_xscale * self.zoom_factor
         self.styles.height = self.image.shape[0]*self.renderer_yscale * self.zoom_factor 
 
@@ -129,7 +124,7 @@ class climax(App):
     CSS_PATH = "climax.tcss"
     orientations = {'x-y': [0, 1, 2], 'z-x': [1, 2, 0], 'z-y': [2, 1, 0]}
     image_extensions: tuple[str] = ('.tif', '.tiff', '.jpg', '.jpeg', '.gif', '.png', '.bmp')
-    zoom_factors: tuple[float] = (1.0, 2.0, 4.0, 8.0)
+    zoom_factors: tuple[float] = (1.0, 2.0, 4.0, 8.0, 0.25, 0.50)
     colormaps: list[str] = plt.colormaps()
 
 
