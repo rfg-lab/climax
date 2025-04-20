@@ -124,7 +124,7 @@ class climax(App):
     CSS_PATH = "climax.tcss"
     orientations = {'x-y': [0, 1, 2], 'z-x': [1, 2, 0], 'z-y': [2, 1, 0]}
     image_extensions: tuple[str] = ('.tif', '.tiff', '.jpg', '.jpeg', '.gif', '.png', '.bmp')
-    zoom_factors: tuple[float] = (1.0, 2.0, 4.0, 8.0, 0.25, 0.50)
+    zoom_factors: tuple[float] = (1.0, 2.0, 4.0, 0.25, 0.50)
     colormaps: list[str] = plt.colormaps()
 
 
