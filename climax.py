@@ -1,7 +1,6 @@
 import argparse
 from ast import arg
 import os
-import sys
 from typing import Optional
 
 import matplotlib.pyplot as plt
