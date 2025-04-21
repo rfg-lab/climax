@@ -5,7 +5,6 @@ from typing import Optional
 
 from rich.console import RenderableType
 from textual import events
-from textual.binding import Binding
 from textual.geometry import Offset, clamp
 from textual.message import Message
 from textual.reactive import reactive, var
@@ -15,11 +14,6 @@ from textual.widget import Widget
 
 class Slider(Widget, can_focus=True):
     """A simple slider widget -- most code blatantly stolen from textual_slider by Tom Gooding - https://github.com/TomJGooding/textual-slider"""
-
-    #BINDINGS = [
-    #    Binding("right", "slide_right", "Slide Right", show=False),
-    #    Binding("left", "slide_left", "Slide Left", show=False),
-    #]
 
     COMPONENT_CLASSES = {"slider--slider"}
 
