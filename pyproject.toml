@@ -32,6 +32,9 @@ dependencies = [
 [tool.setuptools.dynamic]
 version = {attr = "climax.__version__"}
 
+[project.scripts]
+climax = "climax:climax"
+
 [project.urls]
 "Homepage" = "https://bitbucket.com/rfg_lab/climax"
 "Bug Tracker" = "https://bitbucket.com/rfg_lab/climax/issues"
