@@ -1,5 +1,5 @@
-from climax import climax, _slider
+from climax import climax, _imagepanel, _slider
 
 name = "climax"
 
-__all__ = [climax.climax, _slider.Slider]
+__all__ = [climax.climax, _imagepanel.ImagePanel, _slider.Slider]
