@@ -15,7 +15,7 @@ from textual.widgets import Button, Footer, Header, Label, Select, RadioButton, 
 from _imagepanel import ImagePanel
 from _slider import Slider
 
-__version__: str = '2025.4.1'  # this must be here for pyproject.toml to find it.
+__version__: str = '2025.4.2'  # this must be here for pyproject.toml to find it.
 
 
 class climax(App):
