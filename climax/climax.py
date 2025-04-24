@@ -12,16 +12,13 @@ from textual.app import App, ComposeResult
 from textual.containers import Horizontal, HorizontalScroll, Vertical, VerticalScroll
 from textual.widgets import Button, Footer, Header, Label, Select, RadioButton, RadioSet, Switch
 
-from _imagepanel import ImagePanel
-from _slider import Slider
-
-__version__: str = '2025.4.3'  # this must be here for pyproject.toml to find it.
+from climax._imagepanel import ImagePanel
+from climax._slider import Slider
+from climax.version import __version__
 
 
 class climax(App):
     """a Command Line IMAge eXplorer."""
-
-    __version__: str = __version__  # defines climax.__version__
     __default_cmap__: str = 'gray'
     __default_channels__: tuple[str] = ('', )
 
@@ -427,10 +424,12 @@ class climax(App):
 
         return parser.parse_args()
 
-
-
-if __name__ == "__main__":
-
+def main():
     args = climax.parse_arguments()
     app = climax(args.filename, cmap=args.cmap, channel_strs=args.strings)
     app.run()
+
+if __name__ == "__main__":
+    main()
+
+    
