@@ -51,3 +51,6 @@ Thumbs.db
 .vscode/settings.json
 .vscode/launch.json
 climax_rfglab.egg-info/
+
+# Test images
+tests/
