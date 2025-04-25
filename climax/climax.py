@@ -418,9 +418,10 @@ class climax(App):
             description='a Comand Line IMAge eXplorer',
         )
 
-        parser.add_argument('filename')  # this could be a list?
-        parser.add_argument('-s', '--strings', nargs='*', default=climax.__default_channels__)
-        parser.add_argument('-c', '--cmap', default=climax.__default_cmap__)
+        parser.add_argument('filename', help='path to a file to open, or to a folder that contains an image sequence')  # this could be a list?
+        parser.add_argument('-s', '--strings', nargs='*', default=climax.__default_channels__, help='substrings to distinguish which files in a folder belong to which channel')
+        parser.add_argument('-c', '--cmap', default=climax.__default_cmap__, help='colormap used to display the image (see https://matplotlib.org/stable/users/explain/colors/colormaps.html)')
+        parser.add_argument('-v', '--version', action='version', version=f'%(prog)s {__version__}', help='display the version number and exit')
 
         return parser.parse_args()
 
