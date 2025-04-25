@@ -26,15 +26,10 @@ or [pip](https://pip.pypa.io/en):
 [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) requires that you have [Python 3.10 or above](https://www.python.org/downloads/) installed.
 
 ## Using [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/)
-How you run [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) depends on how you chose to install it.
 
-If you installed [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) as a tool using [uv](https://github.com/astral-sh/uv), then you can invoke [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) with:
+After installing [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) with one of the methods above, You can invoke it with:
 
     $ climax <filename>
-
-If you installed [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) as a [Python](https://www.python.org/downloads/) package, you can run it as:
-
-    $ python3 -m climax.py <filename>
 
 You can also run [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) without installing it, taking advantage of [uvx](https://github.com/astral-sh/uv):
 
@@ -62,34 +57,30 @@ There are a few ways to open an image with [CLImax](https://bitbucket.org/rfg_la
 
         $ climax cells_movie.tif -c viridis
 
-[JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) provides access to the standard [matplotlib](https://matplotlib.org/) toolbar, and also includes a second toolbar with additional functionality:
+[CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) provides a dashboard with additional functionality:
 
-|icon|function|
+|name|function|
 |----------------------------------------|------------------------|
-|![refresh_icon](./docs/refresh_icon.png)|rotate 90&deg; clockwise
-|![refresh_icon](./docs/arrows_h_icon.png)|flip horizontally|
-|![refresh_icon](./docs/arrows_v_icon.png)|flip vertically|
-|![refresh_icon](./docs/shield_icon.png)|invert color map|
-|![refresh_icon](./docs/area_chart_icon.png)|hide/show axes|
-|![refresh_icon](./docs/fast_forward_icon.png)|continuous/discrete update|
+|rotate|rotate 90&deg; clockwise
+|flip h.|flip horizontally|
+|flip v.|flip vertically|
+|invert|invert color map|
+|update|continuous/discrete update|
+|x-y, z-y, z-x|slicing plane through stack|
+|auto|automated contrast adjustment (min-mode, max-99th percentile)|
 
-## [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) today
+# [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) today
 
-As we develop and improve [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/), there may be small changes to the user interface. This is how [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) looks as of today:
+As we develop and improve [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/), there may be small changes to the user interface. This is how [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) looks as of today:
 
-![JuNkIE today](./docs/junkie_today.gif)
+![CLIMAX today](./docs/climax_today.gif)
 
-## Citing [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/)
-
-If you use [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/), please cite this repository. We are working on the paper!
-
-## Adding functionality onto [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/)
-
-If you would like to extend [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/), please check out [JuNkIE-picasso](https://bitbucket.org/raymond_hawkins_utor/junkie_picasso/src/master/), a [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) fork that allows you to define arbitrary image processing pipelines and integrate them into [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/).
+## Citing [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/)
+If you use [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/), please cite this repository. We are working on the paper!
 
 ## Sponsors
 
 We are grateful for the generous support from the following agencies and institutions, which contribute to the
-development and maintenance of [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/):
+development and maintenance of [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/):
 
 ![Sponsors](./docs/sponsors.png)
