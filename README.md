@@ -1,4 +1,4 @@
-![Logo](./docs/climax_logo_full.jpg)
+![Logo](https://bitbucket.org/rfg_lab/climax/src/main/docs/climax_logo_full.jpg)
 [![GPLv3 License](https://img.shields.io/badge/License-GPL%20v3-yellow.svg)](https://opensource.org/licenses/GPL-3.0)
 
 # [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) (a Command Line IMAge eXplorer)
