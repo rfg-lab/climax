@@ -1,4 +1,4 @@
-![Logo](https://bitbucket.org/rfg_lab/climax/src/main/docs/climax_logo_full.jpg)
+![Logo](https://bitbucket.org/rfg_lab/climax/raw/0284bca63f357cddcf5c375eae0e2ad4863f9906/docs/climax_logo_full.jpg)
 [![GPLv3 License](https://img.shields.io/badge/License-GPL%20v3-yellow.svg)](https://opensource.org/licenses/GPL-3.0)
 
 # [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) (a Command Line IMAge eXplorer)
@@ -83,4 +83,4 @@ If you use [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/), please ci
 We are grateful for the generous support from the following agencies and institutions, which contribute to the
 development and maintenance of [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/):
 
-![Sponsors](./docs/sponsors.png)
+![Sponsors](https://bitbucket.org/rfg_lab/climax/raw/0367742a0a3f4670b0d8299d52e0d52b6c8c601f/docs/sponsors.png)
