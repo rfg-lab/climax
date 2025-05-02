@@ -152,8 +152,7 @@ class climax(App):
         self.Z_slider.disabled = False if self.slices.shape[0] > 1 else True
         self.slice_radio_set.disabled = False if self.slices.shape[0] > 1 else True
 
-
-    def display_slice(self, reset_slices: Optional[bool] = False, curslice: Optional[int] = 0) -> None:
+    def display_slice(self, reset_slices: Optional[bool] = False, curslice: Optional[int] = -1) -> None:
         if reset_slices or self.view_plane != str(self.slice_radio_set.pressed_button.label):
             self.view_plane = str(self.slice_radio_set.pressed_button.label)
             
@@ -161,16 +160,13 @@ class climax(App):
     
             self.Z_slider.max = self.image_data.shape[0]-1
 
-            self.curslice = curslice if 0 <= curslice <= self.Z_slider.max else 0
-            self.Z_slider.value = self.curslice
+            self.Z_slider.value = curslice if 0 <= curslice <= self.Z_slider.max else 0  # automatically updates self.curslice
 
             self._setupUI()
 
-        elif curslice:
-            self.curslice = curslice if 0 <= curslice <= self.Z_slider.max else self.curslice
-            self.Z_slider.value = self.curslice
-
-
+        elif 0 <= curslice <= self.Z_slider.max:
+            self.Z_slider.value = curslice  # automatically updates self.curslice
+    
         self.image_panel.set_pixels(self.image_data[self.curslice], self.vmin_slider.value, self.vmax_slider.value, zoom_factor=self.zoom_factors[self.zoom_index])
         self.image_panel.display_slice()
             
@@ -205,7 +201,7 @@ class climax(App):
 
     @on(Slider.Changed, "#Z-slider")
     def _Z_slider_change(self) -> None:
-        if not self.Z_slider.disabled:
+        if not self.Z_slider.disabled and self.Z_slider.value != self.curslice:
             self.curslice = self.Z_slider.value
             self.Z_slider_value_label.update(f"{self.curslice}")
 
@@ -370,7 +366,7 @@ class climax(App):
 
     @on(RadioSet.Changed, "#plane-radio")
     def _plane_changed(self) -> None:
-        self.display_slice(True)
+        self.display_slice(True, 0)
 
     @classmethod
     def read_image(cls, file_path: str, channel_strs: Optional[tuple[str]]=('',)) -> Optional[np.ndarray]:
