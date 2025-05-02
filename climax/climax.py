@@ -388,6 +388,36 @@ class climax(App):
                     im = skimage.io.imread(file_path, plugin='tifffile')
                 except:
                     return None
+            
+            # Multi-channel images: shift the number of channels (im.shape[2]) to the first dimension.
+            if im.ndim == 3 and (im.shape[2] == 3 or im.shape[2] == 4): # without (3) or with (4) alpha channel
+                im = np.rollaxis(im, 2) # ignore the alpha channel if there were one.
+
+            # Multi-channel time series.
+            elif im.ndim == 4:
+                if channel_method is None or channel_method is False:
+                    channel_method, _ = QtWidgets.QInputDialog.getItem(None, "Multi-channel sequence",
+                                                                    "Choose what to open:",
+                                                                    [x.value for x in rimutils.ChannelMethod], 0, False)
+                else:
+                    channel_method = channel_method.value
+
+                if channel_method == rimutils.ChannelMethod.CHANNEL.value:
+                    # shift the number of channels (im.shape[2]) to the first dimension.
+                    im = numpy.rollaxis(im, 3)
+
+                elif channel_method == rimutils.ChannelMethod.SLICE.value:
+                    # number of slices (im.shape[0]) goes first, number of channels goes second.
+                    im = numpy.rollaxis(im, 3, 1)
+
+                if index < 0 or index >= im.shape[0]:
+                    index, _ = QtWidgets.QInputDialog.getItem(None, "Multi-channel sequence", channel_method,
+                                                            [str(x + 1) for x in range(im.shape[0])], 0,
+                                                            False)
+                    index = int(index)
+
+                im = im[index - 1]
+
         
         elif os.path.isdir(file_path):
             channels: list[np.ndarray] = [[] for _ in channel_strs]
