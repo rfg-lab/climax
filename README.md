@@ -9,7 +9,7 @@ We recommend that you install [CLImax](https://bitbucket.org/rfg_lab/climax/src/
 
     $ uv tool install climax-rfglab
 
-Doing this will result in the placement of the [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) executable in a bin directory in the PATH, which allows the tool to be run without uv. If the directory with the [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) executable is not in the PATH, a warning will be displayed and the following command can be issued to add it to the PATH:
+A [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) executable will be created in a bin directory in the PATH, which allows the tool to be run without uv. If the directory with the [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) executable is not in the PATH, a warning will be displayed and the following command can be issued to add it to the PATH:
 
     $ uv tool update-shell
 
@@ -56,6 +56,10 @@ There are a few ways to open an image with [CLImax](https://bitbucket.org/rfg_la
 - You can specify the color map used to display the image. The color map defaults to *'gray'*. Check [here](https://matplotlib.org/stable/tutorials/colors/colormaps.html) for a list of color maps.
 
         $ climax cells_movie.tif -c viridis
+
+- Notice that if you try to open a color image, the channels will be split and displayed side-by-side (red, green, blue). Thus, for instance, if you open the [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) logo:
+
+![Color](https://bitbucket.org/rfg_lab/climax/raw/0284bca63f357cddcf5c375eae0e2ad4863f9906/docs/climax_logo_full.jpg)
 
 [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) provides a dashboard with additional functionality:
 
