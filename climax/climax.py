@@ -391,28 +391,14 @@ class climax(App):
 
             # Multi-channel time series.
             elif im.ndim == 4:
-                if channel_method is None or channel_method is False:
-                    channel_method, _ = QtWidgets.QInputDialog.getItem(None, "Multi-channel sequence",
-                                                                    "Choose what to open:",
-                                                                    [x.value for x in rimutils.ChannelMethod], 0, False)
-                else:
-                    channel_method = channel_method.value
+                # shift the number of channels (im.shape[2]) to the first dimension.
+                im = np.rollaxis(im, 3)
 
-                if channel_method == rimutils.ChannelMethod.CHANNEL.value:
-                    # shift the number of channels (im.shape[2]) to the first dimension.
-                    im = numpy.rollaxis(im, 3)
+                volume_list: list = []
+                for achannel in im:
+                    volume_list.append(achannel)
 
-                elif channel_method == rimutils.ChannelMethod.SLICE.value:
-                    # number of slices (im.shape[0]) goes first, number of channels goes second.
-                    im = numpy.rollaxis(im, 3, 1)
-
-                if index < 0 or index >= im.shape[0]:
-                    index, _ = QtWidgets.QInputDialog.getItem(None, "Multi-channel sequence", channel_method,
-                                                            [str(x + 1) for x in range(im.shape[0])], 0,
-                                                            False)
-                    index = int(index)
-
-                im = im[index - 1]
+                im = np.concatenate(np.asarray(volume_list), axis=volume_list[0].ndim-1)
 
         
         elif os.path.isdir(file_path):
