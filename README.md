@@ -59,7 +59,7 @@ There are a few ways to open an image with [CLImax](https://bitbucket.org/rfg_la
 
 - Notice that if you try to open a color image, the channels will be split and displayed side-by-side (red, green, blue). Thus, for instance, if you open the [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) logo:
 
-![Color](https://bitbucket.org/rfg_lab/climax/raw/0284bca63f357cddcf5c375eae0e2ad4863f9906/docs/climax_logo_full.jpg)
+![Color](docs/color_image_display.png)
 
 [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) provides a dashboard with additional functionality:
 
