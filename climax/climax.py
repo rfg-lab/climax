@@ -50,6 +50,7 @@ class climax(App):
         # This if statement here for debugging purposes.
         if filename==[] or filename is None or filename==False or filename=='':
             filename = os.path.join(os.path.dirname(__file__)[:str.rfind(os.path.dirname(__file__), __package__)], climax.__default_filename__)
+            print(f"{filename=}")
             self.input_image = False
 
         self.cmap: str = cmap 
