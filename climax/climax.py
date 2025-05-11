@@ -34,10 +34,11 @@ class climax(App):
     colormaps: list[str] = plt.colormaps()
 
 
-    BINDINGS = [("k", "toggle_dark", "toggle dark mode"),
+    BINDINGS = [
                 (".", "next_slice", "next slice"),
                 ("comma", "prev_slice", "previous slice"),
                 ("z", "zoom", "zoom"),
+                ("k", "toggle_dark", "toggle dark mode"),
                 ]
 
     AUTO_FOCUS = "#image-panel"
