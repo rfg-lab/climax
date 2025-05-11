@@ -39,6 +39,7 @@ class climax(App):
                 ("comma", "prev_slice", "previous slice"),
                 ("z", "zoom", "zoom"),
                 ("k", "toggle_dark", "toggle dark mode"),
+                ("t", "load_volume", "load volume"),
                 ]
 
     AUTO_FOCUS = "#image-panel"
@@ -125,9 +126,7 @@ class climax(App):
     @work
     async def on_mount(self) -> None:
         if not self.input_image:
-            if opened := await self.push_screen_wait(tfs.FileOpen(title="Open image", filters=climax.image_filter)):
-                self.load_volume(str(opened))  # FileOpen returns a Path object, but we need a string.
-                self.display_slice(True, 0)
+            self.action_load_volume()
 
     def create_UI(self):
         max_Z = self.slices.shape[0]-1 if self.slices.shape[0]>1 else 1        
@@ -227,6 +226,13 @@ class climax(App):
         """An action to toggle dark mode."""
         self.zoom_index = (self.zoom_index + 1) % len(self.zoom_factors)
         self.display_slice()
+
+    @work
+    async def action_load_volume(self) -> None:
+        """An action to open a new volume."""
+        if opened := await self.push_screen_wait(tfs.FileOpen(title="Open image", filters=climax.image_filter)):
+            self.load_volume(str(opened))  # FileOpen returns a Path object, but we need a string.
+            self.display_slice(True, 0)
 
     @on(Slider.Changed, "#Z-slider")
     def _Z_slider_change(self) -> None:
