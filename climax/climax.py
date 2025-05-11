@@ -22,7 +22,7 @@ from climax.version import __version__
 
 class climax(App):
     """a Command Line IMAge eXplorer."""
-    __default_filename__: str = 'docs/climax_logo_100x100.png'
+    __default_filename__: str = 'climax_logo_100x100.png'
     __default_cmap__: str = 'gray'
     __default_channels__: tuple[str] = ('', )
 
@@ -49,8 +49,7 @@ class climax(App):
         
         # This if statement here for debugging purposes.
         if filename==[] or filename is None or filename==False or filename=='':
-            filename = os.path.join(os.path.dirname(__file__)[:str.rfind(os.path.dirname(__file__), __package__)], climax.__default_filename__)
-            print(f"{filename=}")
+            filename = os.path.join(os.path.dirname(__file__), climax.__default_filename__)
             self.input_image = False
 
         self.cmap: str = cmap 

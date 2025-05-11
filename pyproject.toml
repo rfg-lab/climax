@@ -38,7 +38,7 @@ where = ["."]
 include = ["climax", "climax.*"]
 
 [tool.setuptools.package-data]
-"*" = ["*.tcss"]
+"*" = ["*.tcss", "*.png"]
 
 [project.scripts]
 climax = "climax.climax:main"
