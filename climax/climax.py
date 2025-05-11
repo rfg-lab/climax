@@ -1,5 +1,6 @@
 import argparse
 import os
+from tkinter import N
 from typing import Optional
 
 import matplotlib.pyplot as plt
@@ -7,10 +8,12 @@ import numpy as np
 import skimage
 
 
-from textual import on
+from textual import on, work
 from textual.app import App, ComposeResult
 from textual.containers import Horizontal, HorizontalScroll, Vertical, VerticalScroll
 from textual.widgets import Button, Footer, Header, Label, Select, RadioButton, RadioSet, Switch
+
+import textual_fspicker as tfs
 
 from climax._imagepanel import ImagePanel
 from climax._slider import Slider
@@ -25,6 +28,7 @@ class climax(App):
     CSS_PATH = "climax.tcss"
     orientations = {'x-y': [0, 1, 2], 'z-y': [2, 1, 0], 'z-x': [1, 2, 0]}
     image_extensions: tuple[str] = ('.tif', '.tiff', '.jpg', '.jpeg', '.gif', '.png', '.bmp')
+    image_filter: tfs.Filters = tfs.Filters(("Images", lambda p: p.suffix.lower() in climax.image_extensions))    
     zoom_factors: tuple[float] = (1.0, 2.0, 4.0, 0.25, 0.50)
     colormaps: list[str] = plt.colormaps()
 
@@ -37,13 +41,40 @@ class climax(App):
 
     AUTO_FOCUS = "#image-panel"
 
-    def __init__(self, filename: str|list[str]='tests/cells_movie.tif', channel_strs: Optional[tuple[str]] = ('', ), cmap: str = 'gray', figsize: tuple[int, int] =(4,4)):
+    def __init__(self, filename: str|list[str]='', channel_strs: Optional[tuple[str]] = ('', ), cmap: str = 'gray', figsize: tuple[int, int] =(4,4)):
         super().__init__()
+
+        self.input_image = True
         
         # This if statement here for debugging purposes.
-        if filename==[] or filename is None or filename==False:
-            filename = 'tests/cells_movie.tif'
+        if filename==[] or filename is None or filename==False or filename=='':
+            filename = 'docs/climax_logo_100x100.png'
+            self.input_image = False
 
+        self.cmap: str = cmap 
+        self.figsize: tuple[int, int] = figsize  # not implemented
+
+        self.invert_image: bool = False  # invert image
+        self.continuous_update: bool = True  # continuous update
+        self.curslice: int = 0
+        self.view_plane: str = list(climax.orientations.keys())[0]
+        self.zoom_index: int = 0
+
+        self.volume: np.ndarray = None
+        self.color: np.ndarray = None
+        self.slices: np.ndarray = None
+        self.pix_val_min_max: list = [-1, -1]
+        self.image_data: np.ndarray = None
+        self.image_panel: ImagePanel = None
+
+        self.load_volume(filename, channel_strs)
+
+        self.create_UI()
+        self._setupUI()
+        self.image_panel = ImagePanel(self.image_data[self.curslice], cmap=self.cmap, id="image-panel")
+
+
+    def load_volume(self, filename: str|list[str], channel_strs: Optional[tuple[str]] = ('', )) -> None:        
         if isinstance(filename, str):
             volume = climax.read_image(filename, channel_strs)
             if volume is None:
@@ -86,19 +117,15 @@ class climax(App):
         self.color = self.volume[0]
         self.slices = self.color[0]
 
-        self.cmap: str = cmap 
-        self.figsize: tuple[int, int] = figsize  # not implemented
         self.pix_val_min_max: list = [np.min(self.color), np.max(self.color)]
-        self.invert_image: bool = False  # invert image
-        self.continuous_update: bool = True  # continuous update
-        self.curslice: int = 0
-        self.view_plane: str = list(climax.orientations.keys())[0]
-        self.zoom_index: int = 0
         self.image_data = np.transpose(self.slices, climax.orientations[self.view_plane])
 
-        self.create_UI()
-        self._setupUI()
-        self.image_panel = ImagePanel(self.image_data[self.curslice], cmap=self.cmap, id="image-panel")
+    @work
+    async def on_mount(self) -> None:
+        if not self.input_image:
+            if opened := await self.push_screen_wait(tfs.FileOpen(title="Open image", filters=climax.image_filter)):
+                self.load_volume(str(opened))  # FileOpen returns a Path object, but we need a string.
+                self.display_slice(True, 0)
 
     def create_UI(self):
         max_Z = self.slices.shape[0]-1 if self.slices.shape[0]>1 else 1        
@@ -436,7 +463,7 @@ class climax(App):
         parser.add_argument('-v', '--version', action='version', version=f'%(prog)s {__version__}', help='display the version number and exit')
 
         return parser.parse_args()
-
+    
 def main():
     args = climax.parse_arguments()
     app = climax(args.filename, cmap=args.cmap, channel_strs=args.strings)
