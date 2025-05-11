@@ -27,6 +27,7 @@ dependencies = [
   "rich-pixels",
   "scikit-image==0.25.0",
   "textual==1.0.0",
+  "textual_fspicker==0.4.1",
 ]
 
 [tool.setuptools.dynamic]
