@@ -1,6 +1,5 @@
 import argparse
 import os
-from tkinter import N
 from typing import Optional
 
 import matplotlib.pyplot as plt
