@@ -1,6 +1,5 @@
 import argparse
 import os
-from pydoc import cli
 from typing import Optional
 
 import matplotlib.pyplot as plt
@@ -123,7 +122,6 @@ class climax(App):
         self.pix_val_min_max: list = [np.min(self.color), np.max(self.color)]
         self.image_data = np.transpose(self.slices, climax.orientations[self.view_plane])
 
-    @work
     async def on_mount(self) -> None:
         if not self.input_image:
             self.action_open_image()
@@ -194,7 +192,9 @@ class climax(App):
 
         elif 0 <= curslice <= self.Z_slider.max:
             self.Z_slider.value = curslice
-    
+
+        self.curslice = self.Z_slider.value  
+        self.Z_slider_value_label.update(f"{self.curslice}")  
         self.image_panel.set_pixels(self.image_data[self.curslice], self.vmin_slider.value, self.vmax_slider.value, zoom_factor=self.zoom_factors[self.zoom_index])
         self.image_panel.display_slice()
             
@@ -230,9 +230,23 @@ class climax(App):
     @work
     async def action_open_image(self) -> None:
         """An action to open a new image."""
+        # Store state.
+        old_curslice = self.curslice
+        old_view_plane = self.view_plane
+        old_zoom_index = self.zoom_index
+
+        # Reset state.
+        self.curslice: int = 0
+        self.view_plane: str = list(climax.orientations.keys())[0]
+        self.zoom_index: int = 0
+
         if opened := await self.push_screen_wait(tfs.FileOpen(title="Open image", filters=climax.image_filter)):
             self.load_volume(str(opened))  # FileOpen returns a Path object, but we need a string.
-            self.display_slice(True, 0)
+            self.display_slice(True, 0)  
+        else:  # restore state
+            self.curslice = old_curslice
+            self.view_plane = old_view_plane
+            self.zoom_index = old_zoom_index
 
     @on(Slider.Changed, "#Z-slider")
     def _Z_slider_change(self) -> None:
