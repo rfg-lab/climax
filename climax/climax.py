@@ -230,23 +230,9 @@ class climax(App):
     @work
     async def action_open_image(self) -> None:
         """An action to open a new image."""
-        # Store state.
-        old_curslice = self.curslice
-        old_view_plane = self.view_plane
-        old_zoom_index = self.zoom_index
-
-        # Reset state.
-        self.curslice: int = 0
-        self.view_plane: str = list(climax.orientations.keys())[0]
-        self.zoom_index: int = 0
-
         if opened := await self.push_screen_wait(tfs.FileOpen(title="Open image", filters=climax.image_filter)):
             self.load_volume(str(opened))  # FileOpen returns a Path object, but we need a string.
             self.display_slice(True, 0)  
-        else:  # restore state
-            self.curslice = old_curslice
-            self.view_plane = old_view_plane
-            self.zoom_index = old_zoom_index
 
     @on(Slider.Changed, "#Z-slider")
     def _Z_slider_change(self) -> None:
