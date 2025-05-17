@@ -1,10 +1,6 @@
 import time
 from climax.climax import climax
-import os
   
-# Reduce noise, actually improve perf in our case.
-os.environ["OPENBLAS_NUM_THREADS"] = "1"
-
 a = climax('./tests/cells_movie.tif')
 a.action_zoom()
 a.action_zoom()
