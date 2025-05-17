@@ -8,6 +8,7 @@ os.environ["OPENBLAS_NUM_THREADS"] = "1"
 a = climax('./tests/cells_movie.tif')
 a.action_zoom()
 a.action_zoom()
+
 # We are going to increase this as the code gets faster and faster.
 NUM_ITER = 10
 
