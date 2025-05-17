@@ -54,3 +54,6 @@ climax_rfglab.egg-info/
 
 # Test images
 tests/
+
+# Experimental numpy renderer - works! But it is as slow as the PIL-based one.
+numpy_renderer/

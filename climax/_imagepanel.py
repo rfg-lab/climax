@@ -7,7 +7,7 @@ import PIL
 from rich_pixels import HalfcellRenderer, Pixels
 
 from textual import events
-from textual.app import  RenderResult
+from textual.app import RenderResult
 from textual.widgets import Static
 
 class ImagePanel(Static, can_focus=True):    
