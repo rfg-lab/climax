@@ -179,7 +179,7 @@ class climax(App):
         self.slice_radio_set.disabled = False if self.slices.shape[0] > 1 else True
 
     def display_slice(self, reset_slices: Optional[bool] = False, curslice: Optional[int] = -1) -> None:
-        if reset_slices or self.view_plane != str(self.slice_radio_set.pressed_button.label):
+        if reset_slices or (self.slice_radio_set.pressed_button and self.view_plane != str(self.slice_radio_set.pressed_button.label)):
             self.view_plane = str(self.slice_radio_set.pressed_button.label)
             
             self.image_data = np.transpose(self.slices, climax.orientations[self.view_plane])
