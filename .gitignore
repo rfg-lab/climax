@@ -55,5 +55,12 @@ climax_rfglab.egg-info/
 # Test images
 tests/
 
-# Experimental numpy renderer - works! But it is as slow as the PIL-based one.
+# Backup experimental numpy renderer (works! But it is as slow as the PIL-based one) and PIL renderer.
 numpy_renderer/
+PIL_renderer/
+
+# Rust code.
+render_halfcell_rs/
+
+#profiler files
+*.svg

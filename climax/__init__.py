@@ -1,6 +1,6 @@
-from climax import climax, _imagepanel, _slider
+from climax import climax, _imagepanel, _renderer, _slider
 from climax.version import __version__
 
 name = "climax"
 
-__all__ = [climax.climax, _imagepanel.ImagePanel, _slider.Slider]
+__all__ = [climax.climax, _imagepanel.ImagePanel, _renderer.HalfcellRenderer, _slider.Slider]
