@@ -8,6 +8,7 @@ from rich.segment import Segment
 from rich.style import Style
 
 
+@lru_cache
 def _get_gray(pixel: int) -> str:
     return f"rgb({int(pixel)},{int(pixel)},{int(pixel)})"
 
