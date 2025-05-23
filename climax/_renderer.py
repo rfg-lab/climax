@@ -1,6 +1,4 @@
-from __future__ import annotations
-from typing import Optional
-from functools import lru_cache, cache
+from functools import cache
 from typing import Tuple
 
 import numpy
