@@ -109,6 +109,6 @@ class HalfcellRenderer(Renderer):
         if upper_color:
             colors.append(upper_color or "")
 
-        style = Style.parse(" on ".join(colors)) if colors else self.null_style
+        style = Style.parse(" on ".join(colors))
         # use lower halfheight block to render if lower pixel is not transparent
         return Segment("▄" if lower_color else " ", style)
