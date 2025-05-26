@@ -1,4 +1,3 @@
-from functools import cache
 from typing import Tuple
 
 import numpy
@@ -11,6 +10,7 @@ def _get_color(pixel: Tuple[int, int, int]) -> str:
 
 pix_val_ints = range(256)  # Assuming pixel values are in the range 0-255
 pixval = [f"{theint}" for theint in pix_val_ints]
+
 
 class Renderer:
     """
