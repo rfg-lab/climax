@@ -7,17 +7,10 @@ from rich.segment import Segment
 from rich.style import Style
 
 def _get_color(pixel: Tuple[int, int, int]) -> str:
-    return f"rgb({_get_pixval_str(pixel[0])},{_get_pixval_str(pixel[1])},{_get_pixval_str(pixel[2])})"
+    return "rgb("+pixval[pixel[0]]+","+pixval[pixel[1]]+","+pixval[pixel[2]]+")"
 
-@cache
-def _get_pixval_str(pix: int) -> str:
-    return f"{pix}"
-
-# replacing _get_color by _get_gray almost doubles the speed ... but prevents the use of colormaps, everything has to be grayscale.
-@cache
-def _get_gray(pixel: int) -> str:
-    return f"rgb({int(pixel)},{int(pixel)},{int(pixel)})"
-
+pix_val_ints = range(256)  # Assuming pixel values are in the range 0-255
+pixval = [f"{theint}" for theint in pix_val_ints]
 
 class Renderer:
     """
