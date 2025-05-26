@@ -9,6 +9,10 @@ We recommend that you install [CLImax](https://bitbucket.org/rfg_lab/climax/src/
 
     $ uv tool install climax-rfglab
 
+or
+
+    $ uvx --from climax-rfglab climax
+
 A [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) executable will be created in a bin directory in the PATH, which allows the tool to be run without uv. If the directory with the [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) executable is not in the PATH, a warning will be displayed and the following command can be issued to add it to the PATH:
 
     $ uv tool update-shell
