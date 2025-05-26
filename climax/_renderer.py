@@ -6,7 +6,7 @@ from rich.segment import Segment
 from rich.style import Style
 
 def _get_color(pixel: Tuple[int, int, int]) -> str:
-    return "rgb("+pixval[pixel[0]]+","+pixval[pixel[1]]+","+pixval[pixel[2]]+")"
+    return f"rgb({pixval[pixel[0]]},{pixval[pixel[1]]},{pixval[pixel[2]]})"
 
 pix_val_ints = range(256)  # Assuming pixel values are in the range 0-255
 pixval = [f"{theint}" for theint in pix_val_ints]
