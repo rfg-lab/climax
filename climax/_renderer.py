@@ -6,9 +6,12 @@ import skimage.transform as sktr
 from rich.segment import Segment
 from rich.style import Style
 
-
 def _get_color(pixel: Tuple[int, int, int]) -> str:
-    return f"rgb({int(pixel[0])},{int(pixel[1])},{int(pixel[2])})"
+    return f"rgb({_get_pixval_str(pixel[0])},{_get_pixval_str(pixel[1])},{_get_pixval_str(pixel[2])})"
+
+@cache
+def _get_pixval_str(pix: int) -> str:
+    return f"{pix}"
 
 # replacing _get_color by _get_gray almost doubles the speed ... but prevents the use of colormaps, everything has to be grayscale.
 @cache
@@ -101,11 +104,11 @@ class HalfcellRenderer(Renderer):
         colors = []
 
         # get lower pixel, render lower pixel use foreground color, so it must be first
-        
         lower_color = _get_color(
             self.image[y + 1, x]
         )
         colors.append(lower_color or "")
+
         # get upper pixel, render upper pixel use background color, it is optional
         upper_color = _get_color(
             self.image[y, x]

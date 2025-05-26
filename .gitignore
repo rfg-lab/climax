@@ -60,7 +60,7 @@ numpy_renderer/
 PIL_renderer/
 
 # Rust code.
-render_halfcell_rs/
+climax_rs/
 
 #profiler files
 *.svg
