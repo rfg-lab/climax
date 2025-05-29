@@ -100,15 +100,11 @@ class HalfcellRenderer(Renderer):
         colors = []
 
         # get lower pixel, render lower pixel use foreground color, so it must be first
-        lower_color = _get_color(
-            self.image[y + 1, x]
-        )
+        lower_color = _get_color(self.image[y + 1, x])
         colors.append(lower_color or "")
 
         # get upper pixel, render upper pixel use background color, it is optional
-        upper_color = _get_color(
-            self.image[y, x]
-        )
+        upper_color = _get_color(self.image[y, x])
         if upper_color:
             colors.append(upper_color or "")
 
