@@ -11,6 +11,9 @@ def _get_color(pixel: Tuple[int, int, int]) -> str:
 pix_val_ints = range(256)  # Assuming pixel values are in the range 0-255, which is true for color maps.
 pixval = [f"{theint}" for theint in pix_val_ints]
 
+#@cache # replacing calls to _get_color with _get_gray(self.image[y, x, 0]) speeds up rendering by 33%. But this is still not fast enough at this point (we need 50 ms transitions and with this we drop to 1307 from 190).
+#def _get_gray(pixel: int) -> str:
+#    return f"rgb({int(pixel)},{int(pixel)},{int(pixel)})"
 
 class Renderer:
     """
