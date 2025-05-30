@@ -417,7 +417,7 @@ class climax(App):
             else:
                 try:
                     im = skimage.io.imread(file_path, plugin='tifffile')
-                except:
+                except Exception:
                     return None
             
             # Multi-channel images: shift the number of channels (im.shape[2]) to the first dimension.

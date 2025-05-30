@@ -34,8 +34,6 @@ class Renderer:
         if resize:
             self.image = sktr.resize(self.image, resize, 0, preserve_range=True)
 
-        width, height = self.image.shape[1], self.image.shape[0]
-
         segments = []
 
         for y in self._get_range():
