@@ -53,7 +53,7 @@ Thumbs.db
 climax_rfglab.egg-info/
 
 # Test images
-tests/
+dev_tests/
 
 # Rust code.
 climax_rs/
