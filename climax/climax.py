@@ -49,7 +49,7 @@ class climax(App):
         self.input_image = True
         
         # This if statement here for debugging purposes.
-        if filename==[] or filename is None or filename==False or filename=='':
+        if filename==[] or filename is None or filename is False or filename=='':
             filename = os.path.join(os.path.dirname(__file__), climax.__default_filename__)
             self.input_image = False
 
