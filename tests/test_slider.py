@@ -1,3 +1,12 @@
+# slider widget tests.
+# for coverage, run:
+# coverage run -m pytest -s
+# or if you want to include branches:
+# coverage run --branch -m pytest
+# followed by:
+# coverage report -i
+
+
 from climax._slider import Slider
 
 def test_slider_value_clamping():

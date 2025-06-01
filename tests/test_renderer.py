@@ -1,3 +1,12 @@
+# image renderer widget tests.
+# for coverage, run:
+# coverage run -m pytest -s
+# or if you want to include branches:
+# coverage run --branch -m pytest
+# followed by:
+# coverage report -i
+
+
 import numpy
 from climax._renderer import HalfcellRenderer, _get_color
 
