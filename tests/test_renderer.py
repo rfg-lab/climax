@@ -8,13 +8,32 @@
 
 
 import numpy
+import pytest
+
 from climax._renderer import HalfcellRenderer, _get_color
+from climax._imagepanel import ImagePanel
+
 
 def test_halfcell_renderer_basic():
     img = numpy.zeros((4, 4, 3), dtype=int)
     renderer = HalfcellRenderer(img)
     segments = renderer.render(None)
     assert segments  # Should produce some segments
+
+@pytest.mark.usefixtures("gray_stack_fixture")
+def test_halfcell_renderer_with_fixture(gray_stack_fixture):
+    gray_im = gray_stack_fixture[0]
+    renderer = HalfcellRenderer(ImagePanel.map_image(gray_im))    
+
+    segments = renderer.render(None)
+    assert segments  # Should produce some segments
+    assert len(segments) == (gray_im.shape[0] * gray_im.shape[1] // 2) + (gray_im.shape[0] // 2)  # Each row is half-height and separated by a carriage return character.
+
+def test_halfcell_renderer_with_empty_image():
+    img = numpy.zeros((0, 0, 3), dtype=int)  # Empty image
+    renderer = HalfcellRenderer(img)
+    segments = renderer.render(None)
+    assert segments == []  # Should produce no segments for an empty image
 
 def test_get_color_basic():
     assert _get_color((0, 0, 0)) == "rgb(0,0,0)"

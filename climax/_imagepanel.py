@@ -1,5 +1,6 @@
 from typing import Optional
 
+import matplotlib.colors as mcolors
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -34,11 +35,7 @@ class ImagePanel(Static, can_focus=True):
         if zoom_factor:
             self.zoom_factor = zoom_factor
 
-        mapped_image = self.cmap(self.stretch(np.clip(theimage, vmin, vmax)).astype(np.uint8))  # apply colormap. When you invoke a color map like this, it expects pixel values in the range 0-255. stretch does that conversion
-        for achannel in range(mapped_image.shape[2]):
-            mapped_image[:, :, achannel] = self.stretch(mapped_image[:, :, achannel])
-        
-        self.renderer = HalfcellRenderer(mapped_image)
+        self.renderer = HalfcellRenderer(self.map_image(self.image, self.cmap, vmin, vmax))
         segments = self.renderer.render((int(self.image.shape[0] * self.zoom_factor), int(self.image.shape[1] * self.zoom_factor)))
 
         self.pixels = Pixels.from_segments(segments)
@@ -46,7 +43,7 @@ class ImagePanel(Static, can_focus=True):
         # These three lines adjust the dimensions of the image panel to fit the image.
         self.styles.width = self.image.shape[1]*self.renderer_xscale * self.zoom_factor
         self.styles.height = self.image.shape[0]*self.renderer_yscale * self.zoom_factor 
-
+    
     def set_cmap(self, thecmap: str = 'gray'):
         self.cmap = plt.get_cmap(thecmap)
 
@@ -64,7 +61,22 @@ class ImagePanel(Static, can_focus=True):
             self.tooltip = None
         event.stop()
 
-    def stretch(self, image_array: np.ndarray, minimum: int = 0, maximum: int = 255) \
+    @classmethod
+    def map_image(cls, theimage: np.ndarray, cmap: Optional[mcolors.LinearSegmentedColormap] = plt.get_cmap('gray'), vmin: Optional[int] = 0, vmax: Optional[int] = 255):
+        """
+        Map the image to the current colormap.
+        :param theimage: the image to map.
+        :param cmap: the matplotlibcolormap to use (default is 'gray').
+        :param vmin: minimum pixel value in the resulting image (0).
+        :param vmax: maximum pixel value (255).
+        """
+        mapped_image = cmap(cls.stretch(np.clip(theimage, vmin, vmax)).astype(np.uint8))
+        for achannel in range(mapped_image.shape[2]):
+            mapped_image[:, :, achannel] = cls.stretch(mapped_image[:, :, achannel])
+        return mapped_image
+
+    @classmethod
+    def stretch(cls, image_array: np.ndarray, minimum: int = 0, maximum: int = 255) \
             -> np.ndarray:
         """
         Linear stretch of the contrast of an image.
