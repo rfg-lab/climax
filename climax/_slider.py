@@ -131,7 +131,7 @@ class Slider(Widget, can_focus=True):
     def validate_value(self, value: int) -> int:
         return clamp(value, self.min, self.max)
 
-    def validate__slider_position(self, slider_position: float) -> float:
+    def validate_slider_position(self, slider_position: float) -> float:
         max_position = (
             (self.max - self.min) / (self.number_of_steps / 100)
         ) / self.step
