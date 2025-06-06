@@ -123,6 +123,7 @@ class climax(App):
         self.image_data = np.transpose(self.slices, climax.orientations[self.view_plane])
 
     async def on_mount(self) -> None:
+        self.theme = "textual-dark"  # set the default theme to dark mode
         if not self.input_image:
             self.action_open_image()
 
@@ -180,7 +181,7 @@ class climax(App):
 
     def display_slice(self, reset_slices: Optional[bool] = False, curslice: Optional[int] = -1) -> None:
         if reset_slices or (self.slice_radio_set.pressed_button and self.view_plane != str(self.slice_radio_set.pressed_button.label)):
-            self.view_plane = str(self.slice_radio_set.pressed_button.label)
+            self.view_plane = str(self.slice_radio_set.pressed_button.label) if self.slice_radio_set.pressed_button else list(climax.orientations.keys())[0]
             
             self.image_data = np.transpose(self.slices, climax.orientations[self.view_plane])
     
@@ -223,7 +224,7 @@ class climax(App):
         self.display_slice(curslice=self.curslice-1)
 
     def action_zoom(self) -> None:
-        """An action to toggle dark mode."""
+        """An action to change zoom."""
         self.zoom_index = (self.zoom_index + 1) % len(self.zoom_factors)
         self.display_slice()
 

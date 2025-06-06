@@ -8,6 +8,7 @@
 
 import os.path
 
+import numpy
 import pytest
 import skimage.io as skio
 
@@ -20,18 +21,21 @@ COLOUR_STACK_FIXTURE: str = "colour_stack.tif"
 
 
 @pytest.fixture
-def climax_gray_fixture():
-    return climax.climax(os.path.join(FIXTURE_DIR, GRAY_STACK_FIXTURE))  
+def climax_gray_fixture() -> climax.climax.climax:
+    return climax.climax.climax(os.path.join(FIXTURE_DIR, GRAY_STACK_FIXTURE))  
 
 @pytest.fixture
-def climax_colour_fixture():
-    return climax.climax(os.path.join(FIXTURE_DIR, COLOUR_STACK_FIXTURE))  
+def climax_colour_fixture() -> climax.climax.climax:
+    return climax.climax.climax(os.path.join(FIXTURE_DIR, COLOUR_STACK_FIXTURE))
 
 @pytest.fixture
-def gray_stack_fixture():
+def gray_stack_fixture() -> numpy.ndarray:
     return skio.imread(os.path.join(FIXTURE_DIR, GRAY_STACK_FIXTURE))
 
 @pytest.fixture
-def colour_stack_fixture():
+def colour_stack_fixture() -> numpy.ndarray:
     return skio.imread(os.path.join(FIXTURE_DIR, COLOUR_STACK_FIXTURE))
 
+@pytest.fixture
+def climax_gray_path_fixture() -> str:
+    return os.path.join(FIXTURE_DIR, GRAY_STACK_FIXTURE)  

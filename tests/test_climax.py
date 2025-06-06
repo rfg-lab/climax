@@ -1,0 +1,66 @@
+# slider widget tests.
+# for coverage, run:
+# coverage run -m pytest -s
+# or if you want to include branches:
+# coverage run --branch -m pytest
+# followed by:
+# coverage report -i
+
+import numpy
+import pytest
+
+from climax.climax import climax
+
+@pytest.mark.usefixtures("climax_gray_fixture")
+def test_climax_basic(climax_gray_fixture):
+    assert climax_gray_fixture is not None
+    assert climax_gray_fixture.volume.ndim == 5
+    assert climax_gray_fixture.color.shape == climax_gray_fixture.volume.shape[1:]
+    assert climax_gray_fixture.slices.shape == climax_gray_fixture.volume.shape[2:]
+
+@pytest.mark.usefixtures("climax_gray_fixture")
+def test_climax_actions(climax_gray_fixture):
+    climax_gray_fixture.action_next_slice()
+    assert climax_gray_fixture.curslice == 1
+    climax_gray_fixture.action_prev_slice()
+    assert climax_gray_fixture.curslice == 0
+    climax_gray_fixture.action_zoom()
+    assert climax_gray_fixture.zoom_index == 1
+    climax_gray_fixture.action_toggle_dark()
+    assert climax_gray_fixture.theme == "textual-light"
+
+@pytest.mark.usefixtures("climax_gray_fixture")
+def test_climax_tui(climax_gray_fixture):
+    # Test the TUI functionality
+    climax_gray_fixture.Z_slider.value = 1
+    climax_gray_fixture._Z_slider_change()
+    assert climax_gray_fixture.curslice == 1
+    climax_gray_fixture.Z_slider.value = 0
+    climax_gray_fixture._Z_slider_change()    
+    assert climax_gray_fixture.curslice == 0
+    climax_gray_fixture.vmax_slider.value = 10
+    climax_gray_fixture.vmin_slider.value = climax_gray_fixture.vmax_slider.value + 1
+    climax_gray_fixture._vmin_slider_change()
+    assert climax_gray_fixture.vmin_slider.value == climax_gray_fixture.vmax_slider.value
+    climax_gray_fixture.vmax_slider.value = climax_gray_fixture.vmin_slider.value - 1
+    climax_gray_fixture._vmax_slider_change()
+    assert climax_gray_fixture.vmin_slider.value == climax_gray_fixture.vmax_slider.value
+
+    original_volume = climax_gray_fixture.volume.copy()
+    climax_gray_fixture._rotate_button_press()
+    assert not numpy.array_equal(climax_gray_fixture.volume, original_volume)
+
+    climax_gray_fixture.volume = original_volume  # Reset volume
+    climax_gray_fixture._flip_horizontal_button_press()
+    assert not numpy.array_equal(climax_gray_fixture.volume, original_volume)
+    climax_gray_fixture.volume = original_volume
+    climax_gray_fixture._flip_vertical_button_press()
+    assert not numpy.array_equal(climax_gray_fixture.volume, original_volume)
+    climax_gray_fixture.volume = original_volume
+    climax_gray_fixture._invert_switch_change()
+    assert numpy.array_equal(climax_gray_fixture.volume, original_volume)
+    climax_gray_fixture._invert_switch_change()
+    assert numpy.array_equal(climax_gray_fixture.volume, original_volume)
+    climax_gray_fixture._auto_contrast_pressed()
+    assert climax_gray_fixture.vmin_slider.value == climax.mode(climax_gray_fixture.image_data[climax_gray_fixture.curslice,:,:].ravel())[0]
+    assert climax_gray_fixture.vmax_slider.value == int(numpy.percentile(climax_gray_fixture.image_data[climax_gray_fixture.curslice,:,:], 99))
