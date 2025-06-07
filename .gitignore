@@ -60,4 +60,7 @@ climax_rs/
 
 #profiler files
 *.svg
+
+# Coverage reports
 .coverage
+htmlcov/

@@ -6,10 +6,20 @@
 # followed by:
 # coverage report -i
 
+from matplotlib.pyplot import clim
 import numpy
 import pytest
 
 from climax.climax import climax
+
+@pytest.mark.usefixtures("climax_gray_fixture")
+@pytest.mark.usefixtures("climax_gray_path_fixture")
+def test_climax_initialization(climax_gray_fixture, climax_gray_path_fixture):
+    a_climax_instance = climax(climax_gray_path_fixture)
+    assert isinstance(a_climax_instance, climax)
+    assert numpy.array_equal(a_climax_instance.volume, climax_gray_fixture.volume)
+    assert numpy.array_equal(a_climax_instance.color, climax_gray_fixture.color)
+    assert numpy.array_equal(a_climax_instance.slices, climax_gray_fixture.slices)
 
 @pytest.mark.usefixtures("climax_gray_fixture")
 def test_climax_basic(climax_gray_fixture):
