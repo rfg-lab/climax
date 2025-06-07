@@ -4,7 +4,7 @@
 # or if you want to include branches:
 # coverage run --branch -m pytest
 # followed by:
-# coverage report -i
+# coverage report -i or coverage html
 
 import os.path
 
