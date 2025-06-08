@@ -6,9 +6,13 @@
 # followed by:
 # coverage report -i
 
-from matplotlib.pyplot import clim
+from re import A
 import numpy
 import pytest
+import textual
+import textual.layouts
+import textual.layouts.vertical
+import textual.widget
 
 from climax.climax import climax
 
@@ -20,6 +24,14 @@ def test_climax_initialization(climax_gray_fixture, climax_gray_path_fixture):
     assert numpy.array_equal(a_climax_instance.volume, climax_gray_fixture.volume)
     assert numpy.array_equal(a_climax_instance.color, climax_gray_fixture.color)
     assert numpy.array_equal(a_climax_instance.slices, climax_gray_fixture.slices)
+
+    for anelement, adtype in zip(climax_gray_fixture.compose(), [textual.widgets.Header, textual.containers.Vertical, textual.widgets.Footer]):
+        assert isinstance(anelement, adtype)
+
+    a_climax_instance = climax([climax_gray_path_fixture, climax_gray_path_fixture])
+    assert isinstance(a_climax_instance, climax)
+    assert a_climax_instance.volume.shape[-1] == climax_gray_fixture.volume.shape[-1] * 2
+    assert numpy.array_equal(a_climax_instance.image_data[0, :, :a_climax_instance.image_data.shape[2]//2], climax_gray_fixture.image_data[0, :, :])
 
 @pytest.mark.usefixtures("climax_gray_fixture")
 def test_climax_basic(climax_gray_fixture):
@@ -38,6 +50,7 @@ def test_climax_actions(climax_gray_fixture):
     assert climax_gray_fixture.zoom_index == 1
     climax_gray_fixture.action_toggle_dark()
     assert climax_gray_fixture.theme == "textual-light"
+    assert not climax_gray_fixture.action_toggle_dark()
 
 @pytest.mark.usefixtures("climax_gray_fixture")
 def test_climax_tui(climax_gray_fixture):
@@ -48,14 +61,32 @@ def test_climax_tui(climax_gray_fixture):
     climax_gray_fixture.Z_slider.value = 0
     climax_gray_fixture._Z_slider_change()    
     assert climax_gray_fixture.curslice == 0
+    climax_gray_fixture.Z_slider.value = 1
+    climax_gray_fixture._Z_slider_key()    
+    assert climax_gray_fixture.curslice == 1
     climax_gray_fixture.vmax_slider.value = 10
     climax_gray_fixture.vmin_slider.value = climax_gray_fixture.vmax_slider.value + 1
     climax_gray_fixture._vmin_slider_change()
     assert climax_gray_fixture.vmin_slider.value == climax_gray_fixture.vmax_slider.value
+    climax_gray_fixture.vmin_slider.value = 1
+    climax_gray_fixture._update_switch_change()
+    assert not climax_gray_fixture.continuous_update
+    assert not climax_gray_fixture._vmin_slider_click()
+    assert not climax_gray_fixture._vmax_slider_click()
+    climax_gray_fixture._update_switch_change()
+    assert climax_gray_fixture.continuous_update
+    
     climax_gray_fixture.vmax_slider.value = climax_gray_fixture.vmin_slider.value - 1
     climax_gray_fixture._vmax_slider_change()
     assert climax_gray_fixture.vmin_slider.value == climax_gray_fixture.vmax_slider.value
-
+    climax_gray_fixture.vmin_slider.value = climax_gray_fixture.vmax_slider.value + 1
+    climax_gray_fixture._vmin_slider_key()
+    assert climax_gray_fixture.vmin_slider.value == climax_gray_fixture.vmax_slider.value
+    climax_gray_fixture.vmax_slider.value = climax_gray_fixture.vmin_slider.value - 1
+    climax_gray_fixture._vmax_slider_key()
+    assert climax_gray_fixture.vmax_slider.value == climax_gray_fixture.vmin_slider.value
+    climax_gray_fixture.colormap_select.value = "gray"
+    assert not climax_gray_fixture._cmap_changed()
     original_volume = climax_gray_fixture.volume.copy()
     climax_gray_fixture._rotate_button_press()
     assert not numpy.array_equal(climax_gray_fixture.volume, original_volume)
