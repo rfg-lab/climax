@@ -6,7 +6,9 @@
 # followed by:
 # coverage report -i
 
+from pydoc import cli
 from re import A
+from matplotlib.pyplot import clim
 import numpy
 import pytest
 import textual
@@ -64,6 +66,11 @@ def test_climax_tui(climax_gray_fixture):
     climax_gray_fixture.Z_slider.value = 1
     climax_gray_fixture._Z_slider_key()    
     assert climax_gray_fixture.curslice == 1
+    climax_gray_fixture.Z_slider.value = 0
+    climax_gray_fixture.continuous_update = False
+    climax_gray_fixture._Z_slider_click()
+    assert climax_gray_fixture.curslice == 0
+    climax_gray_fixture.continuous_update = True
     climax_gray_fixture.vmax_slider.value = 10
     climax_gray_fixture.vmin_slider.value = climax_gray_fixture.vmax_slider.value + 1
     climax_gray_fixture._vmin_slider_change()
@@ -105,3 +112,28 @@ def test_climax_tui(climax_gray_fixture):
     climax_gray_fixture._auto_contrast_pressed()
     assert climax_gray_fixture.vmin_slider.value == climax.mode(climax_gray_fixture.image_data[climax_gray_fixture.curslice,:,:].ravel())[0]
     assert climax_gray_fixture.vmax_slider.value == int(numpy.percentile(climax_gray_fixture.image_data[climax_gray_fixture.curslice,:,:], 99))
+    
+    climax_gray_fixture.volume = numpy.concatenate((climax_gray_fixture.volume, climax_gray_fixture.volume, climax_gray_fixture.volume), axis=1)
+    climax_gray_fixture.volume = numpy.concatenate((climax_gray_fixture.volume, climax_gray_fixture.volume), axis=0)
+    assert climax_gray_fixture.volume.shape == (2, 3, 5, 150, 30)
+    climax_gray_fixture.color = climax_gray_fixture.volume[0]
+    climax_gray_fixture.slices = climax_gray_fixture.color[0]
+    climax_gray_fixture.pix_val_min_max = [numpy.min(climax_gray_fixture.color), numpy.max(climax_gray_fixture.color)]
+    climax_gray_fixture.image_data = numpy.transpose(climax_gray_fixture.slices, climax.orientations[climax_gray_fixture.view_plane])
+    climax_gray_fixture.display_slice(True, 0)
+    climax_gray_fixture.time_slider.value = 1
+    assert not climax_gray_fixture._time_slider_change()
+    climax_gray_fixture.time_slider.value = 0
+    assert not climax_gray_fixture._time_slider_key()
+    climax_gray_fixture.time_slider.value = 1
+    climax_gray_fixture.continuous_update = False
+    assert not climax_gray_fixture._time_slider_click()
+    climax_gray_fixture.channel_slider.value = 1
+    climax_gray_fixture.continuous_update = True
+    assert not climax_gray_fixture._channel_slider_change()
+    climax_gray_fixture.channel_slider.value = 0
+    assert not climax_gray_fixture._channel_slider_key()
+    climax_gray_fixture.channel_slider.value = 1
+    climax_gray_fixture.continuous_update = False
+    assert not climax_gray_fixture._channel_slider_click()
+    climax_gray_fixture.continuous_update = True
