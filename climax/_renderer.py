@@ -14,7 +14,8 @@ pixval = [f"{theint}" for theint in pix_val_ints]
 
 @cache # replacing calls to _get_color with _get_gray(self.image[y, x]) speeds up rendering by 33%.
 def _get_gray(pixel: int) -> str:
-    return f"rgb({int(pixel)},{int(pixel)},{int(pixel)})"
+    return f"rgb({pixval[pixel]},{pixval[pixel]},{pixval[pixel]})"
+
 
 class Renderer:
     """
