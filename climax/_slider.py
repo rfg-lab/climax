@@ -198,6 +198,8 @@ class Slider(Widget, can_focus=True):
                 + self.min
             )
 
+            self._slider_position = self.validate_slider_position(self._slider_position)
+
         event.stop()
 
     async def _on_click(self, event: events.Click) -> None:
