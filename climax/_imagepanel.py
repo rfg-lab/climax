@@ -71,8 +71,12 @@ class ImagePanel(Static, can_focus=True):
         :param vmax: maximum pixel value (255).
         """
         mapped_image = cmap(cls.stretch(np.clip(theimage, vmin, vmax)).astype(np.uint8))
-        for achannel in range(mapped_image.shape[2]):
-            mapped_image[:, :, achannel] = cls.stretch(mapped_image[:, :, achannel])
+        
+        if ('gray' in str.lower(cmap.name) or 'grey' in str.lower(cmap.name)):
+            mapped_image = cls.stretch(mapped_image[:, :, 0])
+        else:
+            for achannel in range(mapped_image.shape[2]):
+                mapped_image[:, :, achannel] = cls.stretch(mapped_image[:, :, achannel])
         return mapped_image
 
     @classmethod

@@ -1,3 +1,4 @@
+from functools import cache
 from typing import Union, Tuple
 
 import numpy
@@ -11,9 +12,9 @@ def _get_color(pixel: Union[numpy.ndarray, Tuple[int, int, int]]) -> str:
 pix_val_ints = range(256)  # Assuming pixel values are in the range 0-255, which is true for color maps.
 pixval = [f"{theint}" for theint in pix_val_ints]
 
-#@cache # replacing calls to _get_color with _get_gray(self.image[y, x, 0]) speeds up rendering by 33%. But this is still not fast enough at this point (we need 50 ms transitions and with this we drop to 1307 from 190).
-#def _get_gray(pixel: int) -> str:
-#    return f"rgb({int(pixel)},{int(pixel)},{int(pixel)})"
+@cache # replacing calls to _get_color with _get_gray(self.image[y, x, 0]) speeds up rendering by 33%. But this is still not fast enough at this point (we need 50 ms transitions and with this we drop to 1307 from 190).
+def _get_gray(pixel: int) -> str:
+    return f"rgb({int(pixel)},{int(pixel)},{int(pixel)})"
 
 class Renderer:
     """
@@ -25,6 +26,7 @@ class Renderer:
         image: numpy.ndarray,
     ) -> None:
         self.image = image.astype(int)
+        self._get_pix_fn = _get_gray if self.image.ndim == 2 else _get_color
 
     def render(self, resize: tuple[int, int] | None) -> list[Segment]:
         """
@@ -98,11 +100,11 @@ class HalfcellRenderer(Renderer):
         colors = []
 
         # get lower pixel, render lower pixel use foreground color, so it must be first
-        lower_color = _get_color(self.image[y + 1, x])
+        lower_color = self._get_pix_fn(self.image[y + 1, x])
         colors.append(lower_color or "")
 
         # get upper pixel, render upper pixel use background color, it is optional
-        upper_color = _get_color(self.image[y, x])
+        upper_color = self._get_pix_fn(self.image[y, x])
         if upper_color:
             colors.append(upper_color or "")
 
