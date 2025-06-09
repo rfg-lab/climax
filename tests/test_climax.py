@@ -6,15 +6,9 @@
 # followed by:
 # coverage report -i
 
-from pydoc import cli
-from re import A
-from matplotlib.pyplot import clim
 import numpy
 import pytest
 import textual
-import textual.layouts
-import textual.layouts.vertical
-import textual.widget
 
 from climax.climax import climax
 
