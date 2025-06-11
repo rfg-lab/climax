@@ -6,11 +6,13 @@ import skimage.transform as sktr
 from rich.segment import Segment
 from rich.style import Style
 
-def _get_color(pixel: Union[numpy.ndarray, Tuple[int, int, int]]) -> str:
-    return f"rgb({pixval[pixel[0]]},{pixval[pixel[1]]},{pixval[pixel[2]]})"
-
 pix_val_ints = range(256)  # Assuming pixel values are in the range 0-255, which is true for color maps.
 pixval = [f"{theint}" for theint in pix_val_ints]
+#pixval = {theint: f"{theint}" for theint in pix_val_ints}  # This did not improve performance.
+#pixval_dict = {theint: f"rgb({theint},{theint},{theint})" for theint in pix_val_ints}  # using this is _get_gray also did not improve performance.
+
+def _get_color(pixel: Union[numpy.ndarray, Tuple[int, int, int]]) -> str:
+    return f"rgb({pixval[pixel[0]]},{pixval[pixel[1]]},{pixval[pixel[2]]})"
 
 @cache # replacing calls to _get_color with _get_gray(self.image[y, x]) speeds up rendering by 33%.
 def _get_gray(pixel: int) -> str:
