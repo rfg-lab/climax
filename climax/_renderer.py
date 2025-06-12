@@ -18,6 +18,10 @@ def _get_color(pixel: Union[numpy.ndarray, Tuple[int, int, int]]) -> str:
 def _get_gray(pixel: int) -> str:
     return f"rgb({pixval[pixel]},{pixval[pixel]},{pixval[pixel]})"
 
+@cache
+def _create_style(fgcolor: str, bg_color: str) -> Style:
+    return Style.from_color(fgcolor, bg_color)
+    
 
 class Renderer:
     """
@@ -100,17 +104,13 @@ class HalfcellRenderer(Renderer):
         return line
 
     def _render_halfcell(self, *, x: int, y: int) -> Segment:
-        colors = []
-
         # get lower pixel, render lower pixel use foreground color, so it must be first
         lower_color = self._get_pix_fn(self.image[y + 1, x])
-        colors.append(lower_color or "")
 
         # get upper pixel, render upper pixel use background color, it is optional
         upper_color = self._get_pix_fn(self.image[y, x])
-        if upper_color:
-            colors.append(upper_color or "")
 
-        style = Style.parse(" on ".join(colors))
+        style = _create_style(lower_color, upper_color)
+
         # use lower halfheight block to render if lower pixel is not transparent
         return Segment("▄" if lower_color else " ", style)
