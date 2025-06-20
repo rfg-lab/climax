@@ -20,8 +20,8 @@ def _get_gray(pixel: int) -> str:
 
 @cache
 def _create_style(fgcolor: str, bg_color: str) -> Style:
-    return Style.from_color(fgcolor, bg_color)
-    
+    return Style.parse(f"{fgcolor} on {bg_color}")
+
 
 class Renderer:
     """
