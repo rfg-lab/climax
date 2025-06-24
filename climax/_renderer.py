@@ -19,8 +19,8 @@ def _get_gray(pixel: int) -> str:
     return f"rgb({pixval[pixel]},{pixval[pixel]},{pixval[pixel]})"
 
 @cache
-def _create_style(fgcolor: str, bg_color: str) -> Style:
-    return Style.parse(f"{fgcolor} on {bg_color}")
+def _create_style(fgcolor: str, bgcolor: str) -> Style:
+    return Style(color=fgcolor, bgcolor=bgcolor)
 
 
 class Renderer:
