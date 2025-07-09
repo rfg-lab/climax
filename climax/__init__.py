@@ -3,4 +3,4 @@ from climax.version import __version__
 
 name = "climax"
 
-__all__ = [climax.climax, _imagepanel.ImagePanel, _renderer.HalfcellRenderer, _slider.Slider]
+__all__ = [climax.climax, _imagepanel.ImagePanel, _renderer.Renderer, _slider.Slider]
