@@ -64,4 +64,4 @@ htmlcov/
 
 # Rust
 climax/profile_rust.py
-climax/climax_rs.cpython-311-darwin.so
+climax/*.so
