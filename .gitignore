@@ -65,3 +65,4 @@ htmlcov/
 # Rust
 climax/profile_rust.py
 climax/*.so
+Cargo.lock
