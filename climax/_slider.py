@@ -147,7 +147,7 @@ class Slider(Widget, can_focus=True):
     def render(self) -> RenderableType:
         style = self.get_component_rich_style("slider--slider")
         thumb_size = ceil(100 / self.number_of_steps)
-        if thumb_size == 100:
+        if thumb_size == 100: # ScrollBarRenderer will be positioned at position_ratio = position / (virtual_size - window_size). Thus, thumb_size must be less than 100.
             thumb_size = 99
         return ScrollBarRender(
             virtual_size=100,
