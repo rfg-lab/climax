@@ -30,16 +30,13 @@ class Renderer:
         if target_height % 2 != 0:
             target_height += 1
 
-        interpolation_order: int = 0 if target_height >= self.image.shape[0] else 5
-        
-
         if self.image.shape[0] != target_height:
             resize = (
                 (target_height, resize[1]) if resize else (target_height, self.image.shape[1])
             )
 
         if resize:
-            self.image = sktr.resize(self.image, resize, interpolation_order, preserve_range=True).astype(int)
+            self.image = sktr.resize(self.image, resize, 0, preserve_range=True)
 
         style_cache = {}
         segments = []
