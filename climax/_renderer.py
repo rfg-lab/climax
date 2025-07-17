@@ -39,7 +39,7 @@ class Renderer:
             )
 
         if resize:
-            self.image = sktr.resize(self.image, resize, interpolation_order, preserve_range=True)
+            self.image = sktr.resize(self.image, resize, interpolation_order, preserve_range=True).astype(int)
 
         style_cache = {}
         segments = []
