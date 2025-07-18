@@ -69,13 +69,25 @@ There are a few ways to open an image with [CLImax](https://bitbucket.org/rfg_la
 
 |name|function|
 |----------------------------------------|------------------------|
-|rotate|rotate 90&deg; clockwise
+|rotate|rotate 90&deg; clockwise|
 |flip h.|flip horizontally|
 |flip v.|flip vertically|
 |invert|invert color map|
 |update|continuous/discrete update|
 |x-y, z-y, z-x|slicing plane through stack|
 |auto|automated contrast adjustment (min-mode, max-99th percentile)|
+
+In addition to that, there is a command bar with additional functionality that can be invoked with the mouse or with several quick-keys:
+
+|key|function|
+|----------------------------------------|------------------------|
+|.|next slice|
+|,|previous slice|
+|z|zoom, cycles between 2X, 4X, 0.25X, 0.50X and 1X, uses nearest-neighbour or bilinear interpolation|
+|k|toggle dark mode on/off, initially off|
+|t|open a new image|
+|i|toggle bilinear interpolation on/off, initially off (i.e. nearest neighbour interpolation)|
+
 
 # [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) today
 
