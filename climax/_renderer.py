@@ -16,10 +16,12 @@ class Renderer:
     def __init__(
         self,
         image: numpy.ndarray,
-        rgb_lookup: Optional[list[str]] = None
+        rgb_lookup: Optional[list[str]] = None,
+        interpolation_order: Optional[int] = None
     ) -> None:
         self.image = image.astype(int)
         self.rgb_lookup = rgb_lookup if rgb_lookup else [f"rgb({i},{i},{i})" for i in range(256)]
+        self.interpolation_order = interpolation_order if interpolation_order is not None else 0
 
     def render(self, resize: tuple[int, int] | None) -> list[Segment]:
         """
@@ -36,7 +38,7 @@ class Renderer:
             )
 
         if resize:
-            self.image = sktr.resize(self.image, resize, 0, preserve_range=True)
+            self.image = sktr.resize(self.image, resize, self.interpolation_order, preserve_range=True).astype(int)
 
         style_cache = {}
         segments = []
@@ -62,3 +64,16 @@ class Renderer:
             out.append("\n")
         return out
     
+    def set_image(self, image: numpy.ndarray) -> bool:
+        """
+        Set the image to be rendered.
+        """
+        self.image = image.astype(int)
+        return True
+
+    def set_rgb_lookup(self, rgb_lookup: list[str]) -> bool:
+        """
+        Set the RGB lookup table.
+        """
+        self.rgb_lookup = rgb_lookup
+        return True

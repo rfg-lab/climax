@@ -34,7 +34,11 @@ class ImagePanel(Static, can_focus=True):
         if zoom_factor:
             self.zoom_factor = zoom_factor
 
-        self.renderer = Renderer(self.map_image(self.image, vmin, vmax), self.rgb_lookup)
+        if self.renderer:
+            self.renderer.set_image(self.map_image(self.image, vmin, vmax))
+            self.renderer.set_rgb_lookup(self.rgb_lookup)
+        else:
+            self.renderer = Renderer(self.map_image(self.image, vmin, vmax), self.rgb_lookup)
         segments = self.renderer.render((int(self.image.shape[0] * self.zoom_factor), int(self.image.shape[1] * self.zoom_factor)))
 
         self.pixels = Pixels.from_segments(segments)

@@ -39,6 +39,7 @@ class climax(App):
                 ("z", "zoom", "zoom"),
                 ("k", "toggle_dark", "toggle dark mode"),
                 ("t", "open_image", "open image"),
+                ("i", "toggle_interpolation", "toggle interpolation"),
                 ]
 
     AUTO_FOCUS = "#image-panel"
@@ -226,6 +227,11 @@ class climax(App):
     def action_zoom(self) -> None:
         """An action to change zoom."""
         self.zoom_index = (self.zoom_index + 1) % len(self.zoom_factors)
+        self.display_slice()
+
+    def action_toggle_interpolation(self) -> None:
+        """An action to interpolate images."""
+        self.image_panel.renderer.interpolation_order = 1 if self.image_panel.renderer.interpolation_order == 0 else 0
         self.display_slice()
 
     @work
