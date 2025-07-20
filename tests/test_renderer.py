@@ -11,7 +11,7 @@ import numpy
 
 from climax._renderer import Renderer
 from climax._imagepanel import ImagePanel
-from climax_rs import _colour_strings_with_newlines_rust
+from climax.climax_rs import _colour_strings_with_newlines_rust
 
 
 def test_halfcell_renderer_basic():

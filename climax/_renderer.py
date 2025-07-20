@@ -5,7 +5,7 @@ import skimage.transform as sktr
 from rich.segment import Segment
 from rich.style import Style
 
-from climax_rs import _colour_strings_with_newlines_rust
+from climax.climax_rs import _colour_strings_with_newlines_rust
 
 
 class Renderer:
