@@ -29,6 +29,17 @@ or [pip](https://pip.pypa.io/en):
 
 [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) requires that you have [Python 3.10 or above](https://www.python.org/downloads/) installed.
 
+### A note for developers
+
+If you want to download the code and run from source, you will first need to compile the part of 
+[CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) that uses [Rust](https://www.rust-lang.org/). The simplest way to do that is to install [maturin](https://github.com/PyO3/maturin) and run the following command within the [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) folder:
+
+    $ maturin develop --release
+
+After that, you can run [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) with:
+
+    $ python -m climax.climax
+
 ## Using [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/)
 
 After installing [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) with one of the methods above, You can invoke it with:
