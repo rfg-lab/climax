@@ -44,6 +44,9 @@ include = ["climax", "climax.*"]
 [tool.setuptools.package-data]
 "*" = ["*.tcss", "*.png"]
 
+[tool.distutils.bdist_wheel]
+py_limited_api = "cp10"
+
 [project.scripts]
 climax = "climax.climax:main"
 
