@@ -38,7 +38,7 @@ dependencies = [
 MACOSX_DEPLOYMENT_TARGET = "10.12"
 
 [tool.cibuildwheel]
-skip = ["*-musllinux_i686"]
+skip = ["*-musllinux_*"]
 
 [tool.setuptools.dynamic]
 version = {attr = "climax.version.__version__"}
