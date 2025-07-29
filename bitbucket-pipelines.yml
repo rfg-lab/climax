@@ -13,3 +13,4 @@ pipelines:
             - git clone --bare git@bitbucket.org:rfg_lab/climax.git
             - cd climax.git
             - git push --mirror git@github.com:rfg-lab/climax_github.git
+            - git push --tags 
