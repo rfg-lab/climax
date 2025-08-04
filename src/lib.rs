@@ -35,6 +35,6 @@ fn _colour_strings_with_newlines_rust(py: Python<'_>, theimage: PyReadonlyArray2
 #[pyo3(name = "climax_rs")]
 fn rust_test(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(_colour_strings_with_newlines_rust, m)?)?;
-
+    m.add("__version__", env!("CARGO_PKG_VERSION"))?;
     Ok(())
 }

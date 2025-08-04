@@ -1,1 +1,1 @@
-__version__: str = "2025.7.16" 
+from climax.climax_rs import __version__
