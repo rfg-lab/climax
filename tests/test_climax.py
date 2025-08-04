@@ -11,7 +11,12 @@ import pytest
 import textual
 
 from climax.climax import climax
+from climax.climax_rs import __version__ as cargo_version
+from climax.version import __version__ as climax_version
 
+def test_climax_version():
+    assert climax_version == cargo_version, f"climax version mismatch: {climax_version} != {cargo_version}"
+    
 @pytest.mark.usefixtures("climax_gray_fixture")
 @pytest.mark.usefixtures("climax_gray_path_fixture")
 def test_climax_initialization(climax_gray_fixture, climax_gray_path_fixture):

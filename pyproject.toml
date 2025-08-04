@@ -34,9 +34,6 @@ dependencies = [
   "textual_fspicker==0.4.1",
 ]
 
-[tool.cibuildwheel.macos.environment]
-MACOSX_DEPLOYMENT_TARGET = "10.12"
-
 [tool.cibuildwheel]
 skip = ["*-musllinux_*"]
 
