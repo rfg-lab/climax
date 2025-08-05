@@ -24,6 +24,7 @@ class climax(App):
     __default_filename__: str = 'climax_logo_100x100.png'
     __default_cmap__: str = 'gray'
     __default_channels__: tuple[str] = ('', )
+    __default_zoom__: float = 1.0
 
     CSS_PATH = "climax.tcss"
     orientations = {'x-y': [0, 1, 2], 'z-y': [2, 1, 0], 'z-x': [1, 2, 0]}
@@ -44,7 +45,7 @@ class climax(App):
 
     AUTO_FOCUS = "#image-panel"
 
-    def __init__(self, filename: str|list[str]='', channel_strs: Optional[tuple[str]] = ('', ), cmap: str = 'gray', figsize: tuple[int, int] =(4,4)):
+    def __init__(self, filename: str|list[str]='', channel_strs: Optional[tuple[str]] = __default_channels__, cmap: str = __default_cmap__, zoomf: float = __default_zoom__):
         super().__init__()
 
         self.input_image = True
@@ -55,13 +56,12 @@ class climax(App):
             self.input_image = False
 
         self.cmap: str = cmap 
-        self.figsize: tuple[int, int] = figsize  # not implemented
 
         self.invert_image: bool = False  # invert image
         self.continuous_update: bool = True  # continuous update
         self.curslice: int = 0
         self.view_plane: str = list(climax.orientations.keys())[0]
-        self.zoom_index: int = 0
+        self.zoom_index: int = climax.zoom_factors.index(zoomf) if zoomf in climax.zoom_factors else 0
 
         self.volume: np.ndarray = None
         self.color: np.ndarray = None
@@ -476,12 +476,13 @@ class climax(App):
         parser.add_argument('-s', '--strings', nargs='*', default=climax.__default_channels__, help='substrings to distinguish which files in a folder belong to which channel')
         parser.add_argument('-c', '--cmap', default=climax.__default_cmap__, help='colormap used to display the image (see https://matplotlib.org/stable/users/explain/colors/colormaps.html)')
         parser.add_argument('-v', '--version', action='version', version=f'%(prog)s {__version__}', help='display the version number and exit')
+        parser.add_argument('-z', '--zoom', default=climax.__default_zoom__, help='zoom factor for displaying the image', type=float)
 
         return parser.parse_args()
     
 def main():
     args = climax.parse_arguments()
-    app = climax(args.filename, cmap=args.cmap, channel_strs=args.strings)
+    app = climax(args.filename, cmap=args.cmap, channel_strs=args.strings, zoomf=args.zoom)
     app.run()
 
 if __name__ == "__main__":
