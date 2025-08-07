@@ -55,7 +55,7 @@ climax_rfglab.egg-info/
 # Test images
 dev_tests/
 
-#profiler files
+# profiler files
 *.svg
 profile.json.gz
 
