@@ -57,6 +57,7 @@ dev_tests/
 
 #profiler files
 *.svg
+profile.json.gz
 
 # Coverage reports
 .coverage
@@ -66,4 +67,3 @@ htmlcov/
 climax/profile_rust.py
 climax/*.so
 Cargo.lock
-profile.json.gz
