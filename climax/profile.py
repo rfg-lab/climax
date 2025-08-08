@@ -1,7 +1,7 @@
 import time
 from climax.climax import climax
   
-a = climax('./dev_tests/cells_movie.tif')
+a = climax('./dev_tests/a16bmovie.tif')
 a.action_zoom()
 a.action_zoom()
 
