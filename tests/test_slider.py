@@ -5,7 +5,7 @@
 # coverage run --branch -m pytest
 # followed by:
 # coverage report -i
-# or coverage report -m (to include missing lines)
+# or coverage report --show-missing (to include missing lines)
 
 
 import pytest
