@@ -7,7 +7,6 @@
 # coverage report -i
 # or coverage report --show-missing (to include missing lines)
 
-from math import pi
 import numpy
 import pytest
 from textual.events import MouseMove
