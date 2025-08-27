@@ -67,3 +67,5 @@ htmlcov/
 climax/profile_rust.py
 climax/*.so
 Cargo.lock
+
+.gitignore
