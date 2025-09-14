@@ -5,6 +5,7 @@ from typing import Optional
 import matplotlib.pyplot as plt
 import numpy as np
 import skimage
+import tifffile
 
 
 from textual import on, work
@@ -423,7 +424,7 @@ class climax(App):
             # If the extension is unknown, try to read as a tiff file.
             else:
                 try:
-                    im = skimage.io.imread(file_path, plugin='tifffile')
+                    im = tifffile.imread(file_path)
                 except Exception:
                     return None
             
