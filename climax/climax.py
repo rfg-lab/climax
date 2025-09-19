@@ -14,6 +14,7 @@ from textual.containers import Horizontal, HorizontalScroll, Vertical, VerticalS
 from textual.widgets import Button, Footer, Header, Label, Select, RadioButton, RadioSet, Switch
 
 import textual_fspicker as tfs
+import textual_plotext as tplt
 
 from climax._imagepanel import ImagePanel
 from climax._slider import Slider
@@ -173,7 +174,9 @@ class climax(App):
 
         self.button_bar = HorizontalScroll(self.rotate_button, self.flip_horizontal_button, self.flip_vertical_button, self.invert_image_label, self.invert_image_switch, self.continuous_update_label, self.continuous_update_switch)
 
-        self.dashboard = Horizontal(Vertical(self.channel_slider_group, self.time_slider_group, self.Z_slider_group, self.button_bar), self.slice_radio_set, Vertical(self.vmin_group, self.vmax_group, HorizontalScroll(self.auto_contrast_button, self.colormap_select)), id='dashboard')
+        self.hist_plt = tplt.PlotextPlot()
+
+        self.dashboard = Horizontal(Vertical(self.channel_slider_group, self.time_slider_group, self.Z_slider_group, self.button_bar), self.slice_radio_set, Vertical(self.vmin_group, self.vmax_group, HorizontalScroll(self.auto_contrast_button, self.colormap_select)), self.hist_plt, id='dashboard')
 
     def _setupUI(self):
         self.channel_slider.disabled = False if self.volume.shape[0] > 1 else True  # IS THERE A WAY TO GRAY THESE OUT?
@@ -199,8 +202,18 @@ class climax(App):
         self.curslice = self.Z_slider.value  
         self.Z_slider_value_label.update(f"{self.curslice}")  
         self.image_panel.set_pixels(self.image_data[self.curslice], self.vmin_slider.value, self.vmax_slider.value, zoom_factor=self.zoom_factors[self.zoom_index])
+
+        self.plot_histogram()
         self.image_panel.display_slice()
             
+    def plot_histogram(self):
+        self.hist_plt.plt.clf()
+        self.hist_plt.plt.hist(self.image_data[self.curslice].ravel(), int(self.pix_val_min_max[1]), norm=True)
+        self.hist_plt.plt.xlim(0, int(self.pix_val_min_max[1]))
+        self.hist_plt.plt.xticks(np.arange(0, int(self.pix_val_min_max[1]), int(self.pix_val_min_max[1]/10)))
+        self.hist_plt.refresh()
+
+
     def compose(self) -> ComposeResult:
         """Create child widgets for the app."""
         yield Header(id="header")
