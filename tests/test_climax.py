@@ -48,8 +48,11 @@ def test_climax_actions(climax_gray_fixture):
     assert climax_gray_fixture.curslice == 1
     climax_gray_fixture.action_prev_slice()
     assert climax_gray_fixture.curslice == 0
-    climax_gray_fixture.action_zoom()
-    assert climax_gray_fixture.zoom_index == 1
+    zoom_index = climax_gray_fixture.zoom_index
+    climax_gray_fixture.action_zoom('in')
+    assert climax_gray_fixture.zoom_index == zoom_index + 1
+    climax_gray_fixture.action_zoom('out')
+    assert climax_gray_fixture.zoom_index == zoom_index
     climax_gray_fixture.action_toggle_dark()
     assert climax_gray_fixture.theme == "textual-light"
     assert not climax_gray_fixture.action_toggle_dark()
