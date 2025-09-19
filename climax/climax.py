@@ -213,6 +213,7 @@ class climax(App):
         self.hist_plt.plt.clf()
         self.hist_plt.plt.hist(self.image_data[self.curslice].ravel(), int(self.pix_val_min_max[1]), norm=True)
         self.hist_plt.plt.xlim(0, int(self.pix_val_min_max[1]))
+        self.hist_plt.plt.ylim(0, None)
         self.hist_plt.plt.xticks(np.arange(0, int(self.pix_val_min_max[1]), int(self.pix_val_min_max[1]/10)))
         self.hist_plt.refresh()
 
