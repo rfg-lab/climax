@@ -32,14 +32,17 @@ class climax(App):
     orientations = {'x-y': [0, 1, 2], 'z-y': [2, 1, 0], 'z-x': [1, 2, 0]}
     image_extensions: tuple[str] = ('.tif', '.tiff', '.jpg', '.jpeg', '.gif', '.png', '.bmp')
     image_filter: tfs.Filters = tfs.Filters(("Images", lambda p: p.suffix.lower() in climax.image_extensions))    
-    zoom_factors: tuple[float] = (1.0, 2.0, 4.0, 0.25, 0.50)
+    zoom_factors: tuple[float] = (0.25, 0.50, 1.0, 2.0, 4.0)
     colormaps: list[str] = plt.colormaps()
 
 
     BINDINGS = [
                 (".", "next_slice", "next slice"),
                 ("comma", "prev_slice", "previous slice"),
-                ("z", "zoom", "zoom"),
+                ("+", "zoom('in')", "zoom in"),
+                ("=", "zoom('in')", None),
+                ("-", "zoom('out')", "zoom out"),
+                ("_", "zoom('out')", None),
                 ("k", "toggle_dark", "toggle dark mode"),
                 ("t", "open_image", "open image"),
                 ("i", "toggle_interpolation", "toggle interpolation"),
@@ -238,9 +241,12 @@ class climax(App):
     def action_prev_slice(self):
         self.display_slice(curslice=self.curslice-1)
 
-    def action_zoom(self) -> None:
+    def action_zoom(self, direction: str) -> None:
         """An action to change zoom."""
-        self.zoom_index = (self.zoom_index + 1) % len(self.zoom_factors)
+        if direction == "in":
+            self.zoom_index = min(self.zoom_index + 1, len(self.zoom_factors) - 1)
+        elif direction == "out":
+            self.zoom_index = max(self.zoom_index - 1, 0)
         self.display_slice()
 
     def action_toggle_interpolation(self) -> None:
