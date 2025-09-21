@@ -76,7 +76,7 @@ There are a few ways to open an image with [CLImax](https://bitbucket.org/rfg_la
 
 ![Color](https://bytebucket.org/rfg_lab/climax/raw/3142f0d665a03f763b7c2d71a7b2f5b43eed3c59/docs/color_image_display.png)
 
-- You can indicate the zoom factor initially used to display the image. The default value is 1.0, but you can select any of the values in **climax.zoom_factors** (currently 1.0, 2.0, 4.0, 0.25 or 0.50):
+- You can indicate the zoom factor initially used to display the image. The default value is 1.0, but you can select any of the values in **climax.zoom_factors** (currently 1./32., 1./16., 1./8., 1./4., 1./2., 1., 2., 4., 8., 16., and 32.):
 
         $ climax cells_movie.tif -z 2.0
 

@@ -32,7 +32,7 @@ class climax(App):
     orientations = {'x-y': [0, 1, 2], 'z-y': [2, 1, 0], 'z-x': [1, 2, 0]}
     image_extensions: tuple[str] = ('.tif', '.tiff', '.jpg', '.jpeg', '.gif', '.png', '.bmp')
     image_filter: tfs.Filters = tfs.Filters(("Images", lambda p: p.suffix.lower() in climax.image_extensions))    
-    zoom_factors: tuple[float] = (0.25, 0.50, 1.0, 2.0, 4.0)
+    zoom_factors: tuple[float] = (1./32., 1./16., 1./8., 1./4., 1./2., 1., 2., 4., 8., 16., 32.)
     colormaps: list[str] = plt.colormaps()
 
 
