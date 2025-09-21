@@ -94,7 +94,7 @@ There are a few ways to open an image with [CLImax](https://bitbucket.org/rfg_la
 
 The dashboard also shows the histogram of the image currently on display. The histogram is updated in real time as the user explores the image.
 
-![Histogram](./docs/climax_whistogram.png)
+![Histogram](https://bytebucket.org/rfg_lab/climax/raw/7ce47d66f7ef767ef748f9f0aecaf286b8c138e2/docs/climax_whistogram.png)
 
 There is also a command bar with additional functionality that can be invoked with the mouse or with several quick-keys:
 
@@ -113,7 +113,7 @@ There is also a command bar with additional functionality that can be invoked wi
 
 As we develop and improve [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/), there may be small changes to the user interface. This is how [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) looks as of today:
 
-![CLIMAX today](./docs/climax_today.gif)
+![CLIMAX today](https://bytebucket.org/rfg_lab/climax/raw/7ce47d66f7ef767ef748f9f0aecaf286b8c138e2/docs/climax_today.gif)
 
 ## Citing [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/)
 If you use [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/), please cite this repository. We are working on the paper!
