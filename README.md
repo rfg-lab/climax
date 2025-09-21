@@ -94,6 +94,8 @@ There are a few ways to open an image with [CLImax](https://bitbucket.org/rfg_la
 
 The dashboard also shows the histogram of the image currently on display. The histogram is updated in real time as the user explores the image.
 
+![Histogram](./docs/climax_whistogram.png)
+
 There is also a command bar with additional functionality that can be invoked with the mouse or with several quick-keys:
 
 |key|function|
