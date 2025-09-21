@@ -7,6 +7,8 @@
 # coverage report -i
 # or coverage report --show-missing (to include missing lines)
 
+import math
+
 import numpy
 import pytest
 import textual
@@ -63,12 +65,17 @@ def test_climax_tui(climax_gray_fixture):
     climax_gray_fixture.Z_slider.value = 1
     climax_gray_fixture._Z_slider_change()
     assert climax_gray_fixture.curslice == 1
+    assert climax_gray_fixture.hist_plt is not None
+    assert climax_gray_fixture.hist_plt.plt._active.monitor.xlim[0] == [float(0), float(int(climax_gray_fixture.pix_val_min_max[1]))]
+    hist1 = climax_gray_fixture.hist_plt.plt._active.monitor.y.copy()
     climax_gray_fixture.Z_slider.value = 0
     climax_gray_fixture._Z_slider_change()    
     assert climax_gray_fixture.curslice == 0
+    assert not all([math.isclose(hist1[i][1], climax_gray_fixture.hist_plt.plt._active.monitor.y[i][1]) for i in range(len(hist1))])
     climax_gray_fixture.Z_slider.value = 1
     climax_gray_fixture._Z_slider_key()    
     assert climax_gray_fixture.curslice == 1
+    assert all([math.isclose(hist1[i][1], climax_gray_fixture.hist_plt.plt._active.monitor.y[i][1]) for i in range(len(hist1))])
     climax_gray_fixture.Z_slider.value = 0
     climax_gray_fixture.continuous_update = False
     climax_gray_fixture._Z_slider_click()
