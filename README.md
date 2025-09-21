@@ -92,13 +92,16 @@ There are a few ways to open an image with [CLImax](https://bitbucket.org/rfg_la
 |x-y, z-y, z-x|slicing plane through stack|
 |auto|automated contrast adjustment (min-mode, max-99th percentile)|
 
-In addition to that, there is a command bar with additional functionality that can be invoked with the mouse or with several quick-keys:
+The dashboard also shows the histogram of the image currently on display. The histogram is updated in real time as the user explores the image.
+
+There is also a command bar with additional functionality that can be invoked with the mouse or with several quick-keys:
 
 |key|function|
 |----------------------------------------|------------------------|
 |.|next slice|
 |,|previous slice|
-|z|zoom, cycles between 2X, 4X, 0.25X, 0.50X and 1X, uses nearest-neighbour or bilinear interpolation|
+|+|zoom in, uses nearest-neighbour or bilinear interpolation|
+|-|zoom out, uses nearest-neighbour or bilinear interpolation|
 |k|toggle dark mode on/off, initially off|
 |t|open a new image|
 |i|toggle bilinear interpolation on/off, initially off (i.e. nearest neighbour interpolation)|
