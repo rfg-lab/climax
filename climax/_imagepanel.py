@@ -59,9 +59,9 @@ class ImagePanel(Static, can_focus=True):
         x, y = int(event.x / (self.zoom_factor*self.renderer_xscale)), int(event.y / (self.zoom_factor * self.renderer_yscale))
 
         if x < self.image.shape[1] and y < self.image.shape[0]-1:
-            self.tooltip = f"(x={x},y={y}:{y+1})={self.image[y, x]}:{self.image[y+1, x]}"  # We do not seem to be able to get subpixel resolution for the MouseEvent. 
+            self.tooltip = f"(x={x},y={y}:{y+1})={self.image[y, x]}:{self.image[y+1, x]}, {self.zoom_factor}x"  # We do not seem to be able to get subpixel resolution for the MouseEvent. 
         elif x < self.image.shape[1] and y == self.image.shape[0]-1:
-            self.tooltip = f"(x={x},y={y})={self.image[y, x]}"  # We do not seem to be able to get subpixel resolution for the MouseEvent. 
+            self.tooltip = f"(x={x},y={y})={self.image[y, x]}, {self.zoom_factor}x"  # We do not seem to be able to get subpixel resolution for the MouseEvent. 
         else:
             self.tooltip = None
         event.stop()
