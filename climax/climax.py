@@ -215,8 +215,12 @@ class climax(App):
         self.hist_plt.plt.xlim(0, int(self.pix_val_min_max[1]))
         self.hist_plt.plt.ylim(0, None)
         self.hist_plt.plt.xticks(np.arange(0, int(self.pix_val_min_max[1]), int(self.pix_val_min_max[1]/10)))
-        self.hist_plt.refresh()
 
+        max_y = max(max(self.hist_plt.plt._active.monitor.y))
+
+        self.hist_plt.plt.plot([self.vmin_slider.value, self.vmin_slider.value], [0, max_y], color='red')
+        self.hist_plt.plt.plot([self.vmax_slider.value, self.vmax_slider.value], [0, max_y], color='cyan')
+        self.hist_plt.refresh()
 
     def compose(self) -> ComposeResult:
         """Create child widgets for the app."""
