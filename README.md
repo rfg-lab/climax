@@ -113,7 +113,7 @@ There is also a command bar with additional functionality that can be invoked wi
 
 As we develop and improve [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/), there may be small changes to the user interface. This is how [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) looks as of today:
 
-![CLIMAX today](https://bytebucket.org/rfg_lab/climax/raw/7ce47d66f7ef767ef748f9f0aecaf286b8c138e2/docs/climax_today.gif)
+![CLIMAX today](https://bitbucket.org/rfg_lab/climax/raw/6216033e1998d9073af1ccfb4460fa2b4f895145/docs/climax_today.gif)
 
 ## Citing [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/)
 If you use [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/), please cite this repository. We are working on the paper!
