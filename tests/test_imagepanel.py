@@ -55,6 +55,6 @@ async def test_imagepanel_mousemove(x, y):
         col, row = int(event.x / (app.image_panel.zoom_factor*app.image_panel.renderer_xscale)), int(event.y / (app.image_panel.zoom_factor * app.image_panel.renderer_yscale))
 
         if col < image.shape[1] and row < image.shape[0]-1:
-            assert app.image_panel.tooltip==f"(x={col},y={row}:{row+1})={image[row,col]}:{image[row+1,col]}"
+            assert app.image_panel.tooltip==f"(x={col},y={row}:{row+1})={image[row,col]}:{image[row+1,col]}, {app.image_panel.zoom_factor}x"
         else :
             assert app.image_panel.tooltip is None
