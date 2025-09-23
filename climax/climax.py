@@ -43,9 +43,9 @@ class climax(App):
                 ("=", "zoom('in')", None),
                 ("-", "zoom('out')", "zoom out"),
                 ("_", "zoom('out')", None),
+                ("i", "toggle_interpolation", "toggle interpolation"),
                 ("k", "toggle_dark", "toggle dark mode"),
                 ("t", "open_image", "open image"),
-                ("i", "toggle_interpolation", "toggle interpolation"),
                 ]
 
     AUTO_FOCUS = "#image-panel"
