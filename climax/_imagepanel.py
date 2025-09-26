@@ -47,6 +47,23 @@ class ImagePanel(Static, can_focus=True):
         self.styles.width = self.image.shape[1]*self.renderer_xscale * self.zoom_factor
         self.styles.height = self.image.shape[0]*self.renderer_yscale * self.zoom_factor 
     
+    def get_rgb(self) -> np.ndarray:
+        rgb_values: np.array = np.zeros((3, self.renderer.image.shape[0], self.renderer.image.shape[1]), dtype=np.uint8)
+
+        row = col = 0
+        for apixel in self.pixels._segments.segments:
+            if s:=apixel.style:
+                red_high, green_high, blue_high  = s.bgcolor.triplet.red, s.bgcolor.triplet.green, s.bgcolor.triplet.blue
+                red_low, green_low, blue_low  = s.color.triplet.red, s.color.triplet.green, s.color.triplet.blue
+                rgb_values[:, row, col] = [red_high, green_high, blue_high]
+                rgb_values[:, row+1, col] = [red_low, green_low, blue_low]
+                col += 1
+            else:
+                col = 0
+                row += 2
+
+        return rgb_values
+    
     def set_cmap(self, thecmap: str = 'gray'):
         self.cmap = plt.get_cmap(thecmap)
         self.rgb_values = [(np.asarray(self.cmap(acolor)[0:3])*255).astype(int) for acolor in range(256)]

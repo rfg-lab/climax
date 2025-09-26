@@ -46,6 +46,7 @@ class climax(App):
                 ("i", "toggle_interpolation", "toggle interpolation"),
                 ("k", "toggle_dark", "toggle dark mode"),
                 ("t", "open_image", "open image"),
+                ("s", "save_display", "save display"),
                 ]
 
     AUTO_FOCUS = "#image-panel"
@@ -265,6 +266,12 @@ class climax(App):
         if opened := await self.push_screen_wait(tfs.FileOpen(title="Open image", filters=climax.image_filter)):
             self.load_volume(str(opened))  # FileOpen returns a Path object, but we need a string.
             self.display_slice(True, 0)  
+
+    @work
+    async def action_save_display(self) -> None:
+        """An action to save the current display."""
+        if saved := await self.push_screen_wait(tfs.FileSave(title="Save image", filters=climax.image_filter)):
+            skimage.io.imsave(climax.set_extension(str(saved), climax.image_extensions[0]), self.image_panel.get_rgb())  # FileSave returns a Path object, but we need a string.
 
     @on(Slider.Changed, "#Z-slider")
     def _Z_slider_change(self) -> None:
@@ -489,6 +496,24 @@ class climax(App):
         vals, cnts = np.unique(anarray, return_counts=True)
         modes, counts = vals[cnts.argmax()], cnts.max()
         return modes[()], counts[()]
+
+    @classmethod
+    def set_extension(cls, filename: str, extension: str) -> str:
+        """
+        Generates a string based on filename that concludes in the desired extension.
+        If the filename string already had an extension, it will be substituted with
+        the provided one.
+
+        :param filename:
+        :param extension:
+        :return:
+        """
+        # Make sure file extension is extension.
+        thefile, old_ext = os.path.splitext(filename)
+        if old_ext != extension:
+            return thefile + extension
+        else:
+            return filename
     
     @classmethod
     def parse_arguments(cls) -> argparse.Namespace:
