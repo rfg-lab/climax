@@ -58,3 +58,13 @@ async def test_imagepanel_mousemove(x, y):
             assert app.image_panel.tooltip==f"(x={col},y={row}:{row+1})={image[row,col]}:{image[row+1,col]}, {app.image_panel.zoom_factor}x"
         else :
             assert app.image_panel.tooltip is None
+
+def test_get_rgb():
+    image = numpy.asarray([[0, 20], [240, 255]], dtype=int)  # Example image. Use the 8-bit range up to avoid issues with scaling.
+    impanel = ImagePanel(image, cmap='gray')
+    rgb = impanel.get_rgb()
+    assert rgb.shape == (3, image.shape[0], image.shape[1])  # Should return an RGB array with the correct shape
+    assert (rgb[:, 0, 0] == [0, 0, 0]).all()  # First pixel should be black
+    assert (rgb[:, 1, 0] == [240, 240, 240]).all()  # Second pixel should match the gray value
+    assert (rgb[:, 0, 1] == [20, 20, 20]).all()  # Third pixel should match the gray value
+    assert (rgb[:, 1, 1] == [255, 255, 255]).all()  # Fourth pixel should match the gray value

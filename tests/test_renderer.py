@@ -10,9 +10,6 @@
 
 import numpy
 
-from rich.segment import Segment
-from rich.style import Style
-
 from climax._renderer import Renderer
 from climax._imagepanel import ImagePanel
 from climax.climax_rs import _colour_strings_with_newlines_rust
