@@ -1,11 +1,10 @@
 # slider widget tests.
 # for coverage, run:
-# coverage run -m pytest -s
+# cpython -m coverage run -m pytest -vs
 # or if you want to include branches:
-# coverage run --branch -m pytest
+# python -m coverage run --branch -m pytest -vs
 # followed by:
-# coverage report -i
-# or coverage report --show-missing (to include missing lines)
+# python -m coverage report -m
 
 import math
 

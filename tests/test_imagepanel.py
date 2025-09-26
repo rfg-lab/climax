@@ -1,11 +1,10 @@
 # slider widget tests.
 # for coverage, run:
-# coverage run -m pytest -s
+# cpython -m coverage run -m pytest -vs
 # or if you want to include branches:
-# coverage run --branch -m pytest
+# python -m coverage run --branch -m pytest -vs
 # followed by:
-# coverage report -i
-# or coverage report --show-missing (to include missing lines)
+# python -m coverage report -m
 
 import numpy
 import pytest
@@ -59,7 +58,7 @@ async def test_imagepanel_mousemove(x, y):
         else :
             assert app.image_panel.tooltip is None
 
-def test_get_rgb():
+def test_imagepanel_getrgb():
     image = numpy.asarray([[0, 20], [240, 255]], dtype=int)  # Example image. Use the 8-bit range up to avoid issues with scaling.
     impanel = ImagePanel(image, cmap='gray')
     rgb = impanel.get_rgb()
@@ -68,3 +67,11 @@ def test_get_rgb():
     assert (rgb[:, 1, 0] == [240, 240, 240]).all()  # Second pixel should match the gray value
     assert (rgb[:, 0, 1] == [20, 20, 20]).all()  # Third pixel should match the gray value
     assert (rgb[:, 1, 1] == [255, 255, 255]).all()  # Fourth pixel should match the gray value
+
+@pytest.mark.parametrize(["min", "max"], [(50, 200), (50, 50)])  # image coordinates
+def test_imagepanel_stretch(min, max):
+    image = numpy.asarray([[0, 20], [240, 255]], dtype=int)  # Example image
+    impanel = ImagePanel(image, cmap='gray')
+    stretched = impanel.stretch(image, minimum=min, maximum=max)
+    assert stretched.min() == min  # Minimum value should be stretched to min
+    assert stretched.max() == max  # Maximum value should be stretched to max
