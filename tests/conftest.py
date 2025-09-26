@@ -39,3 +39,7 @@ def colour_stack_fixture() -> numpy.ndarray:
 @pytest.fixture
 def climax_gray_path_fixture() -> str:
     return os.path.join(FIXTURE_DIR, GRAY_STACK_FIXTURE)  
+
+@pytest.fixture
+def climax_colour_path_fixture() -> str:
+    return os.path.join(FIXTURE_DIR, COLOUR_STACK_FIXTURE)

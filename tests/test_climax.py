@@ -7,6 +7,7 @@
 # python -m coverage report -m
 
 import math
+import os
 
 import numpy
 import pytest
@@ -21,7 +22,7 @@ def test_climax_version():
     
 @pytest.mark.usefixtures("climax_gray_fixture")
 @pytest.mark.usefixtures("climax_gray_path_fixture")
-def test_climax_initialization(climax_gray_fixture, climax_gray_path_fixture):
+def test_climax_initialization_gray(climax_gray_fixture, climax_gray_path_fixture):
     a_climax_instance = climax(climax_gray_path_fixture)
     assert isinstance(a_climax_instance, climax)
     assert numpy.array_equal(a_climax_instance.volume, climax_gray_fixture.volume)
@@ -35,6 +36,23 @@ def test_climax_initialization(climax_gray_fixture, climax_gray_path_fixture):
     assert isinstance(a_climax_instance, climax)
     assert a_climax_instance.volume.shape[-1] == climax_gray_fixture.volume.shape[-1] * 2
     assert numpy.array_equal(a_climax_instance.image_data[0, :, :a_climax_instance.image_data.shape[2]//2], climax_gray_fixture.image_data[0, :, :])
+
+@pytest.mark.usefixtures("climax_colour_fixture")
+@pytest.mark.usefixtures("climax_colour_path_fixture")
+def test_climax_initialization_colour(climax_colour_fixture, climax_colour_path_fixture):
+    a_climax_instance = climax(climax_colour_path_fixture)
+    assert isinstance(a_climax_instance, climax)
+    assert numpy.array_equal(a_climax_instance.volume, climax_colour_fixture.volume)
+    assert numpy.array_equal(a_climax_instance.color, climax_colour_fixture.color)
+    assert numpy.array_equal(a_climax_instance.slices, climax_colour_fixture.slices)
+
+    for anelement, adtype in zip(climax_colour_fixture.compose(), [textual.widgets.Header, textual.containers.Vertical, textual.widgets.Footer]):
+        assert isinstance(anelement, adtype)
+
+    a_climax_instance = climax([climax_colour_path_fixture, climax_colour_path_fixture])
+    assert isinstance(a_climax_instance, climax)
+    assert a_climax_instance.volume.shape[-1] == climax_colour_fixture.volume.shape[-1] * 2
+    assert numpy.array_equal(a_climax_instance.image_data[0, :, :a_climax_instance.image_data.shape[2]//2], climax_colour_fixture.image_data[0, :, :])
 
 @pytest.mark.usefixtures("climax_gray_fixture")
 def test_climax_basic(climax_gray_fixture):
@@ -146,3 +164,7 @@ def test_climax_tui(climax_gray_fixture):
     climax_gray_fixture.continuous_update = False
     assert not climax_gray_fixture._channel_slider_click()
     climax_gray_fixture.continuous_update = True
+
+@pytest.mark.parametrize(["filename"], [("file",), ("file.tif",), ("file.jpg",), ("file.jpeg",), ("file.png",), ("file.tiff",), ("file.bmp",), ("file.TIF",), ("file.JPG",), ("file.JPEG",), ("file.PNG",), ("file.TIFF",), ("file.BMP",), ("file.name.with.dots.png",), ("file.name.with.dots",)])
+def test_climax_set_extension(filename):
+    assert climax.set_extension(filename, ".tif") == f"{os.path.splitext(filename)[0]}.tif"
