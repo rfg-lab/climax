@@ -195,8 +195,12 @@ class climax(App):
             self.image_data = np.transpose(self.slices, climax.orientations[self.view_plane])
     
             self.Z_slider.max = self.image_data.shape[0]-1
-
             self.Z_slider.value = curslice if 0 <= curslice <= self.Z_slider.max else 0 
+
+            self.vmin_slider.max = self.pix_val_min_max[1]
+            self.vmax_slider.max = self.pix_val_min_max[1]
+            self.vmin_slider.value = self.pix_val_min_max[0]
+            self.vmax_slider.value = self.pix_val_min_max[1]
 
             self._setupUI()
 
@@ -205,6 +209,8 @@ class climax(App):
 
         self.curslice = self.Z_slider.value  
         self.Z_slider_value_label.update(f"{self.curslice}")  
+        self.vmin_value_label.update(f"{self.vmin_slider.value}")
+        self.vmax_value_label.update(f"{self.vmax_slider.value}")
         self.image_panel.set_pixels(self.image_data[self.curslice], self.vmin_slider.value, self.vmax_slider.value, zoom_factor=self.zoom_factors[self.zoom_index])
 
         self.plot_histogram()
