@@ -45,7 +45,8 @@ class climax(App):
                 ("_", "zoom('out')", None),
                 ("i", "toggle_interpolation", "toggle interpolation"),
                 ("k", "toggle_dark", "toggle dark mode"),
-                ("t", "open_image", "open image"),
+                ("o", "open_image", "open image"),
+                ("t", "import_sequence", "import sequence"),
                 ("s", "save_display", "save display"),
                 ]
 
@@ -291,6 +292,13 @@ class climax(App):
             self.display_slice(True, 0)  
 
     @work
+    async def action_import_sequence(self) -> None:
+        """An action to import a file sequence."""
+        if opened := await self.push_screen_wait(tfs.SelectDirectory(title="Select folder")):
+            self.load_volume(str(opened))  # FileOpen returns a Path object, but we need a string.
+            self.display_slice(True, 0)  
+
+    @work
     async def action_save_display(self) -> None:
         """An action to save the current display."""
         if saved := await self.push_screen_wait(tfs.FileSave(title="Save image", filters=climax.image_filter)):
@@ -501,7 +509,7 @@ class climax(App):
         elif os.path.isdir(file_path):
             channels: list[np.ndarray] = [[] for _ in channel_strs]
 
-            for filename in os.listdir(file_path):
+            for filename in sorted(os.listdir(file_path)):
                 img = cls.read_image(os.path.join(file_path, filename))
 
                 if img is not None:
