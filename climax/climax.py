@@ -183,8 +183,20 @@ class climax(App):
         self.dashboard = Horizontal(Vertical(self.channel_slider_group, self.time_slider_group, self.Z_slider_group, self.button_bar), self.slice_radio_set, Vertical(self.vmin_group, self.vmax_group, HorizontalScroll(self.auto_contrast_button, self.colormap_select)), self.hist_plt, id='dashboard')
 
     def _setupUI(self):
-        self.channel_slider.disabled = False if self.volume.shape[0] > 1 else True  # IS THERE A WAY TO GRAY THESE OUT?
-        self.time_slider.disabled = False if self.volume.shape[1] > 1 else True
+        if self.volume.shape[0] > 1:
+            self.channel_slider.disabled = False
+        else:
+            self.channel_slider.disabled = True
+            self.channel_slider.value = 0
+            self.channel_slider_value_label.update("0")
+
+        if self.volume.shape[1] > 1:
+            self.time_slider.disabled = False
+        else:
+            self.time_slider.disabled = True
+            self.time_slider.value = 0
+            self.time_slider_value_label.update("0")
+            
         self.Z_slider.disabled = False if self.slices.shape[0] > 1 else True
         self.slice_radio_set.disabled = False if self.slices.shape[0] > 1 else True
 
@@ -194,13 +206,18 @@ class climax(App):
             
             self.image_data = np.transpose(self.slices, climax.orientations[self.view_plane])
     
-            self.Z_slider.max = self.image_data.shape[0]-1
+            self.Z_slider.max = self.volume.shape[2]-1 if self.volume.shape[2]>1 else 1 
             self.Z_slider.value = curslice if 0 <= curslice <= self.Z_slider.max else 0 
 
             self.vmin_slider.max = self.pix_val_min_max[1]
             self.vmax_slider.max = self.pix_val_min_max[1]
             self.vmin_slider.value = self.pix_val_min_max[0]
             self.vmax_slider.value = self.pix_val_min_max[1]
+
+            self.channel_slider.max = self.volume.shape[0]-1 if self.volume.shape[0]>1 else 1
+            self.channel_slider.value = int(self.channel_slider_value_label._content)
+            self.time_slider.max = self.volume.shape[1]-1 if self.volume.shape[1]>1 else 1
+            self.time_slider.value = int(self.time_slider_value_label._content)
 
             self._setupUI()
 
@@ -474,11 +491,11 @@ class climax(App):
                 # shift the number of channels (im.shape[2]) to the first dimension.
                 im = np.rollaxis(im, 3)
 
-                volume_list: list = []
-                for achannel in im:
-                    volume_list.append(achannel)
-
-                im = np.concatenate(np.asarray(volume_list), axis=volume_list[0].ndim-1)
+                #volume_list: list = []
+                #for achannel in im:
+                #    volume_list.append(achannel)
+                #
+                #im = np.concatenate(np.asarray(volume_list), axis=volume_list[0].ndim-1)
 
         
         elif os.path.isdir(file_path):
