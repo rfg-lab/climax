@@ -28,10 +28,13 @@ classifiers=[
 dependencies = [
   "numpy==2.2.1",
   "matplotlib==3.10.0",
-  "rich-pixels",
+  "rich==14.1.0",
+  "rich-pixels==3.0.1",
   "scikit-image==0.25.0",
   "textual==1.0.0",
   "textual_fspicker==0.4.1",
+  "textual_plotext==1.0.1",
+  "tifffile==2025.9.9",
 ]
 
 [tool.cibuildwheel.macos.environment]
