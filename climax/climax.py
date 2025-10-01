@@ -212,8 +212,8 @@ class climax(App):
 
             self.vmin_slider.max = self.pix_val_min_max[1]
             self.vmax_slider.max = self.pix_val_min_max[1]
-            self.vmin_slider.value = self.pix_val_min_max[0]
-            self.vmax_slider.value = self.pix_val_min_max[1]
+            #self.vmin_slider.value = self.pix_val_min_max[0]
+            #self.vmax_slider.value = self.pix_val_min_max[1]
 
             self.channel_slider.max = self.volume.shape[0]-1 if self.volume.shape[0]>1 else 1
             self.channel_slider.value = int(self.channel_slider_value_label._content)
@@ -235,6 +235,16 @@ class climax(App):
 
         self.plot_histogram()
         self.image_panel.display_slice()
+
+    def resetUI(self):
+        "Actions to perform ONLY when a new image or sequence is loaded."
+        self.vmin_slider.value = self.pix_val_min_max[0]
+        self.vmax_slider.value = self.pix_val_min_max[1]
+        self.Z_slider.value = 0
+        self.channel_slider.value = 0
+        self.time_slider.value = 0
+        self.view_plane: str = list(climax.orientations.keys())[0]
+        self.zoom_index: int = climax.zoom_factors.index(1.0)
             
     def plot_histogram(self):
         self.hist_plt.plt.clf()
@@ -292,14 +302,15 @@ class climax(App):
         if opened := await self.push_screen_wait(tfs.FileOpen(title="Open image", filters=climax.image_filter)):
             self.load_volume(str(opened))  # FileOpen returns a Path object, but we need a string.
             self.display_slice(True, 0)  
-
+            self.resetUI()
+                        
     @work
     async def action_import_sequence(self) -> None:
         """An action to import a file sequence."""
         if opened := await self.push_screen_wait(tfs.SelectDirectory(title="Select folder")):
             self.load_volume(str(opened))  # FileOpen returns a Path object, but we need a string.
             self.display_slice(True, 0)  
-
+            self.resetUI()
     @work
     async def action_save_display(self) -> None:
         """An action to save the current display."""
