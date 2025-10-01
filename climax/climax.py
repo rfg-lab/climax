@@ -224,6 +224,8 @@ class climax(App):
 
         elif 0 <= curslice <= self.Z_slider.max:
             self.Z_slider.value = curslice
+            self.channel_slider.value = int(self.channel_slider_value_label._content)
+            self.time_slider.value = int(self.time_slider_value_label._content)
 
         self.curslice = self.Z_slider.value  
         self.Z_slider_value_label.update(f"{self.curslice}")  
