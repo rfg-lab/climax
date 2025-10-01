@@ -105,7 +105,8 @@ There is also a command bar with additional functionality that can be invoked wi
 |+|zoom in, uses nearest-neighbour or bilinear interpolation|
 |-|zoom out, uses nearest-neighbour or bilinear interpolation|
 |k|toggle dark mode on/off, initially off|
-|t|open a new image|
+|o|open a new image|
+|t|open an image sequence (select a folder)|
 |i|toggle bilinear interpolation on/off, initially off (i.e. nearest neighbour interpolation)|
 
 
