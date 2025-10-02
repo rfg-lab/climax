@@ -13,7 +13,7 @@ or
 
     $ uvx --from climax-rfglab climax
 
-A [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) executable will be created in a bin directory in the PATH, which allows the tool to be run without uv. If the directory with the [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) executable is not in the PATH, a warning will be displayed and the following command can be issued to add it to the PATH:
+A [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) executable will be created, which allows the tool to be run without uv. If the directory that contains the [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) executable is not in the PATH, a warning will be displayed and the following command can be issued to add it to the PATH:
 
     $ uv tool update-shell
 
@@ -72,9 +72,9 @@ There are a few ways to open an image with [CLImax](https://bitbucket.org/rfg_la
 
         $ climax cells_movie.tif -c viridis
 
-- Notice that if you try to open a color image, the channels will be split and displayed side-by-side (red, green, blue). Thus, for instance, if you open the [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) logo:
+- Notice that if you try to open a color image, the channels will be displayed as different dimensions. Thus, for instance, if you open the [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) logo:
 
-![Color](https://bitbucket.org/rfg_lab/climax/raw/6216033e1998d9073af1ccfb4460fa2b4f895145/docs/climax_whistogram.png)
+![Color](docs/color_image_display.gif)
 
 - You can indicate the zoom factor initially used to display the image. Keep in mind that larger zoom values will require longer to render. The default value is 1.0, but you can select any of the values in **climax.zoom_factors** (currently 0.03125, 0.0625, 0.125, 0.25, 0.5, 1., 2., 4., 8., 16., and 32.):
 
