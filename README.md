@@ -74,13 +74,13 @@ There are a few ways to open an image with [CLImax](https://bitbucket.org/rfg_la
 
 - Notice that if you try to open a color image, the channels will be displayed as different dimensions. Thus, for instance, if you open the [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) logo:
 
-![Color](docs/color_image_display.gif)
+![Color](https://bytebucket.org/rfg_lab/climax/raw/3a3986cba576a7d879e9610794633b079b82e4f0/docs/color_image_display.gif)
 
-- You can indicate the zoom factor initially used to display the image. Keep in mind that larger zoom values will require longer to render. The default value is 1.0, but you can select any of the values in **climax.zoom_factors** (currently 0.03125, 0.0625, 0.125, 0.25, 0.5, 1., 2., 4., 8., 16., and 32.):
+- You can indicate the zoom factor initially used to display the image. Keep in mind that larger zoom values will take longer to render. The default value is 1.0, but you can select any of the values in **climax.zoom_factors** (currently 0.03125, 0.0625, 0.125, 0.25, 0.5, 1., 2., 4., 8., 16., and 32.):
 
         $ climax cells_movie.tif -z 2.0
 
-[CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) provides a dashboard with additional functionality:
+The [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) dashboard provides tools to display and manipulate images:
 
 |name|function|
 |----------------------------------------|------------------------|
@@ -89,14 +89,14 @@ There are a few ways to open an image with [CLImax](https://bitbucket.org/rfg_la
 |flip v.|flip vertically|
 |invert|invert color map|
 |update|continuous/discrete update|
-|x-y, z-y, z-x|slicing plane through stack|
+|x-y, z-y, z-x|slicing plane|
 |auto|automated contrast adjustment (min-mode, max-99th percentile)|
 
 The dashboard also shows the histogram of the image currently on display. The histogram is updated in real time as the user explores the image.
 
 ![Histogram](https://bytebucket.org/rfg_lab/climax/raw/7ce47d66f7ef767ef748f9f0aecaf286b8c138e2/docs/climax_whistogram.png)
 
-There is also a command bar with additional functionality that can be invoked with the mouse or with several quick-keys:
+A command bar provides additional functionality that can be invoked with the mouse or with several quick-keys:
 
 |key|function|
 |----------------------------------------|------------------------|
@@ -112,7 +112,7 @@ There is also a command bar with additional functionality that can be invoked wi
 
 # [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) today
 
-As we develop and improve [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/), there may be small changes to the user interface. This is how [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) looks as of today:
+As we develop and improve [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/), there may be changes to the user interface. This is how [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) looks as of today:
 
 ![CLIMAX today](https://bitbucket.org/rfg_lab/climax/raw/6216033e1998d9073af1ccfb4460fa2b4f895145/docs/climax_today.gif)
 
