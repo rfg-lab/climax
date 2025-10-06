@@ -94,7 +94,7 @@ The [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) dashboard provide
 
 The dashboard also shows the histogram of the image currently on display. The histogram is updated in real time as the user explores the image.
 
-![Histogram](docs/climax_whistogram.gif)
+![Histogram](https://bytebucket.org/rfg_lab/climax/raw/e33bcebd015d502c6c425b254f941c334e2973f2/docs/climax_whistogram.gif)
 
 A command bar provides additional functionality that can be invoked with the mouse or with several quick-keys:
 
