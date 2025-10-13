@@ -207,7 +207,7 @@ class climax(App):
             
             self.image_data = np.transpose(self.slices, climax.orientations[self.view_plane])
     
-            self.Z_slider.max = self.volume.shape[2]-1 if self.volume.shape[2]>1 else 1 
+            self.Z_slider.max = self.image_data.shape[0]-1 if self.image_data.shape[0]>1 else 1 
             self.Z_slider.value = curslice if 0 <= curslice <= self.Z_slider.max else 0 
 
             self.vmin_slider.max = self.pix_val_min_max[1]
