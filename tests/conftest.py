@@ -11,6 +11,7 @@ import os.path
 import numpy
 import pytest
 import skimage.io as skio
+import zarr
 
 import climax
 
@@ -18,6 +19,7 @@ import climax
 FIXTURE_DIR: str = os.path.join(os.path.split(os.path.split(climax.__file__)[0])[0], "tests", "fixtures")
 GRAY_STACK_FIXTURE: str = "gray_stack.tif"
 COLOUR_STACK_FIXTURE: str = "colour_stack.tif"
+ZARR_STACK_FIXTURE: str = "4D_stack.zarr"
 
 
 @pytest.fixture
@@ -43,3 +45,15 @@ def climax_gray_path_fixture() -> str:
 @pytest.fixture
 def climax_colour_path_fixture() -> str:
     return os.path.join(FIXTURE_DIR, COLOUR_STACK_FIXTURE)
+
+@pytest.fixture
+def climax_zarr_fixture() -> str:
+    return climax.climax.climax(os.path.join(FIXTURE_DIR, ZARR_STACK_FIXTURE))
+
+@pytest.fixture
+def climax_zarr_stack_fixture() -> str:
+    return zarr.open_array(os.path.join(FIXTURE_DIR, ZARR_STACK_FIXTURE))
+
+@pytest.fixture
+def climax_zarr_path_fixture() -> str:
+    return os.path.join(FIXTURE_DIR, ZARR_STACK_FIXTURE)

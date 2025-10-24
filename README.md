@@ -52,9 +52,13 @@ You can also run [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) with
 
 There are a few ways to open an image with [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/):
 
-- You can specifiy the path to the image that you want to open (e.g. *tests/cells_movie.tif*) :
+- You can specifiy the path to the image that you want to open (e.g. *tests/fixtures/gray_stack.tif*) ... :
 
-        $ climax tests/cells_movie.tif
+        $ climax tests/fixtures/gray_stack.tif
+
+- ... including zarr images (e.g. *tests/fixtures/4D_stack.zarr*):
+
+        $ climax tests/fixtures/4D_stack.zarr
 
 - Or you can indicate a folder (*slices* in this example) that contains an image sequence:
 

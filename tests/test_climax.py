@@ -54,6 +54,23 @@ def test_climax_initialization_colour(climax_colour_fixture, climax_colour_path_
     assert a_climax_instance.volume.shape[-1] == climax_colour_fixture.volume.shape[-1] * 2
     assert numpy.array_equal(a_climax_instance.image_data[0, :, :a_climax_instance.image_data.shape[2]//2], climax_colour_fixture.image_data[0, :, :])
 
+@pytest.mark.usefixtures("climax_zarr_fixture")
+@pytest.mark.usefixtures("climax_zarr_path_fixture")
+def test_climax_initialization_zarr(climax_zarr_fixture, climax_zarr_path_fixture):
+    a_climax_instance = climax(climax_zarr_path_fixture)
+    assert isinstance(a_climax_instance, climax)
+    assert numpy.array_equal(a_climax_instance.volume, climax_zarr_fixture.volume)
+    assert numpy.array_equal(a_climax_instance.color, climax_zarr_fixture.color)
+    assert numpy.array_equal(a_climax_instance.slices, climax_zarr_fixture.slices)
+
+    for anelement, adtype in zip(climax_zarr_fixture.compose(), [textual.widgets.Header, textual.containers.Vertical, textual.widgets.Footer]):
+        assert isinstance(anelement, adtype)
+
+    a_climax_instance = climax([climax_zarr_path_fixture, climax_zarr_path_fixture])
+    assert isinstance(a_climax_instance, climax)
+    assert a_climax_instance.volume.shape[-1] == climax_zarr_fixture.volume.shape[-1] * 2
+    assert numpy.array_equal(a_climax_instance.image_data[0, :, :a_climax_instance.image_data.shape[2]//2], climax_zarr_fixture.image_data[0, :, :])
+
 @pytest.mark.usefixtures("climax_gray_fixture")
 def test_climax_basic(climax_gray_fixture):
     assert climax_gray_fixture is not None

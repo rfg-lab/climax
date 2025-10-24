@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import skimage
 import tifffile
-
+import zarr
 
 from textual import on, work
 from textual.app import App, ComposeResult
@@ -31,6 +31,7 @@ class climax(App):
     CSS_PATH = "climax.tcss"
     orientations = {'x-y': [0, 1, 2], 'z-y': [2, 1, 0], 'z-x': [1, 2, 0]}
     image_extensions: tuple[str] = ('.tif', '.tiff', '.jpg', '.jpeg', '.gif', '.png', '.bmp')
+    zarr_extension: str = '.zarr'
     image_filter: tfs.Filters = tfs.Filters(("Images", lambda p: p.suffix.lower() in climax.image_extensions))    
     zoom_factors: tuple[float] = (1./32., 1./16., 1./8., 1./4., 1./2., 1., 2., 4., 8., 16., 32.)
     colormaps: list[str] = plt.colormaps()
@@ -46,7 +47,7 @@ class climax(App):
                 ("i", "toggle_interpolation", "toggle interpolation"),
                 ("k", "toggle_dark", "toggle dark mode"),
                 ("o", "open_image", "open image"),
-                ("t", "import_sequence", "import sequence"),
+                ("t", "import_sequence", "import sequence/zarr array"),
                 ("s", "save_display", "save display"),
                 ]
 
@@ -490,9 +491,9 @@ class climax(App):
     def read_image(cls, file_path: str, channel_strs: Optional[tuple[str]]=('',)) -> Optional[np.ndarray]:
         im: np.ndarray = None
 
-        if os.path.isfile(file_path):        
-            _, ext = os.path.splitext(file_path)
+        _, ext = os.path.splitext(file_path)
 
+        if os.path.isfile(file_path):        
             # First try to read images within the allowed extensions.
             if str.lower(ext) in climax.image_extensions:
                 im = skimage.io.imread(file_path)
@@ -520,18 +521,28 @@ class climax(App):
 
         
         elif os.path.isdir(file_path):
-            channels: list[np.ndarray] = [[] for _ in channel_strs]
+            # Open a zarr array.
+            if str.lower(ext) == climax.zarr_extension:
+                try:
+                    im = zarr.open_array(file_path)
+                except Exception:
+                    return None    
 
-            for filename in sorted(os.listdir(file_path)):
-                img = cls.read_image(os.path.join(file_path, filename))
+            # Or process a file sequence.
+            else:
 
-                if img is not None:
-                    index_list = [theindex for theindex in range(len(channel_strs)) if channel_strs[theindex] in filename]
+                channels: list[np.ndarray] = [[] for _ in channel_strs]
 
-                    if index_list != []:
-                        channels[index_list[0]].append(img)
+                for filename in sorted(os.listdir(file_path)):
+                    img = cls.read_image(os.path.join(file_path, filename))
 
-            im = np.asarray(channels)
+                    if img is not None:
+                        index_list = [theindex for theindex in range(len(channel_strs)) if channel_strs[theindex] in filename]
+
+                        if index_list != []:
+                            channels[index_list[0]].append(img)
+
+                im = np.asarray(channels)
 
         return im
     
