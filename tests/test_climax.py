@@ -72,26 +72,35 @@ def test_climax_initialization_zarr(climax_zarr_fixture, climax_zarr_path_fixtur
     assert numpy.array_equal(a_climax_instance.image_data[0, :, :a_climax_instance.image_data.shape[2]//2], climax_zarr_fixture.image_data[0, :, :])
 
 @pytest.mark.usefixtures("climax_gray_fixture")
-def test_climax_basic(climax_gray_fixture):
-    assert climax_gray_fixture is not None
-    assert climax_gray_fixture.volume.ndim == 5
-    assert climax_gray_fixture.color.shape == climax_gray_fixture.volume.shape[1:]
-    assert climax_gray_fixture.slices.shape == climax_gray_fixture.volume.shape[2:]
+@pytest.mark.usefixtures("climax_colour_fixture")
+@pytest.mark.usefixtures("climax_zarr_fixture")
+@pytest.mark.parametrize(["fixture_name"], [("climax_gray_fixture",), ("climax_colour_fixture",), ("climax_zarr_fixture",)])
+def test_climax_basic(fixture_name, request):
+    fixture = request.getfixturevalue(fixture_name)
+    assert fixture is not None
+    assert fixture.volume.ndim == 5
+    assert fixture.color.shape == fixture.volume.shape[1:]
+    assert fixture.slices.shape == fixture.volume.shape[2:]
 
 @pytest.mark.usefixtures("climax_gray_fixture")
-def test_climax_actions(climax_gray_fixture):
-    climax_gray_fixture.action_next_slice()
-    assert climax_gray_fixture.curslice == 1
-    climax_gray_fixture.action_prev_slice()
-    assert climax_gray_fixture.curslice == 0
-    zoom_index = climax_gray_fixture.zoom_index
-    climax_gray_fixture.action_zoom('in')
-    assert climax_gray_fixture.zoom_index == zoom_index + 1
-    climax_gray_fixture.action_zoom('out')
-    assert climax_gray_fixture.zoom_index == zoom_index
-    climax_gray_fixture.action_toggle_dark()
-    assert climax_gray_fixture.theme == "textual-light"
-    assert not climax_gray_fixture.action_toggle_dark()
+@pytest.mark.usefixtures("climax_colour_fixture")
+@pytest.mark.usefixtures("climax_zarr_fixture")
+@pytest.mark.usefixtures("climax_gray_fixture")
+@pytest.mark.parametrize(["fixture_name"], [("climax_gray_fixture",), ("climax_colour_fixture",), ("climax_zarr_fixture",)])
+def test_climax_actions(fixture_name, request):
+    fixture = request.getfixturevalue(fixture_name)
+    fixture.action_next_slice()
+    assert fixture.curslice == 1
+    fixture.action_prev_slice()
+    assert fixture.curslice == 0
+    zoom_index = fixture.zoom_index
+    fixture.action_zoom('in')
+    assert fixture.zoom_index == zoom_index + 1
+    fixture.action_zoom('out')
+    assert fixture.zoom_index == zoom_index
+    fixture.action_toggle_dark()
+    assert fixture.theme == "textual-light"
+    assert not fixture.action_toggle_dark()
 
 @pytest.mark.usefixtures("climax_gray_fixture")
 def test_climax_tui(climax_gray_fixture):

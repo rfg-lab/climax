@@ -47,11 +47,11 @@ def climax_colour_path_fixture() -> str:
     return os.path.join(FIXTURE_DIR, COLOUR_STACK_FIXTURE)
 
 @pytest.fixture
-def climax_zarr_fixture() -> str:
+def climax_zarr_fixture() -> climax.climax.climax:
     return climax.climax.climax(os.path.join(FIXTURE_DIR, ZARR_STACK_FIXTURE))
 
 @pytest.fixture
-def climax_zarr_stack_fixture() -> str:
+def climax_zarr_stack_fixture() -> numpy.ndarray:
     return zarr.open_array(os.path.join(FIXTURE_DIR, ZARR_STACK_FIXTURE))
 
 @pytest.fixture
