@@ -118,7 +118,7 @@ A command bar provides additional functionality that can be invoked with the mou
 
 As we develop and improve [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/), there may be changes to the user interface. This is how [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) looks as of today:
 
-![CLIMAX today](https://bitbucket.org/rfg_lab/climax/raw/6216033e1998d9073af1ccfb4460fa2b4f895145/docs/climax_today.gif)
+![CLIMAX today](https://bitbucket.org/rfg_lab/climax/raw/f1d0eaa0999ef6b4c846300acd3a0f68e83653a7/docs/climax_today.gif)
 
 ## Citing [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/)
 If you use [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/), please cite this repository. We are working on the paper!
