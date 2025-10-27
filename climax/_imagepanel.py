@@ -73,7 +73,7 @@ class ImagePanel(Static, can_focus=True):
         self.update(self.pixels)
 
     async def _on_mouse_move(self, event: events.MouseMove) -> None:
-        x, y = int(event.x / (self.zoom_factor*self.renderer_xscale)), int(event.y / (self.zoom_factor * self.renderer_yscale))
+        x, y = int(event.x / (self.zoom_factor * self.renderer_xscale)), int(event.y / (self.zoom_factor * self.renderer_yscale))
 
         if x < self.image.shape[1] and y < self.image.shape[0]-1:
             self.tooltip = f"(x={x},y={y}:{y+1})={self.image[y, x]}:{self.image[y+1, x]}, {self.zoom_factor}x"  # We do not seem to be able to get subpixel resolution for the MouseEvent. 
