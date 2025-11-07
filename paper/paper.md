@@ -26,8 +26,10 @@ affiliations:
    index: 5
 date: 7 November 2025
 bibliography: paper.bib
-
 header-includes:
+  - \usepackage{xparse} 
+  - \usepackage{hyperref}
+  - \usepackage{cleveref}
   - \usepackage{fontspec}
 ---
 
@@ -77,13 +79,14 @@ We designed the `CLImax` user interface with *textual* [@mcgugan2021] (\autoref{
 
 # Figures
 
-![**Fig. 1. `JuNkIE-CLImax`: multidimensional image explorers for notebooks and the terminal.** `JuNkIE` (top) and `CLImax` (bottom) user interfaces displaying multidimensional images in a notebook and the terminal, respectively. `JuNkIE-CLImax` provide widgets to browse different image dimensions; expose multiple colormaps, including scientific colormaps; and conduct simple image operations, including rotation, flipping, zooming, reslicing and contrast adjustment.\label{fig:fig1}](fig1.png)
+![**Fig. 1. `JuNkIE-CLImax`: multidimensional image explorers for notebooks and the terminal.** `JuNkIE` (top) and `CLImax` (bottom) user interfaces displaying multidimensional images in a notebook and the terminal, respectively. `JuNkIE-CLImax` provide widgets to browse different image dimensions; expose multiple colormaps, including scientific colormaps; and conduct simple image operations, including rotation, flipping, zooming, reslicing and contrast adjustment.](fig1.png){#fig:fig1}
 
-![**Fig. 2. The JuNkIE API.** `JuNkIE` can be invoked using a pre-loaded *ndarray*, the path to an image, or the path to a folder containing an image sequence, as the input; with a tuple of substrings to identify different channels when loading an image sequence; using any of the colormaps available in *matplotlib*; and with a specific figure width and height (in inches).\label{fig:fig2}](fig2.png)
+![**Fig. 2. The JuNkIE API.** `JuNkIE` can be invoked using a pre-loaded *ndarray*, the path to an image, or the path to a folder containing an image sequence, as the input; with a tuple of substrings to identify different channels when loading an image sequence; using any of the colormaps available in *matplotlib*; and with a specific figure width and height (in inches).](fig2.png){#fig:fig2}
 
-![**Fig. 3. Character-based image rendering.** Sample image (left) and corresponding *rich* *Style* strings to render the image in the terminal (right), using a half-block character to display each pair of vertically-adjacent pixels. End-of-line characters ("\n") indicate the ends of pairs of rows.\label{fig:fig3}](fig3.png)
 
-![**Fig. 4. The `CLImax` command line interface.** `CLImax` can be invoked using the path to an image or the path to a folder containing an image sequence as the input; with a list of substrings to identify different channels when loading an image sequence; using any of the colormaps available in *matplotlib*; and with a specific zoom factor.\label{fig:fig4}](fig4.png)
+![**Fig. 3. Character-based image rendering.** Sample image (left) and corresponding *rich* *Style* strings to render the image in the terminal (right), using a half-block character to display each pair of vertically-adjacent pixels. End-of-line characters ("\n") indicate the ends of pairs of rows.](fig3.png){#fig:fig3}
+
+![**Fig. 4. The `CLImax` command line interface.** `CLImax` can be invoked using the path to an image or the path to a folder containing an image sequence as the input; with a list of substrings to identify different channels when loading an image sequence; using any of the colormaps available in *matplotlib*; and with a specific zoom factor.](fig4.png){#fig:fig4}
 
 # Acknowledgements
 
