@@ -25,7 +25,10 @@ affiliations:
  - name: To whom correspondence should be addressed
    index: 5
 date: 7 November 2025
-bibliography: paper/paper.bib
+bibliography: paper.bib
+
+header-includes:
+  - \usepackage{fontspec}
 ---
 
 # Summary
