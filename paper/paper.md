@@ -83,7 +83,7 @@ We designed the `CLImax` user interface with *textual* [@mcgugan2021] (\autoref{
 
 ![**Fig. 2. The JuNkIE API.** `JuNkIE` can be invoked using a pre-loaded *ndarray*, the path to an image, or the path to a folder containing an image sequence, as the input; with a tuple of substrings to identify different channels when loading an image sequence; using any of the colormaps available in *matplotlib*; and with a specific figure width and height (in inches).](fig2.png){#fig:fig2}
 
-![**Fig. 3. Character-based image rendering.** Sample image (left) and corresponding *rich* *Style* strings to render the image in the terminal (right), using a half-block character to display each pair of vertically-adjacent pixels. End-of-line characters ("\n") indicate the ends of pairs of rows.](fig3.png){#fig:fig3}
+![**Fig. 3. Character-based image rendering.** Sample image (left) and corresponding *rich* *Style* strings to render the image in the terminal (right), using a half-block character to display each pair of vertically-adjacent pixels. End-of-line characters (`"\n"`) indicate the ends of pairs of rows.](fig3.png){#fig:fig3}
 
 ![**Fig. 4. The `CLImax` command line interface.** `CLImax` can be invoked using the path to an image or the path to a folder containing an image sequence as the input; with a list of substrings to identify different channels when loading an image sequence; using any of the colormaps available in *matplotlib*; and with a specific zoom factor.](fig4.png){#fig:fig4}
 
