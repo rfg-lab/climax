@@ -10,7 +10,7 @@ tags:
 authors:
   - name: Rodrigo Fernandez-Gonzalez
     orcid: 0000-0003-0770-744X
-    affiliation: "1, 2, 3, 4, *" # (Multiple affiliations must be quoted)
+    affiliation: "1, 2, 3, 4, 5" # (Multiple affiliations must be quoted)
   - name: Raymond Hawkins
     affiliation: "1, 2"
 affiliations:
@@ -23,7 +23,7 @@ affiliations:
  - name: Developmental and Stem Cell Biology Program, The Hospital for Sick Children, Toronto, ON, M5G 1X8, Canada
    index: 4
  - name: To whom correspondence should be addressed
-   index: *
+   index: 5
 date: 7 November 2025
 bibliography: paper.bib
 ---
