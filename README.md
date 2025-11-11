@@ -3,6 +3,8 @@
 
 # [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) (a Command Line IMAge eXplorer)
 
+[CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) is a multidimensional image explorer for browsing and simple manipulation of 2D-5D images in the terminal. If you are interested in exploring multidimensional images within Jupyter notebooks, checkout [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/), our multidimensional image explorer for notebooks.
+
 ## Installing [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/)
 
 We recommend that you install [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/) as a tool using [uv](https://github.com/astral-sh/uv):
