@@ -123,7 +123,9 @@ As we develop and improve [CLImax](https://bitbucket.org/rfg_lab/climax/src/mast
 ![CLIMAX today](https://bitbucket.org/rfg_lab/climax/raw/21dab008fe7286a7ceeac38af1c4c5002aca4fc8/docs/climax_today.gif)
 
 ## Citing [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/)
-If you use [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/), please cite this repository. We are working on the paper!
+If you use [CLImax](https://bitbucket.org/rfg_lab/climax/src/master/), please cite:
+
+Fernandez-Gonzalez R, Hawkins R. JuNkIE-CLImax: exploring multidimensional images in notebooks and the terminal. *MicroPubl Biol.* 2026 Apr 2;2026:10.17912/micropub.biology.002120. doi: 10.17912/micropub.biology.002120. eCollection 2026.
 
 ## Sponsors
 
