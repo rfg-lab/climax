@@ -116,7 +116,7 @@ class climax(App):
             case 5:
                 pass
             case _:
-                print(f"I don't know how to deal with {self.volume.ndim}-dimensional images. But file an issue at https://bitbucket.org/rfg_lab/climax/issues and someone will teach me.")
+                print(f"I don't know how to deal with {self.volume.ndim}-dimensional images. But file an issue at https://github.com/rfg-lab/climax/issues and someone will teach me.")
 
        # image quality control: for images that are not unsigned int, convert to unsigned int with as many bits as necessary for the image range.
         if not self.volume.dtype.kind == 'u':
