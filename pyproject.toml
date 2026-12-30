@@ -61,5 +61,5 @@ py_limited_api = "cp10"
 climax = "climax.climax:main"
 
 [project.urls]
-"Homepage" = "https://bitbucket.com/rfg_lab/climax"
-"Bug Tracker" = "https://bitbucket.com/rfg_lab/climax/issues"
+"Homepage" = "https://github.com/rfg-lab/climax"
+"Bug Tracker" = "https://github.com/rfg-lab/climax/issues"
